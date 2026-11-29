@@ -1692,7 +1692,7 @@ License: not declared
 ### https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence
 
 Source: https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence
-Credit: Written for this collection from Anthropic's cost-optimization and prompt-caching guides and the FrugalGPT, RouteLLM, and LLMLingua papers
+Credit: Written for this collection from Anthropic guidance, FrugalGPT, RouteLLM, LLMLingua, and NVIDIA NeMo Switchyard documentation
 License: MIT
 
 | Install path | License |

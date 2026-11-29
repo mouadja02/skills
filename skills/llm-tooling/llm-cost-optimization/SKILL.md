@@ -6,10 +6,10 @@ description: >-
   Profiles spend per completed task from usage logs, then applies levers in order: prompt caching,
   input-token hygiene, agent-loop hygiene, output control, and batch APIs before effort, budget, and
   model-routing tradeoffs validated on an eval. Provider-agnostic, with Anthropic specifics.
-version: "1.0.0"
+version: "1.1.0"
 license: MIT
-source: "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence; https://arxiv.org/abs/2305.05176; https://arxiv.org/abs/2406.18665; https://arxiv.org/abs/2310.05736"
-attribution: "Written for this collection from Anthropic's cost-optimization and prompt-caching guides and the FrugalGPT, RouteLLM, and LLMLingua papers"
+source: "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence; https://arxiv.org/abs/2305.05176; https://arxiv.org/abs/2406.18665; https://arxiv.org/abs/2310.05736; https://github.com/NVIDIA-NeMo/Switchyard"
+attribution: "Written for this collection from Anthropic guidance, FrugalGPT, RouteLLM, LLMLingua, and NVIDIA NeMo Switchyard documentation"
 ---
 
 # LLM Cost Optimization
@@ -34,7 +34,7 @@ Cost pass:
 - [ ] 0. Quality bar and baseline agreed
 - [ ] 1. Token profile built
 - [ ] 2. Free wins applied and verified
-- [ ] 3. Tradeoffs tested on the eval (only with approval)
+- [ ] 3. Tradeoffs tested in a matched, held-out experiment (only with approval)
 - [ ] 4. Report written
 ```
 
@@ -117,10 +117,51 @@ or explicitly with different minimums and discounts — read their caching page.
 Message Batches API is 50% off every token, including cache reads and writes; results arrive within 24
 hours. Batch requests are single-shot, so tool loops do not batch without restructuring.
 
-### 3. Test the tradeoffs (one at a time, on the eval)
+### 3. Test tradeoffs in a bounded experiment
 
 From here every lever can lower quality. Present each with its measured effect and apply it only when
 the user accepts the trade.
+
+Before testing routing, freeze the experiment rather than tuning on the final score:
+
+1. **Define the arm and quality floor.** Keep a single-model baseline. Name the primary metric
+   (`cost_per_successful_task`), the maximum allowed pass-rate loss, latency limits, and the spend cap.
+2. **Split before tuning.** Use a development split to choose models, prompts, thresholds, and fallback
+   rules. Keep task IDs and graders for a held-out split hidden from the tuning loop. Evaluate the one
+   selected candidate on held-out tasks once; do not repair it task by task after seeing those results.
+3. **Match the exposure.** Every arm gets the same task manifest, trial count, agent/harness version,
+   tool access, timeout, retry policy, concurrency, provider region, and cache condition. Randomize or
+   alternate arm order so warm caches, rate limits, and provider drift do not favor one arm.
+4. **Account for the complete task.** Log every answer, classifier/router, retry, escalation, repair,
+   and failed call under `arm`, `task_id`, `trial`, `role`, and `success`. Record model, usage, latency,
+   cache reads/writes, selected route, and decision source. A router call and a failed cheap-model call
+   are costs of the candidate arm, not infrastructure to subtract.
+5. **Prove routing is active.** Before the sweep, use one easy and one hard synthetic probe and inspect
+   selected-model evidence plus per-model call counts. Stop if both tiers resolve to the same model,
+   the judge silently fails open, route decisions are absent, or every request takes one route.
+6. **Compare repeats, not best runs.** Run at least two trials when cost permits. Report every trial,
+   uncertainty across trials, and failure examples. Promote only a candidate that meets the frozen
+   quality floor and lowers cost per successful task; otherwise keep the baseline.
+
+For call-level JSONL, verify matched task/trial coverage and include decision overhead:
+
+```bash
+python3 scripts/compare_routing_experiment.py routing-calls.jsonl \
+  --task-manifest heldout-task-ids.json --baseline-arm single-model \
+  --input-price <USD/MTok> --output-price <USD/MTok> \
+  --quality-tolerance <absolute-pass-rate-loss> > routing-comparison.json
+```
+
+The helper fails closed on missing tasks or trials, inconsistent outcomes, malformed/non-finite usage,
+and invalid token counts. `routing_evidence_complete: false` means answer/retry calls lack
+`selected_model`; do not claim that the router was active from aggregate cost alone. Its
+`pareto_eligible` result is a deterministic gate on the supplied aggregate, not a confidence interval
+or proof that a small eval generalizes.
+
+Switchyard is one possible substrate, not a requirement. In Switchyard 0.4.0, for example, classifier
+routes can silently add a judge call on every tool continuation, stage routing can fall open to one
+tier, and each model switch can lose prompt-cache reuse. Inspect `/v1/stats`, selected-model headers,
+decision counts, classifier-failure counters, and routing logs; pin the pre-1.0 version and config.
 
 1. **Effort / reasoning level first.** Sweep it on the current model before changing models. Research
    and Q&A curves are often flat (a lower level holds accuracy for much less); long-horizon coding loses
@@ -146,6 +187,7 @@ the user accepts the trade.
 
 Baseline: <cost per completed task>, <pass rate>, <requests/day>, measured <date> from <source>
 Prices used: <model, $/MTok in/out, cache multipliers, source URL, date>
+Experiment: <dev/held-out manifest digests>, <arms>, <trial count>, <quality floor>, <budget>
 
 | Lever | Type | Expected saving | Measured | Quality | Decision |
 | --- | --- | ---: | ---: | --- | --- |
@@ -154,6 +196,7 @@ Prices used: <model, $/MTok in/out, cache multipliers, source URL, date>
 | Effort high → medium on /search | tradeoff | | | -1 task of 30 | proposed |
 
 Skipped levers and why: <list>
+Routing evidence: <model-call distribution, decision sources, router/retry/repair cost, cache condition>
 Next: <approval or eval needed>
 ```
 
@@ -186,3 +229,6 @@ Next: <approval or eval needed>
 - Ong et al., *RouteLLM: Learning to Route LLMs with Preference Data*, [arXiv:2406.18665](https://arxiv.org/abs/2406.18665).
 - Jiang et al., *LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models*,
   [arXiv:2310.05736](https://arxiv.org/abs/2310.05736).
+- NVIDIA, [NeMo Switchyard tuning](https://nvidia-nemo.github.io/Switchyard/tuning/),
+  [routing troubleshooting](https://nvidia-nemo.github.io/Switchyard/operations/troubleshooting/), and
+  [v0.4.0 release](https://github.com/NVIDIA-NeMo/Switchyard/releases/tag/v0.4.0).

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-11-28T11:17:37.898Z",
+  "generated_at": "2026-11-29T19:13:55.315Z",
   "repo": "mouadja02/skills",
   "default_branch": "main",
   "count": 809,
@@ -6442,8 +6442,8 @@
       "depth": 2,
       "description": "Use when an application that calls an LLM API costs too much, needs a cost forecast, or is about to ship at scale — \"the bill is too high\", \"make this cheaper\", \"should we route to a smaller model\". Profiles spend per completed task from usage logs, then applies levers in order: prompt caching, input-token hygiene, agent-loop hygiene, output control, and batch APIs before effort, budget, and model-routing tradeoffs validated on an eval. Provider-agnostic, with Anthropic specifics.",
       "license": "MIT",
-      "source": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence; https://arxiv.org/abs/2305.05176; https://arxiv.org/abs/2406.18665; https://arxiv.org/abs/2310.05736",
-      "attribution": "Written for this collection from Anthropic's cost-optimization and prompt-caching guides and the FrugalGPT, RouteLLM, and LLMLingua papers"
+      "source": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence; https://arxiv.org/abs/2305.05176; https://arxiv.org/abs/2406.18665; https://arxiv.org/abs/2310.05736; https://github.com/NVIDIA-NeMo/Switchyard",
+      "attribution": "Written for this collection from Anthropic guidance, FrugalGPT, RouteLLM, LLMLingua, and NVIDIA NeMo Switchyard documentation"
     },
     {
       "name": "multimodal-rag-architecture",
