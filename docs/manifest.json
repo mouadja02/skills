@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "generated_at": "2026-11-29T19:13:55.315Z",
+  "generated_at": "2026-11-30T11:20:16.543Z",
   "repo": "mouadja02/skills",
   "default_branch": "main",
-  "count": 809,
+  "count": 810,
   "categories": [
     "agent-design",
     "agent-eval",
@@ -44,7 +44,7 @@
   ],
   "counts_by_category": {
     "agent-design": 56,
-    "agent-eval": 30,
+    "agent-eval": 31,
     "api-backend": 12,
     "business-strategy": 39,
     "cloud-aws": 83,
@@ -851,6 +851,15 @@
       "path": "skills/agent-eval/autoresearch-agent/skills/autoresearch-status",
       "depth": 4,
       "description": "Shows the autoresearch experiment dashboard: results, active loops, and progress across all experiments. Use when the user runs /ar:status or asks how running experiments or optimization loops are doing."
+    },
+    {
+      "name": "bounded-rag-optimization-experiment",
+      "category": "agent-eval",
+      "install_path": "agent-eval/bounded-rag-optimization-experiment",
+      "path": "skills/agent-eval/bounded-rag-optimization-experiment",
+      "depth": 2,
+      "description": "Use when an agent will iteratively optimize a RAG pipeline against a public development set while hidden evaluation, grader integrity, budgets, candidate provenance, and checkpoint promotion must remain controlled.",
+      "license": "MIT"
     },
     {
       "name": "eval-driven-dev",
