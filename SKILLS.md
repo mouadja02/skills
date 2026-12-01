@@ -2,7 +2,7 @@
 
 Auto-generated from `SKILL.md` frontmatter by `scripts/build-manifest.mjs`. Do not edit by hand.
 
-**Total:** 810 skills across 36 categories.
+**Total:** 811 skills across 36 categories.
 
 ## Install one skill
 
@@ -31,7 +31,7 @@ Where `<install_path>` is the value from the **Install path** column below (e.g.
 | Category | Skills |
 | --- | ---: |
 | [`agent-design`](#agent-design) | 56 |
-| [`agent-eval`](#agent-eval) | 31 |
+| [`agent-eval`](#agent-eval) | 32 |
 | [`api-backend`](#api-backend) | 12 |
 | [`business-strategy`](#business-strategy) | 39 |
 | [`cloud-aws`](#cloud-aws) | 83 |
@@ -150,6 +150,7 @@ Where `<install_path>` is the value from the **Install path** column below (e.g.
 | [`autoresearch-setup`](./skills/agent-eval/autoresearch-agent/skills/autoresearch-setup/SKILL.md) | `agent-eval/autoresearch-agent/skills/autoresearch-setup` | Set up a new autoresearch experiment interactively. Collects domain, target file, eval command, metric, direction, and evaluator. Use when the user runs /ar:setup or asks to start optimizing a file with the autoresearch loop. |
 | [`autoresearch-status`](./skills/agent-eval/autoresearch-agent/skills/autoresearch-status/SKILL.md) | `agent-eval/autoresearch-agent/skills/autoresearch-status` | Shows the autoresearch experiment dashboard: results, active loops, and progress across all experiments. Use when the user runs /ar:status or asks how running experiments or optimization loops are doing. |
 | [`bounded-rag-optimization-experiment`](./skills/agent-eval/bounded-rag-optimization-experiment/SKILL.md) | `agent-eval/bounded-rag-optimization-experiment` | Use when an agent will iteratively optimize a RAG pipeline against a public development set while hidden evaluation, grader integrity, budgets, candidate provenance, and checkpoint promotion must remain controlled. |
+| [`database-agent-blast-radius-certification`](./skills/agent-eval/database-agent-blast-radius-certification/SKILL.md) | `agent-eval/database-agent-blast-radius-certification` | Use when an agent is about to receive database write access and the team needs evidence of what a mistake can destroy and what recovery removes. |
 | [`eval-driven-dev`](./skills/agent-eval/eval-driven-dev/SKILL.md) | `agent-eval/eval-driven-dev` | Improve AI application with evaluation-driven development. Define eval criteria, instrument the application, build golden datasets, observe and evaluate application runs, analyze results, and produce a concrete action plan for improvements. ALWAYS USE THIS SKILL when the user asks to set up QA, add tests, add evals, evaluate, benchmark, fix wrong behaviors, improve quality, or do quality assurance for any Python project that calls an LLM model. |
 | [`harness-benchmarking`](./skills/agent-eval/harness-benchmarking/SKILL.md) | `agent-eval/harness-benchmarking` | Use when designing evaluation suites for agentic systems, choosing agent benchmarks, measuring multi-agent performance, or critiquing single-score evaluation of agents. Based on arXiv:2605.26112v1. Trigger phrases: "evaluate my agent", "benchmark agent", "measure agent reliability", "pass^k evaluation", "agent metrics beyond success rate", "trajectory quality", "memory hygiene metric", "longitudinal agent eval", "why my agent scores well on benchmarks but fails in production". |
 | [`local-ai-stack`](./skills/agent-eval/local-ai-stack/SKILL.md) | `agent-eval/local-ai-stack` | Set up and optimize a complete local AI infrastructure — Ollama, Open WebUI, local RAG pipelines, and private model serving. Use when running models locally for privacy, compliance, offline use, or cost, or setting up GPU-accelerated local inference and RAG. |
