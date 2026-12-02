@@ -1,3 +1,5 @@
+> **Attribution:** Sourced from [streamlit/agent-skills](https://github.com/streamlit/agent-skills) and the [`developing-with-streamlit` skill bundled with Streamlit 1.67.0](https://github.com/streamlit/streamlit/tree/1.67.0/lib/streamlit/.agents/skills/developing-with-streamlit) by [Streamlit](https://streamlit.io), licensed Apache-2.0. Modified for this collection.
+
 ## Packaged CCv2 components (template-only, mandatory)
 
 For packaged CCv2 components, agents **MUST** use Streamlit's official template as the starting point for every new component project.
@@ -18,13 +20,13 @@ Follow your generated project's README. **Only keep reading if you need to debug
 - Frontend framework note (React is optional)
 - TypeScript support (recommended)
 - Generate a new CCv2 component project
-  - Non-interactive generation (cookiecutter keys)
-  - Offline/airgapped
 - Dev loop (template default)
+- Packaged component workflow (copy/paste checklist)
 - Verify the build output (prevents most load failures)
+- React template data flow (critical — don't skip `index.tsx`)
 - Template invariants (don’t break these)
 - Rename checklist (avoid placeholder-name drift)
-- If you intentionally deviate from the template
+- Allowed customizations (after template generation only)
 - Verification recommendation
 
 ### Agent policy: template-only (mandatory)
@@ -36,6 +38,7 @@ If the request is for a packaged CCv2 component:
 - Never copy a packaged component scaffold from the internet, even as a "starting point."
 - If given existing non-template scaffolding, regenerate from the template and migrate code into it.
 - Customize only after generation so you retain known-good packaging defaults.
+- **NEVER introduce v1 APIs when customizing the template.** The template generates correct v2 code. When you modify `__init__.py`, JS/TS files, or `example.py`, use ONLY v2 APIs (`st.components.v2.component`, `setStateValue`, `setTriggerValue`, `parentElement`, `data`). Do NOT import `st.components.v1`, do NOT use `declare_component()`, do NOT use `Streamlit.setComponentValue()` or any v1 JavaScript globals. See "v1 contamination" in [troubleshooting.md](troubleshooting.md) for the full banned list.
 
 ### Prerequisites (packaged components)
 
@@ -54,7 +57,7 @@ Inline components are great for getting started quickly. Move to a packaged comp
 
 The official Streamlit `component-template` v2 supports both **React + TypeScript (Vite)** and **Pure TypeScript (Vite)** (no React). CCv2 also works with **any frontend framework that compiles to JavaScript** (Svelte, Vue, Angular, vanilla TS/JS, etc.).
 
-The only requirement is that you produce JS/CSS assets into your component’s `asset_dir`, then register them from Python via `html=...`, `js="..."`, and `css="..."` using **asset-dir-relative** paths/globs.
+The only requirement is that you produce JS/CSS assets into your component’s `asset_dir`, then register them from Python via `js="..."` and `css="..."` using **asset-dir-relative** paths/globs. `html=` is always inline markup, never a path: `html="index.html"` renders the literal text.
 
 ### TypeScript support (recommended)
 
@@ -163,7 +166,7 @@ Packaged CCv2 checklist
 - [ ] Editable install the Python package (`uv pip install -e . --force-reinstall`)
 - [ ] Verify `js=`/`css=` globs match exactly one file each under `asset_dir`
 - [ ] Run via `streamlit run ...` and confirm the component renders/events work
-- [ ] If something breaks: read `references/troubleshooting.md`, fix, rebuild, re-verify glob uniqueness
+- [ ] If something breaks: read `troubleshooting.md`, fix, rebuild, re-verify glob uniqueness
 ```
 
 ### Verify the build output (prevents most load failures)
@@ -173,12 +176,29 @@ Packaged CCv2 checklist
   - Typical: `js="index-*.js"` and `css="index-*.css"`
   - If multiple matches: clean the build output (template: `npm run clean`) and rebuild.
 
-### Template invariants (don’t break these)
+### React template data flow (critical — don't skip `index.tsx`)
 
-You typically shouldn’t need to touch these, but they explain most “why won’t this load?” failures:
+The React cookiecutter template has a **three-file data flow**. When you pass `data={...}` from Python, it flows through all three files before reaching the rendered component:
 
-- **Component key**: the Python registration key must match the manifest: `"<project.name>.<component.name>"`.
-- **Manifest must ship inside the Python package**: the template places a minimal CCv2 manifest at `<import_name>/pyproject.toml` with `asset_dir = "frontend/build"`.
+1. **`__init__.py`** — Python wrapper sends `data={"name": name, "testId": test_id, ...}` to the frontend
+2. **`index.tsx`** — the bridge file that destructures `data` and passes props to the React component: `const { name, testId } = data;` → `<MyComponent name={name} testId={testId} />`
+3. **`MyComponent.tsx`** — receives props and renders the UI: `<button data-testid={testId}>...</button>`
+
+**You MUST edit all three files** when adding new data fields. The most common mistake is editing `__init__.py` and `MyComponent.tsx` but forgetting `index.tsx`. If you skip `index.tsx`, your new data fields are sent from Python but never reach the React component — props will be `undefined`.
+
+**`data-testid` propagation**: When adding `data-testid` attributes for QA/testing, ensure the test ID value flows through the entire chain:
+- Python sends it via `data={"testId": "my-button"}`
+- `index.tsx` extracts it: `const { testId } = data;` and passes it: `<MyComponent testId={testId} />`
+- `MyComponent.tsx` renders it: `<button data-testid={testId}>...</button>`
+
+If any layer is missing, the `data-testid` won't appear on the rendered element.
+
+### Template invariants (don't break these)
+
+You typically shouldn't need to touch these, but they explain most "why won't this load?" failures:
+
+- **Component key**: the Python registration key must match the manifest: `"<project.name>.<component.name>"`. **Do NOT change the component name that the template generates** — the template wires the fully-qualified name correctly across `__init__.py`, the inner `pyproject.toml` manifest, and the `MANIFEST.in`. Changing it in one place without updating all others will cause `StreamlitAPIException: Component '...' must be declared in pyproject.toml with asset_dir to use file-backed js`.
+- **Manifest must ship inside the Python package**: the template places a minimal CCv2 manifest at `<import_name>/pyproject.toml` with `asset_dir = "frontend/build"`. Do NOT rename `[[tool.streamlit.component.components]]` to anything else — this exact TOML key is required.
 - **Asset paths are asset-dir-relative strings**: `js="index-*.js"` (template default output) or `js="assets/index-*.js"` (if you configured an `assets/` subdir).
 - **Globs must match exactly one file**: if `index-*.js` matches multiple hashed builds, clean the build output (`npm run clean`) and rebuild.
 

@@ -4,7 +4,7 @@
 
 This index is generated from `SKILL.md` frontmatter by `scripts/build-manifest.mjs`. Do not edit it by hand.
 
-**Total:** 811 skills across 36 categories.
+**Total:** 815 skills across 36 categories.
 
 ## Categories
 
@@ -44,7 +44,7 @@ This index is generated from `SKILL.md` frontmatter by `scripts/build-manifest.m
 | [`react-frontend`](./react-frontend/) | 19 | React, Vue, Next.js, mobile frontend frameworks, migrations, and testing. |
 | [`research`](./research/) | 1 | Research workflows, public-record investigation, source collection, and evidence synthesis. |
 | [`skills-management`](./skills-management/) | 15 | Skill authoring, discovery, cleanup, Copilot configuration, and terse interaction modes. |
-| [`streamlit`](./streamlit/) | 18 | Streamlit applications, dashboards, chat UIs, components, layouts, and performance. |
+| [`streamlit`](./streamlit/) | 22 | Streamlit applications, dashboards, chat UIs, components, layouts, and performance. |
 | [`testing`](./testing/) | 13 | Testing, QA, Playwright, pytest, debugging, and evaluation strategy. |
 
 ## Browse Every Skill

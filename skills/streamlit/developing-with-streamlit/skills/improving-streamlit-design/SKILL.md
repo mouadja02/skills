@@ -1,21 +1,56 @@
 ---
 name: improving-streamlit-design
-description: Use when a working Streamlit app looks rough — visual hierarchy, spacing, typography, and layout choices that make the app read as designed rather than default.
+description: >-
+  Use when a working Streamlit app looks rough — visual hierarchy, Material icons, badges, spacing, sentence casing, alerts with titles, text alignment, logos, and page config, so the app reads as designed rather than default.
+version: "2.0.0"
 license: Apache-2.0
-source: "https://github.com/streamlit/agent-skills"
-attribution: "streamlit/agent-skills by Streamlit"
+source: "https://github.com/streamlit/streamlit"
+attribution: "streamlit/streamlit by Streamlit"
 ---
 
-> **Attribution:** Sourced from [streamlit/agent-skills](https://github.com/streamlit/agent-skills) by [Streamlit](https://streamlit.io).
+> **Attribution:** Sourced from [streamlit/agent-skills](https://github.com/streamlit/agent-skills) and the [`developing-with-streamlit` skill bundled with Streamlit 1.67.0](https://github.com/streamlit/streamlit/tree/1.67.0/lib/streamlit/.agents/skills/developing-with-streamlit) by [Streamlit](https://streamlit.io), licensed Apache-2.0. Modified for this collection.
 
 # Streamlit visual design
 
+## When to Use
+
+- A user asks to beautify, polish, or modernize an app
+- Replacing emojis, heavy dividers, or title-cased labels
+- Choosing between caption, info, warning, toast, and other feedback elements
+- Reviewing an app for UI and UX quality
+
 Small touches that make apps feel polished.
 
+Visual design works hand-in-hand with other references:
+- `choosing-streamlit-selection-widgets` — Choosing the right widget (segmented control, pills, toggle)
+- `displaying-streamlit-data` — Column config, sparklines, bordered metrics
+- `using-streamlit-layouts` — Containers, alignment, dashboard cards
+- `creating-streamlit-themes` — Colors, fonts, and borders via `config.toml`
+
 **Related skills:** Visual design works hand-in-hand with other skills:
-- `choosing-streamlit-selection-widgets` → Choosing the right widget (segmented control, pills, toggle)
-- `displaying-streamlit-data` → Column config, sparklines, bordered metrics
-- `using-streamlit-layouts` → Containers, alignment, dashboard cards
+
+- `skills/choosing-streamlit-selection-widgets/SKILL.md` → the right widget (segmented control, pills, toggle)
+- `skills/displaying-streamlit-data/SKILL.md` → column config, sparklines, bordered metrics
+- `skills/using-streamlit-layouts/SKILL.md` → containers, alignment, dashboard cards
+- `skills/making-streamlit-apps-accessible/SKILL.md` → contrast, labels, alt text
+- UI/UX review checklist (`references/ui-ux-review-checklist.md`) → a prioritized review of a whole app
+
+## Colors and theming
+
+Do not use custom CSS to polish an app unless the user explicitly asks for it. Set colors, fonts, and borders in `.streamlit/config.toml` instead. Native theming applies consistently across every element and survives Streamlit upgrades; CSS selectors target internal class names that can change.
+
+```python
+# BAD: Injected CSS for a brand color
+st.html("<style>.stButton button { background: #0969da; }</style>")
+```
+
+```toml
+# GOOD: Configure theme tokens in .streamlit/config.toml
+[theme]
+primaryColor = "#0969da"
+```
+
+Read `creating-streamlit-themes` — start with **Choose a config shape** and the **Cheat sheet**. Use deeper sections and templates when the ask needs them. CSS only when the user explicitly asks.
 
 ## Page config
 
@@ -43,10 +78,10 @@ st.logo("logo.png")
 
 ## Icons over emojis
 
-Use Material icons for a cleaner, more professional look.
+Use Material Symbols for a cleaner, more professional look. Streamlit uses the [Material Symbols](https://fonts.google.com/icons) icon set (not the older Material Icons).
 
 ```python
-# GOOD: Material icons
+# GOOD: Material Symbols
 st.markdown(":material/settings:")
 st.markdown(":material/calendar_today:")
 st.markdown(":material/dashboard:")
@@ -59,6 +94,8 @@ st.markdown("Celebration! 🎉")
 Format: `:material/icon_name:`
 
 Find icons: https://fonts.google.com/icons
+
+Full list of icons available in Streamlit: [material_icon_names.py](https://raw.githubusercontent.com/streamlit/streamlit/refs/heads/develop/lib/streamlit/material_icon_names.py)
 
 **Popular icons by category:**
 
@@ -93,7 +130,10 @@ Avoid the old verbose syntax:
 st.markdown(":orange-background[:orange[Pending]]")
 ```
 
-## Spacing: remove dividers
+## Spacing
+
+- **Page / sidebar chrome:** `paddingTop` (gap under the header, or before the first sidebar widget) and `paddingBottom` (bottom inset) in `.streamlit/config.toml` — see Content padding in `creating-streamlit-themes`. Do not inject CSS for `.block-container`.
+- **Between widgets or sections:** see below (and `using-streamlit-layouts` for container `gap`).
 
 Dividers (`st.divider()` or `---`) look heavy. Just remove them—Streamlit's default spacing is usually enough.
 
@@ -112,10 +152,10 @@ st.header("Section 2")
 
 If you genuinely need spacing:
 ```python
-st.space("small")   # Small gap
+st.space("small")  # Small gap
 st.space("medium")  # Medium gap
-st.space("large")   # Large gap
-st.space(50)        # Custom pixels for fine-tuning
+st.space("large")  # Large gap
+st.space(50)  # Custom pixels for fine-tuning
 ```
 
 **Don't** systematically replace dividers with `st.space()`—it can look weird too.
@@ -161,7 +201,7 @@ Use `text_alignment` for text elements:
 
 ```python
 st.title("Centered title", text_alignment="center")
-st.write("Right aligned", text_alignment="right")
+st.markdown("Right aligned", text_alignment="right")
 st.caption("Justified text", text_alignment="justify")
 ```
 
@@ -169,11 +209,15 @@ Options: `"left"` (default), `"center"`, `"right"`, `"justify"`
 
 **Note:** `horizontal_alignment` on containers positions elements but also sets their `text_alignment`. If you need different text alignment within a horizontally-aligned container, override `text_alignment` on the text element itself.
 
-## Icons in callouts and expanders
+## Icons in headings, callouts, and expanders
 
-Material icons can make callouts and expanders look nicer:
+Material Symbols can make headings, callouts, and expanders look nicer:
 
 ```python
+st.title("Dashboard", icon=":material/dashboard:")
+st.header("Sales overview", icon=":material/bar_chart:")
+st.subheader("Recent orders", icon=":material/receipt_long:")
+
 st.info("Processing complete", icon=":material/check_circle:")
 st.warning("Rate limit approaching", icon=":material/warning:")
 st.error("Connection failed", icon=":material/error:")
@@ -193,3 +237,4 @@ Other elements like `st.button` and `st.tabs` also support icons—worth conside
 - [st.space](https://docs.streamlit.io/develop/api-reference/layout/st.space)
 - [st.markdown](https://docs.streamlit.io/develop/api-reference/text/st.markdown)
 - [st.toast](https://docs.streamlit.io/develop/api-reference/status/st.toast)
+- [Theming](https://docs.streamlit.io/develop/concepts/configuration/theming)

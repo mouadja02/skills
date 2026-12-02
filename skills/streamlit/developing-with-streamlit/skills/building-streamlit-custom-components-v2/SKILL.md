@@ -1,28 +1,40 @@
 ---
 name: building-streamlit-custom-components-v2
 description: >-
-  Builds bidirectional Streamlit Custom Components v2 (CCv2) with st.components.v2.component: frontend
-  in React, Svelte, Vue, or plain JS, bundling with Vite, asset_dir, and pyproject.toml manifests. Use
-  when the user mentions CCv2 or needs a custom interactive Streamlit component.
+  Use when building or packaging a bidirectional Streamlit custom component with st.components.v2.component — inline HTML/JS/CSS or a bundled React, Svelte, Vue, or plain JS frontend, asset_dir and pyproject.toml manifests, state and trigger callbacks, and theme CSS variables.
+version: "2.0.0"
 license: Apache-2.0
-source: "https://github.com/streamlit/agent-skills"
-attribution: "streamlit/agent-skills by Streamlit"
+source: "https://github.com/streamlit/streamlit"
+attribution: "streamlit/streamlit by Streamlit"
 ---
 
-> **Attribution:** Sourced from [streamlit/agent-skills](https://github.com/streamlit/agent-skills) by [Streamlit](https://streamlit.io).
+> **Attribution:** Sourced from [streamlit/agent-skills](https://github.com/streamlit/agent-skills) and the [`developing-with-streamlit` skill bundled with Streamlit 1.67.0](https://github.com/streamlit/streamlit/tree/1.67.0/lib/streamlit/.agents/skills/developing-with-streamlit) by [Streamlit](https://streamlit.io), licensed Apache-2.0. Modified for this collection.
 
 # Building Streamlit custom components v2
 
-Use Streamlit Custom Components v2 (CCv2) when core Streamlit doesn't have the UI you need and you want to ship a reusable, interactive element (from "tiny inline HTML" to "full bundled frontend app").
+## When to Use
 
-## CRITICAL: CCv2 only — NEVER use v1 APIs
+- The UI needed does not exist as a native Streamlit command (drag-and-drop, canvas, custom visualization)
+- JavaScript or HTML must send events or values back to Python
+- Packaging a reusable component with a frontend build (Vite) and `asset_dir`
+- Migrating away from deprecated `st.components.v1` code
 
-Custom Components **v1 is deprecated and removed**. Every API below belongs to v1 and must **NEVER** appear in any code you write — not in Python, not in JavaScript, not in HTML:
+Use Streamlit Custom Components v2 (CCv2) when core Streamlit doesn’t have the UI you need and you want to ship a reusable, interactive element (from “tiny inline HTML” to “full bundled frontend app”).
 
-**Banned Python APIs (v1):**
-- `st.components.v1` — the entire v1 module
-- `components.declare_component()` — v1 registration
-- `components.html()` — v1 raw HTML embed
+## Prefer a native command first
+
+Before building a component, check the mapping in `skills/using-streamlit-custom-components/SKILL.md` and use the native command if one covers the behavior. If that command is newer than the app's installed Streamlit, suggest upgrading.
+
+Use CCv2 only for UI Streamlit does not provide (for example drag-and-drop or canvas drawing).
+
+## CRITICAL: CCv2 only — NEVER use v1 APIs for new components
+
+Custom Components **v1 is legacy and superseded by v2**. The `st.components.v1` module still exists in Streamlit (e.g., `declare_component` for existing third-party components), but specific v1 APIs like `components.v1.html()` and `components.v1.iframe()` are deprecated. **For new components, always use CCv2.** The following v1 APIs must **NEVER** appear in new code:
+
+**Banned Python APIs (v1 — do not use for new components):**
+- `components.declare_component()` — v1 registration; use `st.components.v2.component()` instead
+- `components.v1.html()` — deprecated; use `st.iframe()` for the same iframe-based behavior, or `st.html()` to insert static HTML/CSS directly into the app
+- `components.v1.iframe()` — deprecated; use `st.iframe()` instead
 
 **Banned JavaScript patterns (v1):**
 - `Streamlit.setComponentValue(...)` — v1 global; use `setStateValue()` / `setTriggerValue()` instead
@@ -49,10 +61,10 @@ Activate when the user mentions any of:
 
 ## Read next (pick the minimum reference)
 
-- **State sync / controlled inputs / callbacks**: see [references/state-sync.md](references/state-sync.md)
-- **Packaged components / `asset_dir` / globs / template-only policy**: see [references/packaged-components.md](references/packaged-components.md)
-- **Theming (`--st-*` tokens) inside Shadow DOM**: see [references/theme-css-variables.md](references/theme-css-variables.md)
-- **Errors and gotchas**: see [references/troubleshooting.md](references/troubleshooting.md)
+- **State sync / controlled inputs / callbacks**: see [state-sync.md](references/state-sync.md)
+- **Packaged components / `asset_dir` / globs / template-only policy**: see [packaged-components.md](references/packaged-components.md)
+- **Theming (`--st-*` tokens) inside Shadow DOM**: see [theme-css-variables.md](references/theme-css-variables.md)
+- **Errors and gotchas**: see [troubleshooting.md](references/troubleshooting.md)
 
 ## Quick decision: inline vs packaged
 
@@ -103,11 +115,10 @@ export default function (component) {
 """,
 )
 
-
 def my_component(
     label: str,
     *,
-    key: str | None = None,
+    key: str | int | None = None,
     on_value_change: Callable[[], None] | None = None,
     on_submitted_change: Callable[[], None] | None = None,
 ):
@@ -175,7 +186,9 @@ result = my_text_input(
     key=KEY,
     data={"value": value},
     on_value_change=lambda: None,  # optional; include to always get `result.value`
-    on_submitted_change=lambda: None,  # optional; include to always get `result.submitted`
+    on_submitted_change=lambda: (
+        None
+    ),  # optional; include to always get `result.submitted`
 )
 
 st.write("value (state):", result.value)
@@ -184,7 +197,7 @@ st.write("submitted (trigger):", result.submitted)
 
 Notes:
 
-- **Inline JS/CSS should be multi-line**. CCv2 treats path-like strings as file references; a multi-line string is unambiguously inline content.
+- **Inline JS/CSS should be multi-line**. CCv2 treats path-like strings as file references; a string with a line break inside it (not just leading or trailing newlines) is unambiguously inline content.
 - Prefer querying under `parentElement` (not `document`) to avoid cross-instance leakage.
 
 ## State and triggers (how to think about keys)
@@ -196,7 +209,7 @@ Notes:
   - Inside `on_submitted_change`: use `st.session_state[key].submitted` (callbacks run before your script body; you don’t have `result` yet).
 - **Defaults**: if you pass `default={...}` for a state key, you must also pass the matching `on_<key>_change` callback parameter.
 
-For the full “controlled input” pattern and pitfalls, see [references/state-sync.md](references/state-sync.md).
+For the full “controlled input” pattern and pitfalls, see [state-sync.md](references/state-sync.md).
 
 ## Packaged components (template-only, mandatory)
 
@@ -216,7 +229,7 @@ Keep these guardrails in mind:
 - **MUST** ensure `js=`/`css=` globs match **exactly one** file under the manifest’s `asset_dir`.
 - **MUST** validate with `streamlit run ...` (plain `python -c "import ..."` can be a false negative for packaged components).
 
-For the full packaged workflow checklist, non-interactive generation, offline usage, and template invariants, see [references/packaged-components.md](references/packaged-components.md).
+For the full packaged workflow checklist, non-interactive generation, offline usage, and template invariants, see [packaged-components.md](references/packaged-components.md).
 
 ## Frontend renderer lifecycle (framework-agnostic)
 
@@ -225,16 +238,17 @@ Your frontend entrypoint is the **default export** function. A few rules keep co
 - Render under `parentElement` (not `document`) so instances don’t collide.
 - If you create per-instance resources (React roots, observers, subscriptions), key them by `parentElement` (e.g. `WeakMap`) so multiple instances don’t overwrite each other.
 - Return a cleanup function to tear down event listeners / UI roots / observers when Streamlit unmounts the component.
+- Expect the default export to run again whenever `data` or the theme changes. Cleanup runs only once, at unmount, using the function returned by the last run, so make each run idempotent: assign handlers (`el.onclick = ...`) instead of stacking `addEventListener` calls, and guard one-time setup with the `WeakMap`.
 
 ## Styling and theming
 
 - Prefer **`isolate_styles=True`** (default). Your component runs in a shadow root and won’t leak styles into the app.
 - Set `isolate_styles=False` only when you need global styling behavior (e.g. Tailwind, global font injection).
 - Streamlit injects a broad set of `--st-*` theme CSS variables (colors, typography, chart palettes, radii, borders, etc.). **Highly recommended:** use these variables so your component automatically adapts to the user’s current Streamlit theme (light/dark/custom) without authoring separate theme variants. Start with the common ones (`--st-text-color`, `--st-primary-color`, `--st-secondary-background-color`) and refer to the full list when you need it:
-  - [references/theme-css-variables.md](references/theme-css-variables.md)
+  - [theme-css-variables.md](references/theme-css-variables.md)
 
 ## Troubleshooting and gotchas
 
 Start here when something “should work” but doesn’t:
 
-- [references/troubleshooting.md](references/troubleshooting.md)
+- [troubleshooting.md](references/troubleshooting.md)

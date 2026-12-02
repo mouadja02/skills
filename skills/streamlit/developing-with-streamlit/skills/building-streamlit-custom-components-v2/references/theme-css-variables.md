@@ -1,3 +1,5 @@
+> **Attribution:** Sourced from [streamlit/agent-skills](https://github.com/streamlit/agent-skills) and the [`developing-with-streamlit` skill bundled with Streamlit 1.67.0](https://github.com/streamlit/streamlit/tree/1.67.0/lib/streamlit/.agents/skills/developing-with-streamlit) by [Streamlit](https://streamlit.io), licensed Apache-2.0. Modified for this collection.
+
 ## Streamlit theme CSS variables for CCv2 components (`--st-*`)
 
 Streamlit injects a set of `--st-*` CSS custom properties into CCv2 components so your component can match the app’s active theme from within your component CSS (including when `isolate_styles=True` and you’re rendering inside a shadow root).
@@ -131,10 +133,16 @@ Per-level convenience variables:
 - `--st-code-font-size`
 - `--st-code-font-weight` (number)
 
+#### Metric value
+
+- `--st-metric-value-font-size`
+- `--st-metric-value-font-weight` (number)
+
 ### Data display tokens (dataframes/tables)
 
 - `--st-dataframe-border-color`
 - `--st-dataframe-header-background-color`
+- `--st-dataframe-header-text-color`
 
 ### Data visualization tokens (chart palettes)
 
@@ -200,6 +208,7 @@ Families:
 - `--st-code-text-color`
 - `--st-dataframe-border-color`
 - `--st-dataframe-header-background-color`
+- `--st-dataframe-header-text-color`
 - `--st-font`
 - `--st-gray-background-color`
 - `--st-gray-color`
@@ -225,6 +234,8 @@ Families:
 - `--st-heading-font-weights`
 - `--st-link-color`
 - `--st-link-underline`
+- `--st-metric-value-font-size`
+- `--st-metric-value-font-weight`
 - `--st-orange-background-color`
 - `--st-orange-color`
 - `--st-orange-text-color`

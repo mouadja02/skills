@@ -11,7 +11,7 @@ These templates are based on official Streamlit demo apps and work out of the bo
 | Template | Description | Key Features |
 |----------|-------------|--------------|
 | **dashboard-seattle-weather** | Weather data exploration dashboard | `st.metric`, `st.pills`, `st.altair_chart`, year comparison |
-| **dashboard-stock-peers** | Stock peer analysis and comparison | `st.multiselect`, normalized charts, peer average calculation |
+| **dashboard-stock-peers** | Stock peer analysis and comparison | `st.multiselect`, normalized `st.echarts_chart` lines with a zoom slider, peer average calculation |
 | **dashboard-stock-peers-snowflake** | Same as above but using Snowflake | `st.connection("snowflake")`, synthetic stock data in SQL |
 
 ### Analytics Dashboard Templates
@@ -20,12 +20,13 @@ These templates demonstrate common dashboard patterns with synthetic data. Repla
 
 | Template | Description | Key Features |
 |----------|-------------|--------------|
-| **dashboard-metrics** | Core metrics dashboard with KPIs | Chart/table toggle, `st.popover` filters, TIME_RANGES (1M/6M/1Y/QTD/YTD/All) |
+| **dashboard-metrics** | Core metrics dashboard with KPIs | `st.metric` KPI row with sparklines, `@st.fragment(parallel=True)` cards with `st.skeleton`, `st.echarts_chart` line/area/bar/point charts with `dataZoom`, chart/table toggle, `st.popover` filters, TIME_RANGES (1M/6M/1Y/QTD/YTD/All) |
 | **dashboard-metrics-snowflake** | Same as above but using Snowflake | `st.connection("snowflake")`, SQL-based data generation |
-| **dashboard-feature-usage** | API endpoint usage analytics | Segmented control, starter kits, normalization toggle, rolling averages |
-| **dashboard-companies** | Company leaderboard with drill-down | Interactive dataframe, sparkline columns, growth scores |
-| **dashboard-compute** | Resource consumption monitoring | `@st.fragment`, `st.popover` filters, TIME_RANGES, line/bar toggle |
+| **dashboard-feature-usage** | API endpoint usage analytics | Segmented control, starter kits, normalization toggle, rolling averages, conditional "Raw data" expander (`on_change="rerun"`) |
+| **dashboard-companies** | Company leaderboard with drill-down | Interactive dataframe, sparkline columns, growth scores, custom cache spinner |
+| **dashboard-compute** | Resource consumption monitoring | `@st.fragment(parallel=True)` with `st.skeleton`, `st.popover` filters, TIME_RANGES, `st.echarts_chart` line/stacked bar toggle |
 | **dashboard-compute-snowflake** | Same as above but using Snowflake | `st.connection("snowflake")`, SQL-based data generation |
+| **dashboard-background-report** | Responsive page with a slow background report | Slow query in `@st.fragment(parallel=True)`, main-script filter that stays responsive, `@st.cache_data(refresh_mode="background")`, `st.skeleton` on quick cards with `st.spinner` for the slow report |
 
 ## Quick Start
 
@@ -35,8 +36,8 @@ These templates demonstrate common dashboard patterns with synthetic data. Repla
 # Navigate to a template directory
 cd templates/apps/dashboard-metrics
 
-# Install dependencies with uv
-uv pip install -e .
+# Sync dependencies from pyproject.toml
+uv sync
 
 # Run the app
 uv run streamlit run streamlit_app.py
@@ -52,13 +53,15 @@ dashboard-{name}/
 └── pyproject.toml      # Dependencies and metadata
 ```
 
+`dashboard-metrics` also ships `.streamlit/config.toml` (a copy of `dense-dashboard`).
+
 ## Canonical Patterns
 
 When creating new templates or adapting existing ones, follow these patterns for consistency.
 
 ### Page Configuration
 
-Always set page config as the first Streamlit call, with `layout="wide"` and a Material icon:
+Set page config near the top of the script, with `layout="wide"` and a Material icon:
 
 ```python
 st.set_page_config(
@@ -105,7 +108,8 @@ def filter_by_time_range(df: pd.DataFrame, x_col: str, time_range: str) -> pd.Da
     else:
         return df
 
-    return df[df[x_col] >= min_date]
+    filtered: pd.DataFrame = df[df[x_col] >= min_date]
+    return filtered
 ```
 
 ### Popover Filters
@@ -132,15 +136,55 @@ def render_page_header(title: str):
             st.rerun()
 ```
 
-### Independent Widget Updates with @st.fragment
+### Independent and parallel card updates with @st.fragment
+
+Wrap each card in `@st.fragment` so widget interactions rerun only that card,
+not the whole page. If a dashboard has multiple cards with independent,
+compute-intensive data loads, add `parallel=True` so those cards run
+concurrently on a full app rerun. Wrap the loading body in `st.skeleton` so each
+card shows a placeholder until its data is ready:
 
 ```python
-@st.fragment
-def metric_card():
+@st.fragment(parallel=True)
+def metric_card(metric_name: str):
     with st.container(border=True):
-        # This widget updates independently without full page rerun
-        ...
+        st.markdown(f"**{metric_name}**")  # Stays stable while the body loads
+        with st.skeleton(height=300):
+            data = load_metric(metric_name)  # Cached; loads in parallel
+            st.line_chart(data, alt=f"{metric_name} over time")
 ```
+
+Keep `st.dialog` / `st.switch_page` out of parallel fragments — gate those
+behind a widget interaction instead, where the fragment reruns sequentially.
+A parallel fragment cannot write to `st.sidebar`, `st.bottom`, or other
+containers created outside it, even from inside the fragment function.
+
+### Data Loading with Caching
+
+Cache the expensive load. Use a `ttl` to keep data fresh and `max_entries` when
+the workload gives a practical entry-count bound. For `st.cache_data`, use
+`max_size` only when the user provides a byte budget or deployment memory
+constraints and the intended allocation across caches determine a per-cache
+budget. It limits serialized bytes for one decorated function, not total process
+memory. Don't guess it from source dataset size, representative or example
+values, or arbitrary constants; ask the user when the memory budget is unknown.
+Combine limits when they address different risks. Use a custom spinner message
+for loaders that run directly in the page. Use `show_spinner=False` only when a
+surrounding loading UI, such as `st.skeleton`, already provides feedback:
+
+```python
+@st.cache_data(ttl="1h", show_spinner="Loading metric data...")
+def load_metric_data() -> pd.DataFrame:
+    """Load metric data. Replace with your actual data source."""
+    # Replace this with:
+    # - API call
+    # - Database query
+    # - Data warehouse query via st.connection
+    return generate_synthetic_data()
+```
+
+Guidelines: real-time data → `ttl="1m"`; metrics/reports → `ttl="5m"`–`"15m"`;
+reference data → `ttl="1h"` or more; static data → no TTL.
 
 ### Snowflake Column Normalization
 
@@ -165,24 +209,14 @@ except Exception as e:
     st.stop()
 ```
 
-### Data Loading with Caching
+## Legacy templates (`templates/apps-legacy/`)
 
-```python
-@st.cache_data(ttl=3600)
-def load_metric_data() -> pd.DataFrame:
-    """Load metric data. Replace with your actual data source."""
-    # Replace this with:
-    # - Snowflake query via st.connection("snowflake")
-    # - API call
-    # - Database query
-    return generate_synthetic_data()
-```
+`apps-legacy/` keeps the earlier editions of `dashboard-companies`, `dashboard-compute`, `dashboard-feature-usage`, `dashboard-metrics`, `dashboard-seattle-weather`, and `dashboard-stock-peers`. They use Altair and the built-in charts instead of `st.echarts_chart` (1.64+), `st.skeleton` (1.59+), and `@st.fragment(parallel=True)` (1.58+), so start from them when the target runtime is pinned below those versions, for example a Streamlit in Snowflake warehouse runtime. The `-snowflake` variants in this folder follow the same earlier patterns.
 
 ## Dependencies
 
 All templates require Python >=3.11 and use:
-- `snowflake-connector-python>=3.3.0` (required — `streamlit[snowflake]` silently skips this on Python 3.12+)
-- `streamlit[snowflake]>=1.54.0`
-- `altair>=5.5.0`
+- `streamlit`
 - `pandas>=2.2.3`
-- `numpy>=1.26.0`
+- `altair>=5.5.0` (templates that chart with `st.altair_chart`)
+- `numpy>=1.26.0` (most templates)

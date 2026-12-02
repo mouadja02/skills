@@ -84,9 +84,11 @@ Copyright (c) 2026 Hallmark contributors.
 
 Source repository: https://github.com/streamlit/agent-skills
 
-The local `streamlit/developing-with-streamlit` package was adapted from the upstream `developing-with-streamlit/` skill package. Individual nested skills retain source and attribution frontmatter. The upstream repository is archived as of 2026-07-25, and its current tree no longer contains the earlier nested-skill layout.
+Current upstream: https://github.com/streamlit/streamlit, path `lib/streamlit/.agents/skills/developing-with-streamlit/` at tag `1.67.0` (commit `89f84a3a8abf0ca28226ad902c945c854e4a763a`). This is the same skill that ships in the Streamlit 1.67.0 wheel and that Snowflake Cortex Code bundles.
 
-License: Apache-2.0.
+The local `streamlit/developing-with-streamlit` package was first adapted from the upstream `developing-with-streamlit/` skill package in streamlit/agent-skills, which was archived on 2026-07-25 when the skill moved into the Streamlit package. In December 2026 the package was refreshed from the 1.67.0 bundled skill: each nested sub-skill now carries the matching upstream reference, local-only sections from the earlier edition are kept, and four sub-skills were added (`making-streamlit-apps-accessible`, `adding-streamlit-authentication`, `testing-streamlit-apps`, `configuring-streamlit-server`). The accessibility reference comes from the upstream `develop` branch at commit `df2d9da251625e4ba6019a6d931096aec25cc777`, because the APIs it relies on shipped in 1.65 but the reference itself had not yet been released. Theme configs and app templates were added from the same 1.67.0 tree; the earlier app templates are kept under `templates/apps-legacy/`. `references/version-requirements.md` and `references/ui-ux-review-checklist.md` are original to this collection.
+
+License: Apache-2.0 (streamlit/streamlit has no NOTICE file).
 
 ## Qdrant Agent Skills
 
@@ -415,7 +417,7 @@ NOTICE.
 ## Attribution Index
 
 <!-- generated:attribution-index:start -->
-751 of 811 skills declare an upstream `source`, across 62 sources. The remaining 60 declare no upstream source.
+755 of 815 skills declare an upstream `source`, across 62 sources. The remaining 60 declare no upstream source.
 
 ### github/awesome-copilot
 
@@ -1067,27 +1069,31 @@ License: Apache-2.0
 | [`llm-tooling/qdrant-search-quality/search-strategies`](../skills/llm-tooling/qdrant-search-quality/search-strategies/SKILL.md) | Apache-2.0 |
 | [`llm-tooling/qdrant-version-upgrade`](../skills/llm-tooling/qdrant-version-upgrade/SKILL.md) | Apache-2.0 |
 
-### streamlit/agent-skills
+### streamlit/streamlit
 
-Source: https://github.com/streamlit/agent-skills
-Credit: streamlit/agent-skills by Streamlit
+Source: https://github.com/streamlit/streamlit
+Credit: streamlit/streamlit by Streamlit
 License: Apache-2.0
 
 | Install path | License |
 | --- | --- |
 | [`streamlit/developing-with-streamlit`](../skills/streamlit/developing-with-streamlit/SKILL.md) | Apache-2.0 |
+| [`streamlit/developing-with-streamlit/skills/adding-streamlit-authentication`](../skills/streamlit/developing-with-streamlit/skills/adding-streamlit-authentication/SKILL.md) | Apache-2.0 |
 | [`streamlit/developing-with-streamlit/skills/building-streamlit-chat-ui`](../skills/streamlit/developing-with-streamlit/skills/building-streamlit-chat-ui/SKILL.md) | Apache-2.0 |
 | [`streamlit/developing-with-streamlit/skills/building-streamlit-custom-components-v2`](../skills/streamlit/developing-with-streamlit/skills/building-streamlit-custom-components-v2/SKILL.md) | Apache-2.0 |
 | [`streamlit/developing-with-streamlit/skills/building-streamlit-dashboards`](../skills/streamlit/developing-with-streamlit/skills/building-streamlit-dashboards/SKILL.md) | Apache-2.0 |
 | [`streamlit/developing-with-streamlit/skills/building-streamlit-multipage-apps`](../skills/streamlit/developing-with-streamlit/skills/building-streamlit-multipage-apps/SKILL.md) | Apache-2.0 |
 | [`streamlit/developing-with-streamlit/skills/choosing-streamlit-selection-widgets`](../skills/streamlit/developing-with-streamlit/skills/choosing-streamlit-selection-widgets/SKILL.md) | Apache-2.0 |
+| [`streamlit/developing-with-streamlit/skills/configuring-streamlit-server`](../skills/streamlit/developing-with-streamlit/skills/configuring-streamlit-server/SKILL.md) | Apache-2.0 |
 | [`streamlit/developing-with-streamlit/skills/connecting-streamlit-to-snowflake`](../skills/streamlit/developing-with-streamlit/skills/connecting-streamlit-to-snowflake/SKILL.md) | Apache-2.0 |
 | [`streamlit/developing-with-streamlit/skills/creating-streamlit-themes`](../skills/streamlit/developing-with-streamlit/skills/creating-streamlit-themes/SKILL.md) | Apache-2.0 |
 | [`streamlit/developing-with-streamlit/skills/displaying-streamlit-data`](../skills/streamlit/developing-with-streamlit/skills/displaying-streamlit-data/SKILL.md) | Apache-2.0 |
 | [`streamlit/developing-with-streamlit/skills/improving-streamlit-design`](../skills/streamlit/developing-with-streamlit/skills/improving-streamlit-design/SKILL.md) | Apache-2.0 |
+| [`streamlit/developing-with-streamlit/skills/making-streamlit-apps-accessible`](../skills/streamlit/developing-with-streamlit/skills/making-streamlit-apps-accessible/SKILL.md) | Apache-2.0 |
 | [`streamlit/developing-with-streamlit/skills/optimizing-streamlit-performance`](../skills/streamlit/developing-with-streamlit/skills/optimizing-streamlit-performance/SKILL.md) | Apache-2.0 |
 | [`streamlit/developing-with-streamlit/skills/organizing-streamlit-code`](../skills/streamlit/developing-with-streamlit/skills/organizing-streamlit-code/SKILL.md) | Apache-2.0 |
 | [`streamlit/developing-with-streamlit/skills/setting-up-streamlit-environment`](../skills/streamlit/developing-with-streamlit/skills/setting-up-streamlit-environment/SKILL.md) | Apache-2.0 |
+| [`streamlit/developing-with-streamlit/skills/testing-streamlit-apps`](../skills/streamlit/developing-with-streamlit/skills/testing-streamlit-apps/SKILL.md) | Apache-2.0 |
 | [`streamlit/developing-with-streamlit/skills/using-streamlit-cli`](../skills/streamlit/developing-with-streamlit/skills/using-streamlit-cli/SKILL.md) | Apache-2.0 |
 | [`streamlit/developing-with-streamlit/skills/using-streamlit-custom-components`](../skills/streamlit/developing-with-streamlit/skills/using-streamlit-custom-components/SKILL.md) | Apache-2.0 |
 | [`streamlit/developing-with-streamlit/skills/using-streamlit-layouts`](../skills/streamlit/developing-with-streamlit/skills/using-streamlit-layouts/SKILL.md) | Apache-2.0 |

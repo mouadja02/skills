@@ -1,26 +1,35 @@
 ---
 name: building-streamlit-dashboards
-description: Use when building a data dashboard in Streamlit — arranging metrics and charts, wiring filters and inputs, and structuring the page so reruns stay fast.
+description: >-
+  Use when building a data dashboard in Streamlit — KPI rows with st.metric, chart and table cards, filter toolbars, st.grid and column layouts, layout-first loading with st.skeleton and parallel fragments, and starting from dashboard templates.
+version: "2.0.0"
 license: Apache-2.0
-source: "https://github.com/streamlit/agent-skills"
-attribution: "streamlit/agent-skills by Streamlit"
+source: "https://github.com/streamlit/streamlit"
+attribution: "streamlit/streamlit by Streamlit"
 ---
 
-> **Attribution:** Sourced from [streamlit/agent-skills](https://github.com/streamlit/agent-skills) by [Streamlit](https://streamlit.io).
+> **Attribution:** Sourced from [streamlit/agent-skills](https://github.com/streamlit/agent-skills) and the [`developing-with-streamlit` skill bundled with Streamlit 1.67.0](https://github.com/streamlit/streamlit/tree/1.67.0/lib/streamlit/.agents/skills/developing-with-streamlit) by [Streamlit](https://streamlit.io), licensed Apache-2.0. Modified for this collection.
 
 # Streamlit dashboards
+
+## When to Use
+
+- Building a KPI, metrics, BI, or monitoring dashboard
+- Arranging metric cards, charts, and tables into a balanced layout
+- Wiring global filters and keeping reruns fast on a data-heavy page
+- Choosing a dashboard template to start from
 
 Compose metrics, charts, and data into clean dashboard layouts.
 
 ## Cards with borders
 
-Use `border=True` to create visual cards. Supported on `st.container`, `st.metric`, `st.columns`, and `st.form`:
+Use `border=True` to create visual cards. Supported on `st.container`, `st.metric`, `st.columns`, `st.grid`, and `st.form`:
 
 ```python
 # Container card
 with st.container(border=True):
     st.subheader("Sales Overview")
-    st.line_chart(sales_data)
+    st.line_chart(sales_data, alt="Sales over time")
 
 # Metric card
 st.metric("Revenue", "$1.2M", "+12%", border=True)
@@ -39,12 +48,12 @@ Add context to cards with headers or bold text:
 # With subheader
 with st.container(border=True):
     st.subheader("Monthly Trends")
-    st.line_chart(data)
+    st.line_chart(data, alt="Monthly trends over time")
 
 # With bold label
 with st.container(border=True):
     st.markdown("**Top Products**")
-    st.dataframe(top_products)
+    st.dataframe(top_products, alt="Top products")
 ```
 
 ## KPI rows
@@ -58,7 +67,30 @@ with st.container(horizontal=True):
     st.metric("Orders", "1.4k", "+5%", border=True)
 ```
 
-Horizontal containers wrap on smaller screens. Prefer them over `st.columns` for metric rows.
+A horizontal container sizes each metric to its content and wraps metrics that don't fit onto the next line. Prefer it for rows where every metric has the same parts (every metric has a `delta`, or none does; the same for `chart_data`).
+
+Use `st.grid` when cards need a fixed layout: equal-width columns that line up across rows. The grid drops a column whenever the columns would get narrower than `min_column_width`, and `grid.cell()` lets a card span columns. It fits metrics with different parts and card walls with several rows. Keep each metric's own `border=True` rather than the grid's cell borders, and pass `height="stretch"` so every card in a row is as tall as the tallest one:
+
+```python
+# A pixel row height also gives every row the same height.
+with st.grid(4, row_height=160, gap="medium"):
+    st.metric("Revenue", "$1.2M", "-7%", border=True, height="stretch")
+    st.metric("Users", "762k", "+12%", border=True, height="stretch")
+    st.metric("Orders", "1.4k", border=True, height="stretch")
+    st.metric("Conversion", "3.2%", "+0.1%", border=True, height="stretch")
+```
+
+For a side-by-side comparison of `st.columns`, `st.grid`, and horizontal containers, see "Side by side: columns vs grid vs horizontal container" in `using-streamlit-layouts`.
+
+## Zero deltas
+
+Streamlit treats numeric zeros and the string `"0"` as zero. It does not parse other string deltas as numbers to choose the arrow and color, so `"0%"` gets a green up-arrow. For a flat period, pass the number `0` as `delta` and put the qualifier text in `delta_description`:
+
+```python
+st.metric("Orders", "1.4k", 0, delta_description="vs. last month", border=True)
+```
+
+Streamlit shows that delta in gray with no arrow.
 
 ## Metrics with sparklines
 
@@ -73,7 +105,7 @@ st.metric(
     "+3.2%",
     border=True,
     chart_data=weekly_values,
-    chart_type="line",  # or "bar"
+    chart_type="line",  # or "bar" or "area"
 )
 ```
 
@@ -86,27 +118,97 @@ Combine cards into a dashboard:
 ```python
 # KPI row
 with st.container(horizontal=True):
-    st.metric("Revenue", "$1.2M", "-7%", border=True, chart_data=rev_trend, chart_type="line")
-    st.metric("Users", "762k", "+12%", border=True, chart_data=user_trend, chart_type="line")
-    st.metric("Orders", "1.4k", "+5%", border=True, chart_data=order_trend, chart_type="bar")
+    st.metric(
+        "Revenue", "$1.2M", "-7%", border=True, chart_data=rev_trend, chart_type="line"
+    )
+    st.metric(
+        "Users", "762k", "+12%", border=True, chart_data=user_trend, chart_type="line"
+    )
+    st.metric(
+        "Orders", "1.4k", "+5%", border=True, chart_data=order_trend, chart_type="bar"
+    )
 
 # Charts row
 col1, col2 = st.columns(2)
 with col1:
     with st.container(border=True):
         st.subheader("Revenue by Region")
-        st.bar_chart(region_data, x="region", y="revenue")
+        st.bar_chart(region_data, x="region", y="revenue", alt="Revenue by region")
 
 with col2:
     with st.container(border=True):
         st.subheader("Monthly Trend")
-        st.line_chart(monthly_data, x="month", y="value")
+        st.line_chart(monthly_data, x="month", y="value", alt="Monthly trend")
 
 # Data table
 with st.container(border=True):
     st.subheader("Recent Orders")
-    st.dataframe(orders_df, hide_index=True)
+    st.dataframe(orders_df, hide_index=True, alt="Recent orders")
 ```
+
+## Choosing charts for a dashboard
+
+Prefer one chart engine per page (see `skills/displaying-streamlit-data/references/charts.md`), and combine engines when a chart needs a type or feature the main one lacks:
+
+- **Operational dashboards** (KPIs, monitoring, several charts driven by the same filters): prefer `st.echarts_chart` for every chart. Filter changes animate from the old values to the new ones, time series get a built-in zoom slider (`dataZoom`), gauges and funnels match the line and bar charts, and dense series stay fast with `sampling` and `large`.
+- **Analytical dashboards** (aggregation, binning, faceting, brushing one chart to filter others): prefer `st.altair_chart`, with the simple charts for quick views.
+- Metric sparklines (`chart_data`) work next to either engine.
+
+```python
+st.echarts_chart(
+    {
+        "tooltip": {"trigger": "axis", "valueFormatter": "dollar"},
+        "dataset": {"source": daily_revenue},  # Columns: date, revenue
+        "xAxis": {"type": "time"},
+        "yAxis": {"type": "value"},
+        "dataZoom": [{"type": "inside"}, {"type": "slider"}],
+        "series": [{"type": "line", "showSymbol": False}],
+    },
+    alt="Daily revenue, rising since March",
+)
+```
+
+The layout examples on this page use simple charts for brevity; the same layouts work with `st.echarts_chart`.
+
+## Smooth loading with parallel fragments + skeletons
+
+When a dashboard has multiple cards with compute-intensive data loads (queries or API calls), combine `@st.fragment(parallel=True)` with `st.skeleton`. The fragments load concurrently on a full app rerun, and each card shows a skeleton until its data is ready—so the dashboard fills in card-by-card instead of blocking on the slowest query.
+
+```python
+@st.cache_data(ttl="15m")
+def load_revenue(): ...  # Slow query / API call
+
+@st.cache_data(ttl="15m")
+def load_orders(): ...  # Another slow query / API call
+
+@st.fragment(parallel=True)
+def revenue_card():
+    with st.container(border=True):
+        st.subheader("Revenue by Region")
+        with st.skeleton(height=260):
+            data = load_revenue()
+            st.bar_chart(data, x="region", y="revenue", alt="Revenue by region")
+
+@st.fragment(parallel=True)
+def orders_card():
+    with st.container(border=True):
+        st.subheader("Recent Orders")
+        with st.skeleton(height=260):
+            data = load_orders()
+            st.dataframe(data, hide_index=True, alt="Recent orders")
+
+col1, col2 = st.columns(2)
+with col1:
+    revenue_card()
+with col2:
+    orders_card()
+```
+
+The `st.skeleton` context manager shows the placeholder while its block runs (after a short delay) and clears it once the content is rendered—anything written inside stays visible. Keep the card title outside the `with` block so it stays stable while the body loads.
+
+Cache the loaders (`@st.cache_data`) so cards render instantly on later reruns. Cards don't each need their own data source: if several cards call the same cached function with the same arguments, the cache's per-key lock runs it once and they share that one result. When you *can* split the work into independent queries, prefer that—parallel fragments overlap independent loads so the dashboard finishes in about the time of the slowest one. See `optimizing-streamlit-performance` for more on parallel fragments and caching.
+
+Put a control that must stay responsive during a slow load in the main script, not inside a card. When one card is much slower than the rest, a control *inside* a fragment stays queued behind the in-progress run until that slow card finishes, whereas a main-script widget reruns the whole script, preempts the run, and refreshes every card together. When cards load in a similar time this doesn't matter and per-card controls are fine.
 
 ## Sidebar filters
 
@@ -116,36 +218,63 @@ Put filters in the sidebar to maximize dashboard space:
 with st.sidebar:
     date_range = st.date_input("Date range", value=(start, end))
     region = st.multiselect("Region", regions, default=regions)
-    
+
 # Main area is all dashboard content
 ```
 
+## Theme and polish
+
+When the user wants a branded or dense KPI look, pair the dashboard with a theme — do not inject CSS for colors or `.block-container` padding.
+
+- Copy `../../templates/themes/_configs/dense-dashboard.toml` into the app’s `.streamlit/config.toml` (compact `paddingTop`/`paddingBottom` + light/dark toggle), or point `theme.base` at a shared brand file
+- Set chart and dataframe brand colors in config (`chartCategoricalColors`, `dataframe*`), not as one-off per-chart hardcodes
+- Start with the cheat sheet and Content padding in `creating-streamlit-themes`
+
+`dashboard-metrics` ships a sample `.streamlit/config.toml` based on `dense-dashboard`.
+
 ## Dashboard templates
 
-Ready-to-use dashboard templates are available in `templates/apps/`:
+Ready-to-use dashboard templates are available in `templates/apps/` (`templates/apps/README.md`):
 
 | Template | Features |
 |----------|----------|
-| `dashboard-metrics` | Metric cards with sparklines, date filtering, focus mode |
-| `dashboard-metrics-snowflake` | Same as above, with Snowflake connection |
-| `dashboard-companies` | Company comparison, filterable data tables |
-| `dashboard-compute` | `@st.fragment` for independent updates, popover filters |
-| `dashboard-compute-snowflake` | Same as above, with Snowflake connection |
-| `dashboard-feature-usage` | Feature adoption tracking, trend analysis |
-| `dashboard-seattle-weather` | Weather data visualization |
-| `dashboard-stock-peers` | Stock peer comparison |
-| `dashboard-stock-peers-snowflake` | Same as above, with Snowflake connection |
+| `dashboard-metrics` | Bordered `st.metric` KPI row with sparklines, `@st.fragment(parallel=True)` cards with `st.skeleton`, chart/table toggle, ECharts time series with zoom sliders, date filtering |
+| `dashboard-companies` | Company comparison with sparkline columns, filterable data tables, custom cache spinner |
+| `dashboard-compute` | `@st.fragment(parallel=True)` with `st.skeleton` for concurrent, independent updates, popover filters, ECharts charts that animate between line and bar |
+| `dashboard-feature-usage` | API endpoint usage analytics, trend analysis, conditional "Raw data" expander (Altair) |
+| `dashboard-seattle-weather` | Exploratory weather data visualization (Altair) |
+| `dashboard-stock-peers` | Stock peer comparison with ECharts time series |
+| `dashboard-background-report` | Slow query in a `@st.fragment(parallel=True)` with a main-script filter, so the page stays responsive while the report loads |
 
-Each template uses synthetic data that can be replaced with real queries. See `templates/apps/README.md` for setup instructions.
+Each template uses synthetic data that can be replaced with real queries. See the templates README (`templates/apps/README.md`) for setup instructions.
+
+## Snowflake and legacy variants
+
+| Template | Folder | Use when |
+|----------|--------|----------|
+| `dashboard-metrics-snowflake` | `templates/apps/` | KPI cards and time series backed by `st.connection("snowflake")` |
+| `dashboard-compute-snowflake` | `templates/apps/` | Credit and resource monitoring with `@st.fragment` and popover filters on Snowflake |
+| `dashboard-stock-peers-snowflake` | `templates/apps/` | Peer comparison with synthetic stock data generated in SQL |
+| Earlier editions of the six public templates | `templates/apps-legacy/` | The runtime is pinned below 1.64 (no `st.echarts_chart`, `st.skeleton`, or parallel fragments) |
+
+The Snowflake variants follow the earlier Altair-based patterns, so they also run on older runtimes such as Streamlit in Snowflake.
 
 ## Related skills
 
-- `using-streamlit-layouts`: Columns, containers, tabs, dialogs
-- `displaying-streamlit-data`: Charts, dataframes, column configuration
-- `optimizing-streamlit-performance`: Caching and fragments for heavy dashboards
+- `skills/using-streamlit-layouts/SKILL.md`: columns, grid, containers, tabs, dialogs
+- `skills/displaying-streamlit-data/SKILL.md`: charts, dataframes, column configuration
+- `skills/optimizing-streamlit-performance/SKILL.md`: caching, fragments, skeletons
+- `skills/creating-streamlit-themes/SKILL.md`: `dense-dashboard` and other theme templates
+- `skills/making-streamlit-apps-accessible/SKILL.md`: `alt=` on every chart and table
 
 ## References
 
+- `creating-streamlit-themes` — Config theming, dense padding, chart palettes (cheat sheet first)
+- `using-streamlit-layouts` — Columns, containers, grids, tabs, dialogs
+- `charts.md` — Choosing chart commands, consistent charts, chart selections
+- `displaying-streamlit-data` — Dataframes, column configuration, metric sparklines
+- `optimizing-streamlit-performance` — Caching and fragments for heavy dashboards
 - [st.container](https://docs.streamlit.io/develop/api-reference/layout/st.container)
 - [st.metric](https://docs.streamlit.io/develop/api-reference/data/st.metric)
 - [st.columns](https://docs.streamlit.io/develop/api-reference/layout/st.columns)
+- [st.grid](https://docs.streamlit.io/develop/api-reference/layout/st.grid)

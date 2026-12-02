@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "generated_at": "2026-12-01T11:30:18.518Z",
+  "generated_at": "2026-12-02T01:29:57.422Z",
   "repo": "mouadja02/skills",
   "default_branch": "main",
-  "count": 811,
+  "count": 815,
   "categories": [
     "agent-design",
     "agent-eval",
@@ -77,7 +77,7 @@
     "react-frontend": 19,
     "research": 1,
     "skills-management": 15,
-    "streamlit": 18,
+    "streamlit": 22,
     "testing": 13
   },
   "skills": [
@@ -8485,10 +8485,21 @@
       "install_path": "streamlit/developing-with-streamlit",
       "path": "skills/streamlit/developing-with-streamlit",
       "depth": 2,
-      "description": "Handles every Streamlit task: creating, editing, and debugging apps, session state, performance (caching, fragments), visual design, custom components (st.components.v2), HTML/JS/CSS integration, and deployment locally or to Snowflake. Use whenever the request involves a Streamlit app.",
+      "description": "Use when working on any Streamlit task: creating, editing, debugging, testing, modernizing, beautifying, theming, or optimizing Streamlit apps — dashboards, chat and agent UIs, multipage apps, data display, layouts, session state, caching and fragments, accessibility, authentication, st.App/ASGI, custom components (st.components.v2), and Snowflake. Routes to focused sub-skills and version-aware templates.",
       "license": "Apache-2.0",
-      "source": "https://github.com/streamlit/agent-skills",
-      "attribution": "streamlit/agent-skills by Streamlit"
+      "source": "https://github.com/streamlit/streamlit",
+      "attribution": "streamlit/streamlit by Streamlit"
+    },
+    {
+      "name": "adding-streamlit-authentication",
+      "category": "streamlit",
+      "install_path": "streamlit/developing-with-streamlit/skills/adding-streamlit-authentication",
+      "path": "skills/streamlit/developing-with-streamlit/skills/adding-streamlit-authentication",
+      "depth": 4,
+      "description": "Use when a Streamlit app must require sign-in — st.login, st.logout, and st.user with an OIDC provider, [auth] secrets configuration, gating pages on st.user.is_logged_in, and reading identity tokens.",
+      "license": "Apache-2.0",
+      "source": "https://github.com/streamlit/streamlit",
+      "attribution": "streamlit/streamlit by Streamlit"
     },
     {
       "name": "building-streamlit-chat-ui",
@@ -8496,10 +8507,10 @@
       "install_path": "streamlit/developing-with-streamlit/skills/building-streamlit-chat-ui",
       "path": "skills/streamlit/developing-with-streamlit/skills/building-streamlit-chat-ui",
       "depth": 4,
-      "description": "Use when building a chat or conversational interface in Streamlit — st.chat_message and st.chat_input, streaming responses, and keeping history in session state.",
+      "description": "Use when building a chat, conversational, or agentic UI in Streamlit — st.chat_message and st.chat_input, streaming with st.write_stream, thinking and tool-call step timelines, suggestions, file and audio input, feedback, and chat history in session state.",
       "license": "Apache-2.0",
-      "source": "https://github.com/streamlit/agent-skills",
-      "attribution": "streamlit/agent-skills by Streamlit"
+      "source": "https://github.com/streamlit/streamlit",
+      "attribution": "streamlit/streamlit by Streamlit"
     },
     {
       "name": "building-streamlit-custom-components-v2",
@@ -8507,10 +8518,10 @@
       "install_path": "streamlit/developing-with-streamlit/skills/building-streamlit-custom-components-v2",
       "path": "skills/streamlit/developing-with-streamlit/skills/building-streamlit-custom-components-v2",
       "depth": 4,
-      "description": "Builds bidirectional Streamlit Custom Components v2 (CCv2) with st.components.v2.component: frontend in React, Svelte, Vue, or plain JS, bundling with Vite, asset_dir, and pyproject.toml manifests. Use when the user mentions CCv2 or needs a custom interactive Streamlit component.",
+      "description": "Use when building or packaging a bidirectional Streamlit custom component with st.components.v2.component — inline HTML/JS/CSS or a bundled React, Svelte, Vue, or plain JS frontend, asset_dir and pyproject.toml manifests, state and trigger callbacks, and theme CSS variables.",
       "license": "Apache-2.0",
-      "source": "https://github.com/streamlit/agent-skills",
-      "attribution": "streamlit/agent-skills by Streamlit"
+      "source": "https://github.com/streamlit/streamlit",
+      "attribution": "streamlit/streamlit by Streamlit"
     },
     {
       "name": "building-streamlit-dashboards",
@@ -8518,10 +8529,10 @@
       "install_path": "streamlit/developing-with-streamlit/skills/building-streamlit-dashboards",
       "path": "skills/streamlit/developing-with-streamlit/skills/building-streamlit-dashboards",
       "depth": 4,
-      "description": "Use when building a data dashboard in Streamlit — arranging metrics and charts, wiring filters and inputs, and structuring the page so reruns stay fast.",
+      "description": "Use when building a data dashboard in Streamlit — KPI rows with st.metric, chart and table cards, filter toolbars, st.grid and column layouts, layout-first loading with st.skeleton and parallel fragments, and starting from dashboard templates.",
       "license": "Apache-2.0",
-      "source": "https://github.com/streamlit/agent-skills",
-      "attribution": "streamlit/agent-skills by Streamlit"
+      "source": "https://github.com/streamlit/streamlit",
+      "attribution": "streamlit/streamlit by Streamlit"
     },
     {
       "name": "building-streamlit-multipage-apps",
@@ -8529,10 +8540,10 @@
       "install_path": "streamlit/developing-with-streamlit/skills/building-streamlit-multipage-apps",
       "path": "skills/streamlit/developing-with-streamlit/skills/building-streamlit-multipage-apps",
       "depth": 4,
-      "description": "Use when a Streamlit app needs more than one page — the pages directory, st.navigation and st.Page, and sharing state across pages.",
+      "description": "Use when a Streamlit app needs more than one page — st.navigation and st.Page with an app_pages folder, top or sidebar navigation, unique page URLs, hidden or conditional pages, programmatic navigation, and sharing state across pages.",
       "license": "Apache-2.0",
-      "source": "https://github.com/streamlit/agent-skills",
-      "attribution": "streamlit/agent-skills by Streamlit"
+      "source": "https://github.com/streamlit/streamlit",
+      "attribution": "streamlit/streamlit by Streamlit"
     },
     {
       "name": "choosing-streamlit-selection-widgets",
@@ -8540,10 +8551,21 @@
       "install_path": "streamlit/developing-with-streamlit/skills/choosing-streamlit-selection-widgets",
       "path": "skills/streamlit/developing-with-streamlit/skills/choosing-streamlit-selection-widgets",
       "depth": 4,
-      "description": "Use when picking a Streamlit input widget for choosing among options — segmented_control, pills, selectbox, multiselect, radio, or feedback. Covers which to use when all options should stay visible versus hidden in a dropdown, and which older patterns are now anti-patterns.",
+      "description": "Use when picking a Streamlit input widget for choosing among options — segmented_control, pills, selectbox, multiselect, radio, toggle, or feedback ratings — including keeping options on one row, select-all, and filtering very large option lists.",
       "license": "Apache-2.0",
-      "source": "https://github.com/streamlit/agent-skills",
-      "attribution": "streamlit/agent-skills by Streamlit"
+      "source": "https://github.com/streamlit/streamlit",
+      "attribution": "streamlit/streamlit by Streamlit"
+    },
+    {
+      "name": "configuring-streamlit-server",
+      "category": "streamlit",
+      "install_path": "streamlit/developing-with-streamlit/skills/configuring-streamlit-server",
+      "path": "skills/streamlit/developing-with-streamlit/skills/configuring-streamlit-server",
+      "depth": 4,
+      "description": "Use when a Streamlit app needs advanced server setup — st.App as an ASGI entry point, custom HTTP routes, middleware, lifespan hooks, programmatic secrets, exception handlers, and mounting inside FastAPI or Starlette.",
+      "license": "Apache-2.0",
+      "source": "https://github.com/streamlit/streamlit",
+      "attribution": "streamlit/streamlit by Streamlit"
     },
     {
       "name": "connecting-streamlit-to-snowflake",
@@ -8551,10 +8573,10 @@
       "install_path": "streamlit/developing-with-streamlit/skills/connecting-streamlit-to-snowflake",
       "path": "skills/streamlit/developing-with-streamlit/skills/connecting-streamlit-to-snowflake",
       "depth": 4,
-      "description": "Use when a Streamlit app must read from or write to Snowflake — st.connection, secrets handling, caching query results, and Streamlit in Snowflake considerations.",
+      "description": "Use when a Streamlit app must read from or write to Snowflake — st.connection, secrets and named connections, caller's-rights connections, cached and parameterized queries, writes, Cortex chat, and Streamlit in Snowflake considerations.",
       "license": "Apache-2.0",
-      "source": "https://github.com/streamlit/agent-skills",
-      "attribution": "streamlit/agent-skills by Streamlit"
+      "source": "https://github.com/streamlit/streamlit",
+      "attribution": "streamlit/streamlit by Streamlit"
     },
     {
       "name": "creating-streamlit-themes",
@@ -8562,10 +8584,10 @@
       "install_path": "streamlit/developing-with-streamlit/skills/creating-streamlit-themes",
       "path": "skills/streamlit/developing-with-streamlit/skills/creating-streamlit-themes",
       "depth": 4,
-      "description": "Use when customizing a Streamlit app's look — theme config options, colors and fonts, light and dark handling, and per-app branding.",
+      "description": "Use when customizing a Streamlit app's look — .streamlit/config.toml theme options, colors, fonts, chart palettes, content padding, light and dark modes, sidebar styling, shared theme.base files, and ready-made theme templates.",
       "license": "Apache-2.0",
-      "source": "https://github.com/streamlit/agent-skills",
-      "attribution": "streamlit/agent-skills by Streamlit"
+      "source": "https://github.com/streamlit/streamlit",
+      "attribution": "streamlit/streamlit by Streamlit"
     },
     {
       "name": "displaying-streamlit-data",
@@ -8573,10 +8595,10 @@
       "install_path": "streamlit/developing-with-streamlit/skills/displaying-streamlit-data",
       "path": "skills/streamlit/developing-with-streamlit/skills/displaying-streamlit-data",
       "depth": 4,
-      "description": "Use when rendering data in Streamlit — dataframes, tables, metrics, and charts. Covers choosing between st.dataframe, st.table, st.metric, and the built-in chart elements versus Plotly, Altair, or Matplotlib.",
+      "description": "Use when rendering data, charts, or media in Streamlit — st.dataframe column config, st.data_editor, selections, ButtonColumn, st.table, metrics, st.echarts_chart and other chart commands, maps, images, video, audio, and PDFs.",
       "license": "Apache-2.0",
-      "source": "https://github.com/streamlit/agent-skills",
-      "attribution": "streamlit/agent-skills by Streamlit"
+      "source": "https://github.com/streamlit/streamlit",
+      "attribution": "streamlit/streamlit by Streamlit"
     },
     {
       "name": "improving-streamlit-design",
@@ -8584,10 +8606,21 @@
       "install_path": "streamlit/developing-with-streamlit/skills/improving-streamlit-design",
       "path": "skills/streamlit/developing-with-streamlit/skills/improving-streamlit-design",
       "depth": 4,
-      "description": "Use when a working Streamlit app looks rough — visual hierarchy, spacing, typography, and layout choices that make the app read as designed rather than default.",
+      "description": "Use when a working Streamlit app looks rough — visual hierarchy, Material icons, badges, spacing, sentence casing, alerts with titles, text alignment, logos, and page config, so the app reads as designed rather than default.",
       "license": "Apache-2.0",
-      "source": "https://github.com/streamlit/agent-skills",
-      "attribution": "streamlit/agent-skills by Streamlit"
+      "source": "https://github.com/streamlit/streamlit",
+      "attribution": "streamlit/streamlit by Streamlit"
+    },
+    {
+      "name": "making-streamlit-apps-accessible",
+      "category": "streamlit",
+      "install_path": "streamlit/developing-with-streamlit/skills/making-streamlit-apps-accessible",
+      "path": "skills/streamlit/developing-with-streamlit/skills/making-streamlit-apps-accessible",
+      "depth": 4,
+      "description": "Use when a Streamlit app must be accessible or reviewed for accessibility — alt text on charts, images, and dataframes, real widget labels, icon-only buttons, page titles, theme and text contrast, and a WCAG-oriented verification checklist.",
+      "license": "Apache-2.0",
+      "source": "https://github.com/streamlit/streamlit",
+      "attribution": "streamlit/streamlit by Streamlit"
     },
     {
       "name": "optimizing-streamlit-performance",
@@ -8595,10 +8628,10 @@
       "install_path": "streamlit/developing-with-streamlit/skills/optimizing-streamlit-performance",
       "path": "skills/streamlit/developing-with-streamlit/skills/optimizing-streamlit-performance",
       "depth": 4,
-      "description": "Use when a Streamlit app feels slow — caching with st.cache_data and st.cache_resource, reducing rerun work, fragments, and handling large dataframes.",
+      "description": "Use when a Streamlit app feels slow — st.cache_data and st.cache_resource (ttl, max_entries, background refresh, async), fragments (parallel, keyed reruns), forms, skipping reruns per widget, st.skeleton loading states, and large data.",
       "license": "Apache-2.0",
-      "source": "https://github.com/streamlit/agent-skills",
-      "attribution": "streamlit/agent-skills by Streamlit"
+      "source": "https://github.com/streamlit/streamlit",
+      "attribution": "streamlit/streamlit by Streamlit"
     },
     {
       "name": "organizing-streamlit-code",
@@ -8608,8 +8641,8 @@
       "depth": 4,
       "description": "Use when deciding how to structure a Streamlit app's files — when to keep everything in one streamlit_app.py, when to split into modules, and how to separate data processing from UI code.",
       "license": "Apache-2.0",
-      "source": "https://github.com/streamlit/agent-skills",
-      "attribution": "streamlit/agent-skills by Streamlit"
+      "source": "https://github.com/streamlit/streamlit",
+      "attribution": "streamlit/streamlit by Streamlit"
     },
     {
       "name": "setting-up-streamlit-environment",
@@ -8617,10 +8650,21 @@
       "install_path": "streamlit/developing-with-streamlit/skills/setting-up-streamlit-environment",
       "path": "skills/streamlit/developing-with-streamlit/skills/setting-up-streamlit-environment",
       "depth": 4,
-      "description": "Use when creating or fixing the Python environment for a Streamlit app — choosing between pip, poetry, conda, and uv, pinning to the latest Streamlit, and setting up an isolated environment before the app runs.",
+      "description": "Use when creating or fixing the Python environment for a Streamlit app — uv, pip, poetry, or conda, pinning a recent Streamlit, pyproject.toml layout, and type checking app code with ty or mypy.",
       "license": "Apache-2.0",
-      "source": "https://github.com/streamlit/agent-skills",
-      "attribution": "streamlit/agent-skills by Streamlit"
+      "source": "https://github.com/streamlit/streamlit",
+      "attribution": "streamlit/streamlit by Streamlit"
+    },
+    {
+      "name": "testing-streamlit-apps",
+      "category": "streamlit",
+      "install_path": "streamlit/developing-with-streamlit/skills/testing-streamlit-apps",
+      "path": "skills/streamlit/developing-with-streamlit/skills/testing-streamlit-apps",
+      "depth": 4,
+      "description": "Use when verifying a Streamlit change or writing automated tests — st.testing.v1.AppTest for headless tests that set widgets and assert on elements, and the agent API (server.enableAgentApi) to drive a running app over HTTP.",
+      "license": "Apache-2.0",
+      "source": "https://github.com/streamlit/streamlit",
+      "attribution": "streamlit/streamlit by Streamlit"
     },
     {
       "name": "using-streamlit-cli",
@@ -8628,10 +8672,10 @@
       "install_path": "streamlit/developing-with-streamlit/skills/using-streamlit-cli",
       "path": "skills/streamlit/developing-with-streamlit/skills/using-streamlit-cli",
       "depth": 4,
-      "description": "Runs Streamlit apps and manages configuration and diagnostics with the Streamlit CLI: streamlit run, config options, and environment checks. Use when starting, configuring, or troubleshooting how a Streamlit app is launched.",
+      "description": "Use when starting, configuring, or troubleshooting how a Streamlit app is launched — streamlit run, config flags, script arguments, streamlit docs for local API lookup, streamlit skills, cache and diagnostics commands, and config precedence.",
       "license": "Apache-2.0",
-      "source": "https://github.com/streamlit/agent-skills",
-      "attribution": "streamlit/agent-skills by Streamlit"
+      "source": "https://github.com/streamlit/streamlit",
+      "attribution": "streamlit/streamlit by Streamlit"
     },
     {
       "name": "using-streamlit-custom-components",
@@ -8639,10 +8683,10 @@
       "install_path": "streamlit/developing-with-streamlit/skills/using-streamlit-custom-components",
       "path": "skills/streamlit/developing-with-streamlit/skills/using-streamlit-custom-components",
       "depth": 4,
-      "description": "Use when Streamlit's core API lacks a needed feature and a third-party community component may fill the gap — finding, installing, evaluating, and wiring up custom components.",
+      "description": "Use when Streamlit's core API seems to lack a feature and a third-party community component might fill the gap — first checking for a native replacement, then finding, vetting, installing, and wiring up a community component.",
       "license": "Apache-2.0",
-      "source": "https://github.com/streamlit/agent-skills",
-      "attribution": "streamlit/agent-skills by Streamlit"
+      "source": "https://github.com/streamlit/streamlit",
+      "attribution": "streamlit/streamlit by Streamlit"
     },
     {
       "name": "using-streamlit-layouts",
@@ -8650,10 +8694,10 @@
       "install_path": "streamlit/developing-with-streamlit/skills/using-streamlit-layouts",
       "path": "skills/streamlit/developing-with-streamlit/skills/using-streamlit-layouts",
       "depth": 4,
-      "description": "Use when structuring a Streamlit page — columns, tabs, containers, expanders, and sidebar composition to control where elements render.",
+      "description": "Use when structuring a Streamlit page — columns, st.grid, horizontal containers, tabs, expanders, popovers, dialogs and side drawers, sidebar, placeholders and skeletons, alignment, spacing, and width and height.",
       "license": "Apache-2.0",
-      "source": "https://github.com/streamlit/agent-skills",
-      "attribution": "streamlit/agent-skills by Streamlit"
+      "source": "https://github.com/streamlit/streamlit",
+      "attribution": "streamlit/streamlit by Streamlit"
     },
     {
       "name": "using-streamlit-markdown",
@@ -8661,10 +8705,10 @@
       "install_path": "streamlit/developing-with-streamlit/skills/using-streamlit-markdown",
       "path": "skills/streamlit/developing-with-streamlit/skills/using-streamlit-markdown",
       "depth": 4,
-      "description": "Covers all Markdown features in Streamlit including GitHub-flavored syntax plus Streamlit extensions like colored text, badges, Material icons, and LaTeX. Use when formatting text in a Streamlit app with st.markdown or related elements.",
+      "description": "Use when formatting text in a Streamlit app — st.markdown and GitHub-flavored Markdown, colored text, badges, Material icons, LaTeX, Mermaid diagrams, Markdown in widget labels, and choosing title, header, caption, code, or st.write_stream.",
       "license": "Apache-2.0",
-      "source": "https://github.com/streamlit/agent-skills",
-      "attribution": "streamlit/agent-skills by Streamlit"
+      "source": "https://github.com/streamlit/streamlit",
+      "attribution": "streamlit/streamlit by Streamlit"
     },
     {
       "name": "using-streamlit-session-state",
@@ -8672,10 +8716,10 @@
       "install_path": "streamlit/developing-with-streamlit/skills/using-streamlit-session-state",
       "path": "skills/streamlit/developing-with-streamlit/skills/using-streamlit-session-state",
       "depth": 4,
-      "description": "Manages state across Streamlit reruns with st.session_state: initialization, widget keys, callbacks, and common pitfalls. Use when values reset on every interaction, widgets lose input, or a multi-step Streamlit flow needs to remember data.",
+      "description": "Use when values reset on every Streamlit interaction, widgets lose input across pages, a value should sync to the URL, or a multi-step flow must remember data — st.session_state, widget keys, callbacks, persist_state, and bind.",
       "license": "Apache-2.0",
-      "source": "https://github.com/streamlit/agent-skills",
-      "attribution": "streamlit/agent-skills by Streamlit"
+      "source": "https://github.com/streamlit/streamlit",
+      "attribution": "streamlit/streamlit by Streamlit"
     },
     {
       "name": "advanced-evaluation",
