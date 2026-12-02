@@ -435,7 +435,7 @@ Store credentials in `st.secrets`, keep `.streamlit/secrets.toml` out of git, an
 
 ```python
 # BAD: Hard-coded secret and SQL string interpolation
-api_key = "my-hardcoded-api-key"
+api_key = "sk-..."  # hard-coded secret
 df = conn.query(f"SELECT * FROM orders WHERE region = '{region}'")
 ```
 

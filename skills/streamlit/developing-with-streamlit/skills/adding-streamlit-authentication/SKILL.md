@@ -78,7 +78,7 @@ the optional `expose_tokens`. Each provider needs its own `client_id`,
 # .streamlit/secrets.toml
 [auth]
 redirect_uri = "http://localhost:8501/oauth2callback"
-cookie_secret = "a-strong-randomly-generated-secret"
+cookie_secret = "xxx"  # long random string, e.g. python -c "import secrets; print(secrets.token_hex(32))"
 client_id = "xxx"
 client_secret = "xxx"
 server_metadata_url = "https://accounts.google.com/.well-known/openid-configuration"
@@ -136,7 +136,7 @@ and is passed to `st.login("<provider>")`.
 # .streamlit/secrets.toml
 [auth]
 redirect_uri = "http://localhost:8501/oauth2callback"
-cookie_secret = "a-strong-randomly-generated-secret"
+cookie_secret = "xxx"  # long random string, e.g. python -c "import secrets; print(secrets.token_hex(32))"
 
 [auth.google]
 client_id = "xxx"
