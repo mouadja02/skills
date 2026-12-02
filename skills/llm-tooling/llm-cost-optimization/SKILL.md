@@ -6,7 +6,7 @@ description: >-
   Profiles spend per completed task from usage logs, then applies levers in order: prompt caching,
   input-token hygiene, agent-loop hygiene, output control, and batch APIs before effort, budget, and
   model-routing tradeoffs validated on an eval. Provider-agnostic, with Anthropic specifics.
-version: "1.1.0"
+version: "1.1.1"
 license: MIT
 source: "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence; https://arxiv.org/abs/2305.05176; https://arxiv.org/abs/2406.18665; https://arxiv.org/abs/2310.05736; https://github.com/NVIDIA-NeMo/Switchyard"
 attribution: "Written for this collection from Anthropic guidance, FrugalGPT, RouteLLM, LLMLingua, and NVIDIA NeMo Switchyard documentation"
@@ -62,8 +62,10 @@ python3 scripts/cost_per_task.py usage.jsonl --input-price <USD/MTok> --output-p
 
 The script (standard library only, path relative to this skill) accepts Anthropic or OpenAI usage
 fields and reports cost per request, per task, and per successful task; cache hit rate; spend by token
-type; and two ceilings: all traffic batched, and every prompt token served from cache. Take prices from
-the provider's pricing page today — never from memory.
+type; and two ceilings: all traffic batched, and every prompt token served from cache. It fails closed
+on malformed or non-finite usage, negative or boolean token counts, invalid cache accounting,
+non-boolean outcomes/batch flags, inconsistent task outcomes, and invalid prices or discounts. Take
+prices from the provider's pricing page today — never from memory.
 
 Read the profile: which token type dominates, how deep the loops run, how much of the prompt repeats,
 and which routes have no user waiting.
