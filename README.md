@@ -1,7 +1,7 @@
 # skills
 
 <!-- generated:catalog-metrics:start -->
-A curated collection of **811 Agent Skills** across **36 categories** for Claude Code, Cursor, and other clients that discover `SKILL.md` files recursively.
+A curated collection of **815 Agent Skills** across **36 categories** for Claude Code, Cursor, and other clients that discover `SKILL.md` files recursively.
 <!-- generated:catalog-metrics:end -->
 
 Each skill is a reusable instruction package with YAML frontmatter and an agent-readable body. Category
@@ -92,7 +92,7 @@ This table is generated from `docs/manifest.json`.
 | [`react-frontend`](./skills/react-frontend/) | 19 | React, Vue, Next.js, mobile frontend frameworks, migrations, and testing. |
 | [`research`](./skills/research/) | 1 | Research workflows, public-record investigation, source collection, and evidence synthesis. |
 | [`skills-management`](./skills/skills-management/) | 15 | Skill authoring, discovery, cleanup, Copilot configuration, and terse interaction modes. |
-| [`streamlit`](./skills/streamlit/) | 18 | Streamlit applications, dashboards, chat UIs, components, layouts, and performance. |
+| [`streamlit`](./skills/streamlit/) | 22 | Streamlit applications, dashboards, chat UIs, components, layouts, and performance. |
 | [`testing`](./skills/testing/) | 13 | Testing, QA, Playwright, pytest, debugging, and evaluation strategy. |
 <!-- generated:category-catalog:end -->
 

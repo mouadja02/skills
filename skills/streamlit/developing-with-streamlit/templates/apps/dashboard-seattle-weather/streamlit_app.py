@@ -1,18 +1,41 @@
-import streamlit as st
+# Copyright (c) Streamlit Inc. (2018-2022) Snowflake Inc. (2022-2026)
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+"""Seattle Weather dashboard exploring the classic Altair case study dataset."""
+
 import altair as alt
+import pandas as pd
 import vega_datasets
 
-
-full_df = vega_datasets.data("seattle_weather")
+import streamlit as st
 
 st.set_page_config(
     # Title and icon for the browser's tab bar:
     page_title="Seattle Weather",
-    page_icon=":mostly_sunny:",
+    page_icon=":material/wb_sunny:",
     # Make the content take up the width of the page:
     layout="wide",
 )
 
+
+@st.cache_data(show_spinner="Loading weather data...")
+def load_weather_data() -> pd.DataFrame:
+    df: pd.DataFrame = vega_datasets.data("seattle_weather")
+    return df
+
+
+full_df = load_weather_data()
 
 """
 # Seattle Weather
@@ -21,14 +44,13 @@ Let's explore the [classic Seattle Weather
 dataset](https://altair-viz.github.io/case_studies/exploring-weather.html)!
 """
 
-""  # Add a little vertical space. Same as st.write("").
-""
+st.space("medium")
 
 """
 ## 2015 Summary
 """
 
-""
+st.space("small")
 
 df_2015 = full_df[full_df["date"].dt.year == 2015]
 df_2014 = full_df[full_df["date"].dt.year == 2014]
@@ -135,8 +157,7 @@ with st.container(horizontal=True, gap="medium"):
             f":material/{weather_icons[weather_name]}: {weather_name.upper()}",
         )
 
-""
-""
+st.space("medium")
 
 """
 ## Compare different years
@@ -149,13 +170,14 @@ selected_years = st.pills(
 
 if not selected_years:
     st.warning("You must select at least 1 year.", icon=":material/warning:")
+    st.stop()
 
 df = full_df[full_df["date"].dt.year.isin(selected_years)]
 
-cols = st.columns([3, 1])
+ratio_cols = st.columns([3, 1])
 
-with cols[0].container(border=True, height="stretch"):
-    "### 🌡️ Temperature"
+with ratio_cols[0].container(border=True, height="stretch"):
+    "### :material/thermostat: Temperature"
 
     st.altair_chart(
         alt.Chart(df)
@@ -173,10 +195,11 @@ with cols[0].container(border=True, height="stretch"):
                 alt.Tooltip("year(date):N", title="Year"),
             ],
         )
-        .configure_legend(orient="bottom")
+        .configure_legend(orient="bottom"),
+        alt="Daily high and low temperatures by year",
     )
 
-with cols[1].container(border=True, height="stretch"):
+with ratio_cols[1].container(border=True, height="stretch"):
     "### Weather distribution"
 
     st.altair_chart(
@@ -186,32 +209,30 @@ with cols[1].container(border=True, height="stretch"):
             alt.Theta("count()"),
             alt.Color("weather:N"),
         )
-        .configure_legend(orient="bottom")
+        .configure_legend(orient="bottom"),
+        alt="Share of days by weather type",
     )
 
 
 cols = st.columns(2)
 
 with cols[0].container(border=True, height="stretch"):
-    "### 💨 Wind"
+    "### :material/air: Wind"
 
     # Prepare data for st.line_chart - pivot by year
     wind_df = df.copy()
     wind_df["month_day"] = wind_df["date"].dt.strftime("%m-%d")
     wind_df["year"] = wind_df["date"].dt.year
-    
-    # Calculate 14-day rolling average per year
+
+    # Pivot to one column per year (mean wind per calendar day)
     wind_pivot = wind_df.pivot_table(
-        index="month_day", 
-        columns="year", 
-        values="wind", 
-        aggfunc="mean"
+        index="month_day", columns="year", values="wind", aggfunc="mean"
     ).sort_index()
-    
-    st.line_chart(wind_pivot, height=300)
+
+    st.line_chart(wind_pivot, height=300, alt="Average wind speed by day of year")
 
 with cols[1].container(border=True, height="stretch"):
-    "### 🌧️ Precipitation"
+    "### :material/water_drop: Precipitation"
 
     st.altair_chart(
         alt.Chart(df)
@@ -226,27 +247,28 @@ with cols[1].container(border=True, height="stretch"):
                 alt.Tooltip("year(date):N", title="Year"),
             ],
         )
-        .configure_legend(orient="bottom")
+        .configure_legend(orient="bottom"),
+        alt="Monthly precipitation totals by year",
     )
 
 cols = st.columns(2)
 
 with cols[0].container(border=True, height="stretch"):
-    "### Monthly weather breakdown"
-    ""
+    "### :material/calendar_month: Monthly weather breakdown"
 
     st.altair_chart(
         alt.Chart(df)
         .mark_bar()
         .encode(
             alt.X("month(date):O", title="month"),
-            alt.Y("count():Q", title="days").stack("normalize"),
+            alt.Y("count():Q", title="days", stack="normalize"),
             alt.Color("weather:N"),
         )
-        .configure_legend(orient="bottom")
+        .configure_legend(orient="bottom"),
+        alt="Monthly mix of weather types",
     )
 
 with cols[1].container(border=True, height="stretch"):
-    "### Raw data"
+    "### :material/table: Raw data"
 
-    st.dataframe(df)
+    st.dataframe(df, hide_index=True, alt="Seattle weather observations")

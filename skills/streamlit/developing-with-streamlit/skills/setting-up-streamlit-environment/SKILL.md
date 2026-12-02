@@ -1,14 +1,22 @@
 ---
 name: setting-up-streamlit-environment
-description: "Use when creating or fixing the Python environment for a Streamlit app — choosing between pip, poetry, conda, and uv, pinning to the latest Streamlit, and setting up an isolated environment before the app runs."
+description: >-
+  Use when creating or fixing the Python environment for a Streamlit app — uv, pip, poetry, or conda, pinning a recent Streamlit, pyproject.toml layout, and type checking app code with ty or mypy.
+version: "2.0.0"
 license: Apache-2.0
-source: "https://github.com/streamlit/agent-skills"
-attribution: "streamlit/agent-skills by Streamlit"
+source: "https://github.com/streamlit/streamlit"
+attribution: "streamlit/streamlit by Streamlit"
 ---
 
-> **Attribution:** Sourced from [streamlit/agent-skills](https://github.com/streamlit/agent-skills) by [Streamlit](https://streamlit.io).
+> **Attribution:** Sourced from [streamlit/agent-skills](https://github.com/streamlit/agent-skills) and the [`developing-with-streamlit` skill bundled with Streamlit 1.67.0](https://github.com/streamlit/streamlit/tree/1.67.0/lib/streamlit/.agents/skills/developing-with-streamlit) by [Streamlit](https://streamlit.io), licensed Apache-2.0. Modified for this collection.
 
 # Streamlit environment
+
+## When to Use
+
+- Starting a new Streamlit project or fixing a broken environment
+- Upgrading Streamlit to get newer APIs
+- Adding a type checker to catch wrong Streamlit API use
 
 Use whatever dependency management the project already has (pip, poetry, conda, etc.). If starting fresh and uv is available, it's a good default—fast, reliable, and creates isolated environments automatically.
 
@@ -16,7 +24,7 @@ If uv is not installed, ask the user before installing it.
 
 ## CRITICAL: Always Use Latest Streamlit
 
-**Always specify `streamlit>=1.53.0`** (or latest) in dependencies. Many Streamlit features and patterns in these skills require recent versions. Older streamlit versions will cause errors with:
+**Always specify the latest version of `streamlit`** in dependencies. Many Streamlit features and patterns in these skills require recent versions. Older streamlit versions will cause errors with:
 - Material icons (`:material/icon_name:`)
 - `st.pills()`, `st.segmented_control()`
 - Modern caching decorators
@@ -115,16 +123,37 @@ name = "my-streamlit-app"
 version = "0.1.0"
 requires-python = ">=3.11"
 dependencies = [
-    "streamlit>=1.53.0",
+    "streamlit",
     "plotly>=5.0.0",
     "snowflake-connector-python>=3.0.0",
 ]
 
-[tool.uv]
-dev-dependencies = [
+[dependency-groups]
+dev = [
     "pytest>=8.0.0",
+    "ty",
 ]
 ```
+
+## Type checking
+
+After editing app Python, type-check the changed files. Streamlit's public API is typed, so wrong API use is reported before the app runs. Use the project's configured checker if it has one. Otherwise use `ty` (recommended), or `mypy` when `ty` is unavailable.
+
+Add a checker as a dev dependency only when the project does not already have one:
+
+```bash
+uv add --dev ty
+uv run ty check streamlit_app.py
+```
+
+If `ty` is unavailable, use `mypy` instead:
+
+```bash
+uv add --dev mypy
+uv run mypy streamlit_app.py
+```
+
+`uv run ty check` with no paths checks the project. Pass the edited files to check only those. With a plain virtual environment, install the checker the same way as other tools (`uv pip install ty` or `uv pip install mypy`) and run `ty check` or `mypy`.
 
 ## References
 

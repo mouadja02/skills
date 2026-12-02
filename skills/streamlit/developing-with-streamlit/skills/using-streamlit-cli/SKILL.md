@@ -1,17 +1,22 @@
 ---
 name: using-streamlit-cli
 description: >-
-  Runs Streamlit apps and manages configuration and diagnostics with the Streamlit CLI: streamlit run,
-  config options, and environment checks. Use when starting, configuring, or troubleshooting how a
-  Streamlit app is launched.
-source: "https://github.com/streamlit/agent-skills"
-attribution: "streamlit/agent-skills by Streamlit"
+  Use when starting, configuring, or troubleshooting how a Streamlit app is launched — streamlit run, config flags, script arguments, streamlit docs for local API lookup, streamlit skills, cache and diagnostics commands, and config precedence.
+version: "2.0.0"
 license: Apache-2.0
+source: "https://github.com/streamlit/streamlit"
+attribution: "streamlit/streamlit by Streamlit"
 ---
 
-> **Attribution:** Sourced from [streamlit/agent-skills](https://github.com/streamlit/agent-skills) by [Streamlit](https://streamlit.io).
+> **Attribution:** Sourced from [streamlit/agent-skills](https://github.com/streamlit/agent-skills) and the [`developing-with-streamlit` skill bundled with Streamlit 1.67.0](https://github.com/streamlit/streamlit/tree/1.67.0/lib/streamlit/.agents/skills/developing-with-streamlit) by [Streamlit](https://streamlit.io), licensed Apache-2.0. Modified for this collection.
 
 # Using the Streamlit CLI
+
+## When to Use
+
+- Running an app with specific ports, headless mode, or config options
+- Looking up a command's exact signature with `streamlit docs`
+- Clearing caches, checking versions, or installing agent skills
 
 The Streamlit CLI is the primary tool for running Streamlit applications and managing configuration. This skill covers all essential commands and configuration options.
 
@@ -20,7 +25,7 @@ The Streamlit CLI is the primary tool for running Streamlit applications and man
 ### Basic syntax
 
 ```bash
-streamlit run [<entrypoint>] [-- config options] [script args]
+streamlit run [<entrypoint>] [--<section>.<option>=<value> ...] [-- script args]
 ```
 
 ### Entrypoint options
@@ -71,7 +76,7 @@ Using `uv run` is the recommended approach because it:
 
 ## Setting configuration with `streamlit run`
 
-Configuration options follow the pattern `--<section>.<option>=<value>` and must come after the script name.
+Configuration options follow the pattern `--<section>.<option>=<value>`. Put them before any ` -- `: everything after ` -- ` goes to the script's `sys.argv`, not to Streamlit.
 
 > **Recommendation:** For persistent configuration, use `.streamlit/config.toml` in your project directory instead of command-line flags. This keeps your run command simple and makes configuration easier to manage and share with your team.
 
@@ -82,9 +87,11 @@ streamlit run app.py --server.port=8080
 streamlit run app.py --server.headless=true
 streamlit run app.py --server.runOnSave=true
 streamlit run app.py --server.address=0.0.0.0
-streamlit run app.py --client.showErrorDetails=false
+streamlit run app.py --client.showErrorDetails=none
 streamlit run app.py --theme.primaryColor=blue
 ```
+
+Nested theme flags follow the same pattern, for example `--theme.sidebar.backgroundColor` or `--theme.light.primaryColor`. Prefer `.streamlit/config.toml` for persistent themes. See `creating-streamlit-themes` for section inheritance, shared `theme.base` files, and `STREAMLIT_THEME_*` names.
 
 ### Combining multiple options
 
@@ -93,7 +100,7 @@ streamlit run app.py \
     --server.port=8080 \
     --server.headless=true \
     --theme.primaryColor=blue \
-    --client.showErrorDetails=false
+    --client.showErrorDetails=none
 ```
 
 ## Passing arguments to your script
@@ -141,6 +148,11 @@ streamlit help
 
 # Open documentation in browser
 streamlit docs
+
+# Look up the signature and docstring of a command
+streamlit docs st.number_input
+streamlit docs number_input
+streamlit docs st.column_config.NumberColumn
 ```
 
 ### Project scaffolding
@@ -157,14 +169,36 @@ streamlit init
 streamlit hello
 ```
 
+### AI-agent skills
+
+```bash
+# Interactive installer for AI-agent skills
+streamlit skills
+
+# Install globally in the user directory
+streamlit skills --global
+
+# Non-interactive installation (skip prompts)
+streamlit skills --yes
+streamlit skills --global --yes
+```
+
+The `streamlit skills` command installs bundled Streamlit skills that help AI coding assistants (Claude Code, Cursor, etc.) build better Streamlit applications.
+
+- **Project mode (default):** Installs skills via symlinks for the current project.
+- **Global mode (`--global`):** Installs a meta skill that gets applied for all projects.
+
 ## Configuration precedence
 
 Configuration can be set in multiple places. Order of precedence (highest to lowest):
 
 1. **Command-line flags** (`--server.port=8080`)
 2. **Environment variables** (`STREAMLIT_SERVER_PORT=8080`)
-3. **Local config** (`.streamlit/config.toml` in project directory)
-4. **Global config** (`~/.streamlit/config.toml`)
+3. **Script-level config** (`.streamlit/config.toml` next to your main script)
+4. **Project-level config** (`.streamlit/config.toml` in the current working directory)
+5. **Global config** (`~/.streamlit/config.toml`)
+
+Script-level and project-level configs are the same path when you run `streamlit run app.py` from the script's directory. They differ when you run from elsewhere, e.g. `streamlit run path/to/app.py` — in that case, the config next to `app.py` takes precedence over the one in your cwd.
 
 ## References
 

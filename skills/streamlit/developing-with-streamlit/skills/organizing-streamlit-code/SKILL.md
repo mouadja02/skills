@@ -1,14 +1,22 @@
 ---
 name: organizing-streamlit-code
-description: "Use when deciding how to structure a Streamlit app's files — when to keep everything in one streamlit_app.py, when to split into modules, and how to separate data processing from UI code."
+description: >-
+  Use when deciding how to structure a Streamlit app's files — when to keep everything in one streamlit_app.py, when to split into modules, and how to separate data processing from UI code.
+version: "2.0.0"
 license: Apache-2.0
-source: "https://github.com/streamlit/agent-skills"
-attribution: "streamlit/agent-skills by Streamlit"
+source: "https://github.com/streamlit/streamlit"
+attribution: "streamlit/streamlit by Streamlit"
 ---
 
-> **Attribution:** Sourced from [streamlit/agent-skills](https://github.com/streamlit/agent-skills) by [Streamlit](https://streamlit.io).
+> **Attribution:** Sourced from [streamlit/agent-skills](https://github.com/streamlit/agent-skills) and the [`developing-with-streamlit` skill bundled with Streamlit 1.67.0](https://github.com/streamlit/streamlit/tree/1.67.0/lib/streamlit/.agents/skills/developing-with-streamlit) by [Streamlit](https://streamlit.io), licensed Apache-2.0. Modified for this collection.
 
 # Streamlit code organization
+
+## When to Use
+
+- A single app file has grown hard to navigate
+- Moving data loading or business logic out of page scripts
+- Setting up imports between pages and shared modules
 
 For most simple apps, keep everything in one file—it's cleaner and more straightforward. The app file should read like a normal Python script for data processing, with a few Streamlit commands sprinkled in.
 
@@ -50,7 +58,7 @@ When you do split, keep Streamlit files focused on UI and move complex logic to 
 import streamlit as st
 from utils.data import load_sales_data, compute_metrics
 
-st.title("Sales Dashboard")
+st.title("Sales dashboard")
 
 start = st.date_input("Start")
 end = st.date_input("End")
@@ -59,34 +67,22 @@ data = load_sales_data(start, end)
 metrics = compute_metrics(data)
 
 st.metric("Revenue", f"${metrics['revenue']:,.0f}")
-st.dataframe(data)
+st.dataframe(data, alt="Sales by day")
 ```
 
-## Avoid if __name__ == "__main__"
+## Omit the `if __name__ == "__main__"` guard
 
-Streamlit apps run the entire file on each interaction. Don't use the main guard in Streamlit files.
+Streamlit executes the app file and each page file with `__name__` set to `"__main__"`, so the guard's body always runs there. Leave it out of those files; it adds nothing and hides the top-level flow.
 
 ```python
-# BAD - don't do this in streamlit_app.py or pages
+# Unnecessary in streamlit_app.py or pages
 if __name__ == "__main__":
     main()
 
-# GOOD - just put the code directly
+# Instead, put the code at the top level
 import streamlit as st
 
 st.title("My App")
-```
-
-The main guard is fine in utility modules for quick testing:
-
-```python
-# utils/data.py
-def load_data(path):
-    ...
-
-# Optional: test this module directly with `python utils/data.py`
-if __name__ == "__main__":
-    print(load_data("test.csv"))
 ```
 
 ## References
