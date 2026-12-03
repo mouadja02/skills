@@ -6,7 +6,7 @@
 
 Agent evaluation, RAG evaluation, memory, autoresearch, benchmarking, and lifecycle improvement.
 
-**Total:** 32 skills.
+**Total:** 33 skills.
 
 ## Skills In This Category
 
@@ -30,6 +30,7 @@ Agent evaluation, RAG evaluation, memory, autoresearch, benchmarking, and lifecy
 | [`autoresearch-setup`](autoresearch-agent/skills/autoresearch-setup/SKILL.md) | `agent-eval/autoresearch-agent/skills/autoresearch-setup` | Set up a new autoresearch experiment interactively. Collects domain, target file, eval command, metric, direction, and evaluator. Use when the user runs /ar:setup or asks to start optimizing a file with the autoresearch loop. |
 | [`autoresearch-status`](autoresearch-agent/skills/autoresearch-status/SKILL.md) | `agent-eval/autoresearch-agent/skills/autoresearch-status` | Shows the autoresearch experiment dashboard: results, active loops, and progress across all experiments. Use when the user runs /ar:status or asks how running experiments or optimization loops are doing. |
 | [`bounded-rag-optimization-experiment`](bounded-rag-optimization-experiment/SKILL.md) | `agent-eval/bounded-rag-optimization-experiment` | Use when an agent will iteratively optimize a RAG pipeline against a public development set while hidden evaluation, grader integrity, budgets, candidate provenance, and checkpoint promotion must remain controlled. |
+| [`coding-agent-task-reward-label-audit`](coding-agent-task-reward-label-audit/SKILL.md) | `agent-eval/coding-agent-task-reward-label-audit` | Use when auditing an existing repository-level coding-agent task collection whose hidden tests act as reward labels. Reproduces empty and gold baselines, executes correct alternatives and wrong-patch counterexamples, repairs or quarantin... |
 | [`database-agent-blast-radius-certification`](database-agent-blast-radius-certification/SKILL.md) | `agent-eval/database-agent-blast-radius-certification` | Use when an agent is about to receive database write access and the team needs evidence of what a mistake can destroy and what recovery removes. |
 | [`eval-driven-dev`](eval-driven-dev/SKILL.md) | `agent-eval/eval-driven-dev` | Improve AI application with evaluation-driven development. Define eval criteria, instrument the application, build golden datasets, observe and evaluate application runs, analyze results, and produce a concrete action plan for improvemen... |
 | [`harness-benchmarking`](harness-benchmarking/SKILL.md) | `agent-eval/harness-benchmarking` | Use when designing evaluation suites for agentic systems, choosing agent benchmarks, measuring multi-agent performance, or critiquing single-score evaluation of agents. Based on arXiv:2605.26112v1. Trigger phrases: "evaluate my agent", "... |

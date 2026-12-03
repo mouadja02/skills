@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "campaign_sha256": "24a7e33a063d9cc26817e8a6e8c5a2750ab8c576596bdd61e2e79ebca533aa37",
+  "collection": "synthetic-example",
+  "collection_revision": "0123456789abcdef0123456789abcdef01234567",
+  "licenses": ["MIT synthetic fixture"],
+  "tasks": [
+    {
+      "task_id": "clamp-retries",
+      "base_commit": "0123456789abcdef0123456789abcdef01234567",
+      "statement_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "gold_patch_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "empty_patch_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "image_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "grader_sha256": "abababababababababababababababababababababababababababababababab",
+      "decision": "keep",
+      "post_repair_verified": false,
+      "planned_trial_ids": ["empty-1", "gold-1", "alt-1", "wrong-1"],
+      "findings": [],
+      "trials": [
+        {
+          "trial_id": "empty-1",
+          "kind": "empty",
+          "expected": "fail",
+          "attempts": [
+            {"outcome": "fail", "patch_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd", "image_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc", "statement_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "grader_sha256": "abababababababababababababababababababababababababababababababab", "command_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee", "log_sha256": "1111111111111111111111111111111111111111111111111111111111111111", "evidence_path": "logs/empty-1-1.json", "duration_ms": 10},
+            {"outcome": "fail", "patch_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd", "image_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc", "statement_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "grader_sha256": "abababababababababababababababababababababababababababababababab", "command_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee", "log_sha256": "2222222222222222222222222222222222222222222222222222222222222222", "evidence_path": "logs/empty-1-2.json", "duration_ms": 11},
+            {"outcome": "fail", "patch_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd", "image_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc", "statement_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "grader_sha256": "abababababababababababababababababababababababababababababababab", "command_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee", "log_sha256": "3333333333333333333333333333333333333333333333333333333333333333", "evidence_path": "logs/empty-1-3.json", "duration_ms": 9}
+          ]
+        },
+        {
+          "trial_id": "gold-1",
+          "kind": "gold",
+          "expected": "pass",
+          "attempts": [
+            {"outcome": "pass", "patch_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "image_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc", "statement_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "grader_sha256": "abababababababababababababababababababababababababababababababab", "command_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee", "log_sha256": "4444444444444444444444444444444444444444444444444444444444444444", "evidence_path": "logs/gold-1-1.json", "duration_ms": 12},
+            {"outcome": "pass", "patch_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "image_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc", "statement_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "grader_sha256": "abababababababababababababababababababababababababababababababab", "command_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee", "log_sha256": "5555555555555555555555555555555555555555555555555555555555555555", "evidence_path": "logs/gold-1-2.json", "duration_ms": 13},
+            {"outcome": "pass", "patch_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "image_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc", "statement_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "grader_sha256": "abababababababababababababababababababababababababababababababab", "command_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee", "log_sha256": "6666666666666666666666666666666666666666666666666666666666666666", "evidence_path": "logs/gold-1-3.json", "duration_ms": 12}
+          ]
+        },
+        {
+          "trial_id": "alt-1",
+          "kind": "correct_alternative",
+          "expected": "pass",
+          "attempts": [
+            {"outcome": "pass", "patch_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff", "image_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc", "statement_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "grader_sha256": "abababababababababababababababababababababababababababababababab", "command_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee", "log_sha256": "7777777777777777777777777777777777777777777777777777777777777777", "evidence_path": "logs/alt-1-1.json", "duration_ms": 14},
+            {"outcome": "pass", "patch_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff", "image_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc", "statement_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "grader_sha256": "abababababababababababababababababababababababababababababababab", "command_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee", "log_sha256": "8888888888888888888888888888888888888888888888888888888888888888", "evidence_path": "logs/alt-1-2.json", "duration_ms": 15},
+            {"outcome": "pass", "patch_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff", "image_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc", "statement_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "grader_sha256": "abababababababababababababababababababababababababababababababab", "command_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee", "log_sha256": "9999999999999999999999999999999999999999999999999999999999999999", "evidence_path": "logs/alt-1-3.json", "duration_ms": 14}
+          ]
+        },
+        {
+          "trial_id": "wrong-1",
+          "kind": "wrong_candidate",
+          "expected": "fail",
+          "attempts": [
+            {"outcome": "fail", "patch_sha256": "0000000000000000000000000000000000000000000000000000000000000000", "image_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc", "statement_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "grader_sha256": "abababababababababababababababababababababababababababababababab", "command_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee", "log_sha256": "1212121212121212121212121212121212121212121212121212121212121212", "evidence_path": "logs/wrong-1-1.json", "duration_ms": 16},
+            {"outcome": "fail", "patch_sha256": "0000000000000000000000000000000000000000000000000000000000000000", "image_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc", "statement_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "grader_sha256": "abababababababababababababababababababababababababababababababab", "command_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee", "log_sha256": "1313131313131313131313131313131313131313131313131313131313131313", "evidence_path": "logs/wrong-1-2.json", "duration_ms": 17},
+            {"outcome": "fail", "patch_sha256": "0000000000000000000000000000000000000000000000000000000000000000", "image_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc", "statement_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "grader_sha256": "abababababababababababababababababababababababababababababababab", "command_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee", "log_sha256": "1414141414141414141414141414141414141414141414141414141414141414", "evidence_path": "logs/wrong-1-3.json", "duration_ms": 16}
+          ]
+        }
+      ]
+    }
+  ]
+}

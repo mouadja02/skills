@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "campaign_id": "synthetic-example-campaign",
+  "collection": "synthetic-example",
+  "collection_revision": "0123456789abcdef0123456789abcdef01234567",
+  "licenses": ["MIT synthetic fixture"],
+  "tasks": [
+    {
+      "task_id": "clamp-retries",
+      "base_commit": "0123456789abcdef0123456789abcdef01234567",
+      "statement_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "gold_patch_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "empty_patch_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "image_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "grader_sha256": "abababababababababababababababababababababababababababababababab",
+      "planned_trials": [
+        {"trial_id": "empty-1", "kind": "empty", "expected": "fail", "patch_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"},
+        {"trial_id": "gold-1", "kind": "gold", "expected": "pass", "patch_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"},
+        {"trial_id": "alt-1", "kind": "correct_alternative", "expected": "pass", "patch_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"},
+        {"trial_id": "wrong-1", "kind": "wrong_candidate", "expected": "fail", "patch_sha256": "0000000000000000000000000000000000000000000000000000000000000000"}
+      ]
+    }
+  ]
+}
