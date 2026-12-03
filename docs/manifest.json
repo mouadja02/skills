@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "generated_at": "2026-12-02T01:29:57.422Z",
+  "generated_at": "2026-12-03T11:32:48.412Z",
   "repo": "mouadja02/skills",
   "default_branch": "main",
-  "count": 815,
+  "count": 816,
   "categories": [
     "agent-design",
     "agent-eval",
@@ -44,7 +44,7 @@
   ],
   "counts_by_category": {
     "agent-design": 56,
-    "agent-eval": 32,
+    "agent-eval": 33,
     "api-backend": 12,
     "business-strategy": 39,
     "cloud-aws": 83,
@@ -860,6 +860,17 @@
       "depth": 2,
       "description": "Use when an agent will iteratively optimize a RAG pipeline against a public development set while hidden evaluation, grader integrity, budgets, candidate provenance, and checkpoint promotion must remain controlled.",
       "license": "MIT"
+    },
+    {
+      "name": "coding-agent-task-reward-label-audit",
+      "category": "agent-eval",
+      "install_path": "agent-eval/coding-agent-task-reward-label-audit",
+      "path": "skills/agent-eval/coding-agent-task-reward-label-audit",
+      "depth": 2,
+      "description": "Use when auditing an existing repository-level coding-agent task collection whose hidden tests act as reward labels. Reproduces empty and gold baselines, executes correct alternatives and wrong-patch counterexamples, repairs or quarantines flawed tasks, and emits an execution-linked release manifest.",
+      "license": "MIT",
+      "source": "https://arxiv.org/abs/2611.30207; https://github.com/Arist12/SWE-Gym-Verified",
+      "attribution": "Original workflow informed by SWE-Gym-Verified taskaudit (Apache-2.0, commit ecb39c8a31eb1d043cc3f1c7bfff7bb86aa89778) and independent benchmark-oracle audits"
     },
     {
       "name": "database-agent-blast-radius-certification",

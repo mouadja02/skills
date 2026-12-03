@@ -417,7 +417,7 @@ NOTICE.
 ## Attribution Index
 
 <!-- generated:attribution-index:start -->
-755 of 815 skills declare an upstream `source`, across 62 sources. The remaining 60 declare no upstream source.
+756 of 816 skills declare an upstream `source`, across 63 sources. The remaining 60 declare no upstream source.
 
 ### github/awesome-copilot
 
@@ -1497,6 +1497,16 @@ License: MIT
 | Install path | License |
 | --- | --- |
 | [`agent-eval/ordinary-hazard-agent-intervention-evaluation`](../skills/agent-eval/ordinary-hazard-agent-intervention-evaluation/SKILL.md) | MIT |
+
+### https://arxiv.org/abs/2611.30207
+
+Source: https://arxiv.org/abs/2611.30207
+Credit: Original workflow informed by SWE-Gym-Verified taskaudit (Apache-2.0, commit ecb39c8a31eb1d043cc3f1c7bfff7bb86aa89778) and independent benchmark-oracle audits
+License: MIT
+
+| Install path | License |
+| --- | --- |
+| [`agent-eval/coding-agent-task-reward-label-audit`](../skills/agent-eval/coding-agent-task-reward-label-audit/SKILL.md) | MIT |
 
 ### https://code.claude.com/docs/en/costs
 
