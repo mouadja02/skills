@@ -114,7 +114,7 @@ Give the agent a workflow like this:
 Use the repo-skills MCP server. Do not load the whole skill library.
 First call list_categories. Pick the most relevant category, then call list_skills.
 Use get_skill for previews. Only call read_skill_doc for the final selected skills.
-If a skill is useful, install it into this workspace's .claude/skills directory.
+If a skill is useful, install it into the absolute path of this workspace's .claude/skills directory.
 ```
 
 The intended interaction is:

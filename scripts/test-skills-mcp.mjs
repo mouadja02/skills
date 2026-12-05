@@ -91,10 +91,11 @@ function listTree(dir) {
 
 // Sends initialize plus one tools/call per entry, then returns the tool
 // results in order. Every stdout line must be a JSON-RPC message.
-function callTools(repo, calls) {
+function callTools(repo, calls, { cwd } = {}) {
   return new Promise((resolve, reject) => {
     const child = spawn(process.execPath, [server, '--no-auto-refresh'], {
       env: { ...process.env, SKILLS_REPO_ROOT: repo },
+      cwd,
       stdio: ['pipe', 'pipe', 'pipe'],
     });
     let stdout = '';
@@ -225,6 +226,33 @@ test('install_skill refuses a destination that overlaps the skill source', async
   assert.match(insideSource.text, /overlaps the skill source/);
   assert.ok(fs.existsSync(path.join(repo, 'skills', 'coding', 'tdd', 'notes.md')), 'source left untouched');
   assert.ok(!fs.existsSync(path.join(repo, 'skills', 'coding', 'tdd', 'tdd')));
+});
+
+test('install_skill refuses a relative destination and one inside the repository', async (t) => {
+  const repo = buildRepo(t);
+  const cwd = tempDir(t, 'skills-mcp-cwd-');
+  const [relative] = await callTools(repo, [
+    ['install_skill', { skill: 'coding/tdd', destination: '.claude/skills' }],
+  ], { cwd });
+  assert.equal(relative.isError, true, relative.text);
+  assert.match(relative.text, /absolute path/);
+  assert.deepEqual(fs.readdirSync(cwd), [], 'nothing installed under the server working directory');
+
+  const [inside] = await callTools(repo, [
+    ['install_skill', { skill: 'coding/tdd', destination: path.join(repo, 'skills', 'other') }],
+  ], { cwd });
+  assert.equal(inside.isError, true, inside.text);
+  assert.match(inside.text, /inside the skills repository/);
+  assert.ok(!fs.existsSync(path.join(repo, 'skills', 'other')), 'repository left untouched');
+
+  const link = path.join(cwd, 'link-into-repo');
+  fs.symlinkSync(path.join(repo, 'skills'), link, 'dir');
+  const [viaLink] = await callTools(repo, [
+    ['install_skill', { skill: 'coding/tdd', destination: link }],
+  ], { cwd });
+  assert.equal(viaLink.isError, true, viaLink.text);
+  assert.match(viaLink.text, /inside the skills repository/);
+  assert.ok(!fs.existsSync(path.join(repo, 'skills', 'tdd')), 'repository left untouched through a symlink');
 });
 
 test('install_skill applies the exclusion policy outside a Git checkout', async (t) => {
