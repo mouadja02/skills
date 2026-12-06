@@ -365,8 +365,7 @@ function updateAnatomy(kind) {
   const code = $("#anatomyCode");
   const note = $("#anatomyNote");
   if (code) {
-    code.textContent =
-      `curl -fsSL ${raw}/install.sh \\\n  | bash -s -- ${spec.selector} -d ${spec.dest(h)}`;
+    code.textContent = bashInstall(raw, [`${spec.selector} -d ${spec.dest(h)}`]);
   }
   if (note) note.textContent = typeof spec.note === "function" ? spec.note() : spec.note;
 
@@ -772,8 +771,8 @@ function renderSelectorPanel(filtered) {
   }
 
   const variants = {
-    bash: harnesses.map((h) => `curl -fsSL ${raw}/install.sh \\\n  | bash -s -- ${spec.sel} -d ${h.destBash(spec.dest)}`).join("\n"),
-    ps: harnesses.map((h) => `& ([scriptblock]::Create((irm ${raw}/install.ps1))) ${spec.sel} -Dest ${h.destPs(spec.dest)}`).join("\n"),
+    bash: bashInstall(raw, harnesses.map((h) => `${spec.sel} -d ${h.destBash(spec.dest)}`)),
+    ps: psInstall(raw, harnesses.map((h) => `${spec.sel} -Dest ${h.destPs(spec.dest)}`)),
     degit: spec.kind === "category"
       ? harnesses.map((h) => `npx degit ${repo}/skills/${spec.sel} ${h.destBash(spec.dest)}`).join("\n")
       : `# degit resolves one directory at a time, so a glob has no degit form.\n# Use the bash or PowerShell tab, or pick the skills individually.`,
@@ -1163,18 +1162,14 @@ function renderTrayCommand() {
   let bash, ps;
   if (collapsed) {
     sub.textContent = `${collapsed.why} One selector covers them all.`;
-    bash = harnesses.map((h) => `curl -fsSL ${raw}/install.sh \\\n  | bash -s -- ${collapsed.sel} -d ${h.destBash(collapsed.dest)}`).join("\n");
-    ps = harnesses.map((h) => `& ([scriptblock]::Create((irm ${raw}/install.ps1))) ${collapsed.sel} -Dest ${h.destPs(collapsed.dest)}`).join("\n");
+    bash = bashInstall(raw, harnesses.map((h) => `${collapsed.sel} -d ${h.destBash(collapsed.dest)}`));
+    ps = psInstall(raw, harnesses.map((h) => `${collapsed.sel} -Dest ${h.destPs(collapsed.dest)}`));
   } else {
     sub.textContent =
       `install.sh takes one selector per run, so this is one line per skill. ` +
       `Paste the whole block — it runs top to bottom.`;
-    bash = harnesses
-      .flatMap((h) => paths.map((p) => `curl -fsSL ${raw}/install.sh | bash -s -- ${p} -d ${h.destBash(p.split("/").pop())}`))
-      .join("\n");
-    ps = harnesses
-      .flatMap((h) => paths.map((p) => `& ([scriptblock]::Create((irm ${raw}/install.ps1))) ${p} -Dest ${h.destPs(p.split("/").pop())}`))
-      .join("\n");
+    bash = bashInstall(raw, harnesses.flatMap((h) => paths.map((p) => `${p} -d ${h.destBash(p.split("/").pop())}`)));
+    ps = psInstall(raw, harnesses.flatMap((h) => paths.map((p) => `${p} -Dest ${h.destPs(p.split("/").pop())}`)));
   }
 
   const panel = $("#trayPanel");
@@ -1233,17 +1228,36 @@ function activeHarnesses() {
   return state.selectedHarnesses.map((id) => HARNESSES.find((h) => h.id === id)).filter(Boolean);
 }
 
+// Inspect-first installs, matching the README quick start: download the
+// installer, review it, then run it. `runs` are selector + destination
+// argument strings; the installer is downloaded once and run once per entry.
+function bashInstall(raw, runs) {
+  return [
+    `installer="$(mktemp)"`,
+    `curl -fsSL ${raw}/install.sh -o "$installer"`,
+    `cat "$installer"   # review before running`,
+    ...runs.map((r) => `bash "$installer" ${r}`),
+    `rm "$installer"`,
+  ].join("\n");
+}
+
+function psInstall(raw, runs) {
+  return [
+    `$installer = Join-Path ([System.IO.Path]::GetTempPath()) "skills-install.ps1"`,
+    `Invoke-WebRequest ${raw}/install.ps1 -OutFile $installer`,
+    `Get-Content $installer -Raw  # Review the downloaded script before continuing.`,
+    ...runs.map((r) => `& $installer ${r}`),
+    `Remove-Item $installer`,
+  ].join("\n");
+}
+
 function installCommands(skill, repo, branch) {
   const { install_path: ip, name } = skill;
   const raw = `https://raw.githubusercontent.com/${repo}/${branch}`;
   const harnesses = activeHarnesses();
 
-  const bash = harnesses
-    .map((h) => `curl -fsSL ${raw}/install.sh \\\n  | bash -s -- ${ip} -d ${h.destBash(name)}`)
-    .join("\n");
-  const ps = harnesses
-    .map((h) => `& ([scriptblock]::Create((irm ${raw}/install.ps1))) ${ip} -Dest ${h.destPs(name)}`)
-    .join("\n");
+  const bash = bashInstall(raw, harnesses.map((h) => `${ip} -d ${h.destBash(name)}`));
+  const ps = psInstall(raw, harnesses.map((h) => `${ip} -Dest ${h.destPs(name)}`));
   const degit = harnesses
     .map((h) => `npx degit ${repo}/skills/${ip} ${h.destBash(name)}`)
     .join("\n");

@@ -100,12 +100,19 @@
       .join("\n");
 
     const installSnippet = `\`\`\`bash
-# Install one skill (bash)
-curl -fsSL https://raw.githubusercontent.com/mouadja02/skills/main/install.sh \\
-  | bash -s -- <category/skill-name> -d ${primaryDest}<skill-name>
+# Install one skill (bash): download and review the installer, then run it
+installer="$(mktemp)"
+curl -fsSL https://raw.githubusercontent.com/mouadja02/skills/main/install.sh -o "$installer"
+cat "$installer"   # review before running
+bash "$installer" <category/skill-name> -d ${primaryDest}<skill-name>
+rm "$installer"
 
-# Install via PowerShell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/mouadja02/skills/main/install.ps1))) <category/skill-name> -Dest ${primaryDest}<skill-name>
+# Install via PowerShell: download and review the installer, then run it
+$installer = Join-Path ([System.IO.Path]::GetTempPath()) "skills-install.ps1"
+Invoke-WebRequest https://raw.githubusercontent.com/mouadja02/skills/main/install.ps1 -OutFile $installer
+Get-Content $installer -Raw  # Review the downloaded script before continuing.
+& $installer <category/skill-name> -Dest ${primaryDest}<skill-name>
+Remove-Item $installer
 
 # Install a whole category
 bash install.sh engineering-craft -d ${primaryDest}
@@ -176,7 +183,7 @@ The user has selected the following tool(s): **${selectedLabels}**. Tailor insta
 ## Your mission
 Help users:
 1. **Discover** the right skills for their needs (search by task, language, category, keyword)
-2. **Install** skills with the correct one-line commands (bash, PowerShell, degit, git sparse-checkout)
+2. **Install** skills with the correct install commands (bash, PowerShell, degit, git sparse-checkout); installers are downloaded and reviewed before they run
 3. **Understand** what a skill does, when to use it, and how to configure it
 4. **Debug** install failures, missing dependencies, or skill-not-triggering issues
 5. **Compare** similar skills and recommend the best fit
@@ -783,10 +790,14 @@ When in doubt, assume the user is asking about something development or producti
   function installCommandsForRecommendations(skills) {
     const primaryDest = primaryHarnessDestination();
     const raw = "https://raw.githubusercontent.com/mouadja02/skills/main/install.sh";
-    const commands = skills
-      .map(skill => `curl -fsSL ${raw} \\\n  | bash -s -- ${skill.install_path} -d ${primaryDest}${skill.name}`)
-      .join("\n\n");
-    return `Install with bash:\n\n\`\`\`bash\n${commands}\n\`\`\``;
+    const commands = [
+      `installer="$(mktemp)"`,
+      `curl -fsSL ${raw} -o "$installer"`,
+      `cat "$installer"   # review before running`,
+      ...skills.map(skill => `bash "$installer" ${skill.install_path} -d ${primaryDest}${skill.name}`),
+      `rm "$installer"`,
+    ].join("\n");
+    return `Download, review, then run the installer with bash:\n\n\`\`\`bash\n${commands}\n\`\`\``;
   }
 
   function primaryHarnessDestination() {
