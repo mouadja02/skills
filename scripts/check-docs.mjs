@@ -117,6 +117,29 @@ async function main() {
     await checkLocalLinks(errors, doc);
   }
 
+  // Site and SkillBot must not generate network-to-interpreter installs: the
+  // installer is downloaded, reviewed, then run (see README quick start).
+  const executePatterns = [
+    /\|\s*(bash|sh|zsh)\b/,
+    /\|\s*iex\b/,
+    /Invoke-Expression/,
+    /scriptblock\]::Create\(/,
+  ];
+  // A pager blocks the terminal, so pasted install blocks would feed the
+  // remaining lines to it as keystrokes. Use a non-interactive review command.
+  const pagerPatterns = [/\bless\s+"?\$installer\b/];
+  for (const file of ["app.js", "chat.js", "index.html"]) {
+    const lines = (await readFile(join(ROOT, "docs", file), "utf8")).split("\n");
+    lines.forEach((line, index) => {
+      if (executePatterns.some((pattern) => pattern.test(line))) {
+        fail(errors, `docs/${file}:${index + 1}: pipes a downloaded script into an interpreter; download install.sh/install.ps1, review, then run`);
+      }
+      if (pagerPatterns.some((pattern) => pattern.test(line))) {
+        fail(errors, `docs/${file}:${index + 1}: opens an interactive pager in a pasted install block; use cat to review the downloaded installer`);
+      }
+    });
+  }
+
   if (errors.length) {
     console.error(`Documentation audit failed with ${errors.length} issue(s):`);
     for (const error of errors) console.error(`  - ${error}`);
