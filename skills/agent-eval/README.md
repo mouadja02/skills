@@ -6,12 +6,13 @@
 
 Agent evaluation, RAG evaluation, memory, autoresearch, benchmarking, and lifecycle improvement.
 
-**Total:** 33 skills.
+**Total:** 34 skills.
 
 ## Skills In This Category
 
 | Skill | Install path | Description |
 | --- | --- | --- |
+| [`agent-memory-behavior-evaluation`](agent-memory-behavior-evaluation/SKILL.md) | `agent-eval/agent-memory-behavior-evaluation` | Use when choosing or promoting an agent memory design (plain RAG, fact extraction, session notes, graph memory) and a recall benchmark cannot show whether the agent acts on what it remembers. Builds matched synthetic behavior probes, sep... |
 | [`agent-memory-governance-evaluation`](agent-memory-governance-evaluation/SKILL.md) | `agent-eval/agent-memory-governance-evaluation` | Use when comparing persistent agent memory backends or changing recall, retention, correction, deletion, or isolation policy. Designs a synthetic, license-aware governance campaign; holds the agent/model constant; verifies traces and lif... |
 | [`agent-trajectory-diagnostics`](agent-trajectory-diagnostics/SKILL.md) | `agent-eval/agent-trajectory-diagnostics` | Use when diagnosing agent benchmarks or runtime failures from trajectories instead of aggregate pass rates. Builds shared action-observation decision landscapes, identifies productive cores and trap regions, profiles Access/Trap/Repair b... |
 | [`agentic-benchmark-task-authoring`](agentic-benchmark-task-authoring/SKILL.md) | `agent-eval/agentic-benchmark-task-authoring` | Author isolated, verifier-hardened agent benchmark tasks. |

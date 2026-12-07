@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "generated_at": "2026-12-04T19:12:41.891Z",
+  "generated_at": "2026-12-07T11:06:07.742Z",
   "repo": "mouadja02/skills",
   "default_branch": "main",
-  "count": 816,
+  "count": 817,
   "categories": [
     "agent-design",
     "agent-eval",
@@ -44,7 +44,7 @@
   ],
   "counts_by_category": {
     "agent-design": 56,
-    "agent-eval": 33,
+    "agent-eval": 34,
     "api-backend": 12,
     "business-strategy": 39,
     "cloud-aws": 83,
@@ -670,6 +670,17 @@
       "path": "skills/agent-design/trading-agent-builder",
       "depth": 2,
       "description": "Builds AI-powered trading and financial analysis agents with multi-agent LLM architectures: research pipelines, sentiment signals, portfolio optimization, backtesting, risk guardrails, and market monitoring. Use when designing or implementing an LLM-based trading or market-analysis system."
+    },
+    {
+      "name": "agent-memory-behavior-evaluation",
+      "category": "agent-eval",
+      "install_path": "agent-eval/agent-memory-behavior-evaluation",
+      "path": "skills/agent-eval/agent-memory-behavior-evaluation",
+      "depth": 2,
+      "description": "Use when choosing or promoting an agent memory design (plain RAG, fact extraction, session notes, graph memory) and a recall benchmark cannot show whether the agent acts on what it remembers. Builds matched synthetic behavior probes, separates retrieval from application, and returns a bootstrap-backed promote-or-keep-baseline decision.",
+      "license": "MIT",
+      "source": "https://arxiv.org/abs/2611.22179; https://github.com/Jingyu6/rag-in-a-trenchcoat; https://arxiv.org/abs/2612.06319",
+      "attribution": "Original workflow informed by RAG in a Trenchcoat by Liu et al. (Apache-2.0, commit e9652c4984880787599df3117fde8fd5a0c0af46) and NoteTaker (arXiv 2612.06319, facts only); no upstream code, prompts, or data are copied"
     },
     {
       "name": "agent-memory-governance-evaluation",

@@ -1,0 +1,32 @@
+{
+  "schema": "agent-memory-behavior-campaign/v1",
+  "campaign_id": "memory-behavior-REPLACE-WITH-DATE",
+  "decision": "Which memory design, if any, replaces the plain baseline for this agent?",
+  "seed": 20260101,
+  "n_boot": 2000,
+  "confidence": 0.95,
+  "min_scenarios_per_probe": 20,
+  "min_gain_pp": 0,
+  "max_token_ratio": 2.0,
+  "max_ungraded_fraction": 0,
+  "baseline": "plain_hybrid_rag",
+  "no_memory_control": "no_memory",
+  "ceiling": "full_history",
+  "systems": {
+    "no_memory": {"complexity_rank": 0, "role": "leak control: same reader, empty memory"},
+    "plain_hybrid_rag": {"complexity_rank": 1, "role": "baseline: raw blocks + keyword/embedding retrieval, chronological rendering"},
+    "fact_extractor": {"complexity_rank": 2, "role": "candidate: atomic fact extraction"},
+    "session_notes": {"complexity_rank": 2, "role": "candidate: per-session summary notes"},
+    "full_history": {"complexity_rank": 3, "role": "ceiling: strong reader sees the whole history"}
+  },
+  "probes": ["rule_positive", "rule_negative", "style_induction", "procedure_induction", "multi_turn_rule", "supersession"],
+  "required_probes": ["rule_positive", "rule_negative", "procedure_induction"],
+  "frozen": {
+    "reader_model": "REPLACE: pinned model id and version",
+    "grader_models": ["REPLACE: grader from a different vendor than the reader", "REPLACE: second grader"],
+    "memory_budget_tokens": 0,
+    "scenario_set_sha256": "REPLACE: digest of the frozen scenario JSONL",
+    "grader_rubric_sha256": "REPLACE: digest of the frozen grader prompt/rubric",
+    "adapter_commit": "REPLACE: commit of the reset/ingest/retrieve/answer adapter"
+  }
+}
