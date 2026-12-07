@@ -417,7 +417,7 @@ NOTICE.
 ## Attribution Index
 
 <!-- generated:attribution-index:start -->
-756 of 816 skills declare an upstream `source`, across 63 sources. The remaining 60 declare no upstream source.
+757 of 817 skills declare an upstream `source`, across 64 sources. The remaining 60 declare no upstream source.
 
 ### github/awesome-copilot
 
@@ -1487,6 +1487,16 @@ License: MIT
 | Install path | License |
 | --- | --- |
 | [`agent-eval/agent-memory-governance-evaluation`](../skills/agent-eval/agent-memory-governance-evaluation/SKILL.md) | MIT |
+
+### https://arxiv.org/abs/2611.22179
+
+Source: https://arxiv.org/abs/2611.22179
+Credit: Original workflow informed by RAG in a Trenchcoat by Liu et al. (Apache-2.0, commit e9652c4984880787599df3117fde8fd5a0c0af46) and NoteTaker (arXiv 2612.06319, facts only); no upstream code, prompts, or data are copied
+License: MIT
+
+| Install path | License |
+| --- | --- |
+| [`agent-eval/agent-memory-behavior-evaluation`](../skills/agent-eval/agent-memory-behavior-evaluation/SKILL.md) | MIT |
 
 ### https://arxiv.org/abs/2611.26553v1
 
