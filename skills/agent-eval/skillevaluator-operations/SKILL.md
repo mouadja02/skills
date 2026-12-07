@@ -34,14 +34,14 @@ Do not activate for ordinary application-code review, generic LLM benchmarking, 
    ```bash
    gh release download v1.4.0 --repo NVIDIA/SkillEvaluator \
      --pattern 'skillevaluator-1.4.0-py3-none-any.whl' --pattern SHA256SUMS.txt
-   sha256sum -c SHA256SUMS.txt --ignore-missing
+   sha256sum -c SHA256SUMS.txt --ignore-missing   # macOS: shasum -a 256 -c SHA256SUMS.txt --ignore-missing
    uv tool install ./skillevaluator-1.4.0-py3-none-any.whl
    # Only when the selected claim needs Tier 2, Tier 3, or dependency auditing:
    uv tool install --reinstall \
      "skillevaluator[all] @ file://$PWD/skillevaluator-1.4.0-py3-none-any.whl"
    skillevaluator --version
    ```
-   The expected wheel digest is `52b62acc511bd982659f84677392338ef0b05f7092f5dfc3310e90ac07e9f23d`. The base install is sufficient for keyless static work; the `all` extra adds provider, Harbor, and security dependencies and must not be installed unless the selected tier needs them. Installation and release downloads are networked writes: inspect the immutable release, package hashes, and available provenance, and obtain approval when the environment requires it. Do not assume a version-specific flag or subcommand exists — confirm it from the installed `--help` or the package's own command registry.
+   The `file://$PWD/...` form is POSIX; on Windows, use a drive-letter URL such as `file:///C:/path/skillevaluator-1.4.0-py3-none-any.whl`. The expected wheel digest is `52b62acc511bd982659f84677392338ef0b05f7092f5dfc3310e90ac07e9f23d`. The base install is sufficient for keyless static work; the `all` extra adds provider, Harbor, and security dependencies and must not be installed unless the selected tier needs them. Installation and release downloads are networked writes: inspect the immutable release, package hashes, and available provenance, and obtain approval when the environment requires it. Do not assume a version-specific flag or subcommand exists — confirm it from the installed `--help` or the package's own command registry.
 3. Never print, echo, commit, or place provider keys in evaluation configuration. Keys stay in the host environment.
 4. Treat the target skill and its scripts as untrusted. Read scripts before any runtime evaluation; use synthetic inputs and no production credentials.
 5. Read [references/tier-selection.md](references/tier-selection.md) before selecting a tier. Read [references/reporting-and-ci.md](references/reporting-and-ci.md) before publishing a verdict or CI gate.
@@ -130,7 +130,7 @@ skillevaluator validate <bundle-dir> --tiers 1 \
 
 Use `.` for the bundle root and the exact bundle-relative member path for each member. Do not combine `--skillspector-baseline-for` with the single-target `--skillspector-baseline` or `--hook-waivers`; duplicate or unknown units are usage errors. Bundle-root Markdown links must resolve against the staged package, and layout checks use the nearest applicable folder marker.
 
-Preserve the saved bundle static and runtime snapshots. SkillEvaluator 1.4 exposes `load_plugin_runtime_report`, `render_plugin_runtime_reports`, and `render_plugin_static_reports` from `skillevaluator.reporting` so reviewed code can replay saved bundle evidence without reopening the source tree. Reject conflicting run snapshots rather than silently choosing one.
+Preserve the saved bundle static and runtime snapshots. SkillEvaluator 1.4 exposes `load_plugin_runtime_report`, `render_plugin_runtime_reports`, and `render_plugin_static_reports` from `skillevaluator.reporting` so reviewed code can replay saved bundle evidence without reopening the source tree. Confirm these names exist in the installed release (for example `python -c "import skillevaluator.reporting as r; print(dir(r))"`) before relying on them. Reject conflicting run snapshots rather than silently choosing one.
 
 **Live A/B / Tier 3:** follow the isolation and trial plan in the reference. A smoke run with `--max-cases 1` is readiness evidence only, never publication evidence.
 

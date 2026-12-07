@@ -70,7 +70,7 @@ skillevaluator validate <bundle-dir> --full -c \
   -r json,markdown,sarif,junit -o <report-dir>
 ```
 
-`--full` requests all three tiers. Bundle Tier 3 is opt-in through `--full`, `--tier3`, or a tier selection containing `3`; it is advisory by default and becomes an exit-code gate only with `--block-on-agent-eval`. Autopilot does not apply to a bundle, and SkillEvaluator does not generate a starter dataset for one. Require reviewed cases already present in the bundle or member skills before model spend.
+`--full` requests all three tiers. Bundle Tier 3 is opt-in through `--full`, `--tier3`, or a tier selection containing `3`; it is advisory by default and becomes an exit-code gate only with `--block-on-agent-eval`. Autopilot does not apply to a bundle, and SkillEvaluator does not generate a starter dataset for one. Require reviewed cases already present in the bundle or member skills before model spend; if none exist, report Tier 3 as not run, never as passed.
 
 Scope a reviewed security baseline to each scan unit:
 

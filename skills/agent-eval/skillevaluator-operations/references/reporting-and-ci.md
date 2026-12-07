@@ -108,7 +108,7 @@ with:
   sarif-category: skillevaluator-tier1
 ```
 
-Use a stable `sarif-category` so reruns replace the same analysis instead of creating unrelated result streams. Changed-only scans and fork pull requests skip SARIF publication; do not report that skip as a successful Code Scanning upload. Code Scanning must be enabled, and the caller—not an untrusted fork workflow—must hold `security-events: write`.
+Pin the reusable workflow in the caller's `uses:` line to a reviewed commit SHA rather than a mutable tag or branch. Use a stable `sarif-category` so reruns replace the same analysis instead of creating unrelated result streams. Changed-only scans and fork pull requests skip SARIF publication; do not report that skip as a successful Code Scanning upload. Code Scanning must be enabled, and the caller—not an untrusted fork workflow—must hold `security-events: write`.
 
 CI must pin the package version, Python version, policy file, target paths, and report retention. Keep provider keys in CI secrets and never expose untrusted fork workflows to privileged secrets.
 
