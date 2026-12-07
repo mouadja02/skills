@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-03T11:32:48.412Z",
+  "generated_at": "2026-12-04T19:12:41.891Z",
   "repo": "mouadja02/skills",
   "default_branch": "main",
   "count": 816,
@@ -1011,7 +1011,7 @@
       "depth": 2,
       "description": "Use when validating, comparing, or release-gating agent skills with NVIDIA SkillEvaluator — choose a static, overlap, harness, or live A/B tier; forecast dependencies and cost; run with explicit isolation and permission gates; and report exact evidence without overstating skipped tiers.",
       "license": "Apache-2.0",
-      "source": "https://github.com/NVIDIA/SkillEvaluator/tree/v1.2.1/skills/skillevaluator",
+      "source": "https://github.com/NVIDIA/SkillEvaluator/tree/v1.4.0/skills/skillevaluator",
       "attribution": "NVIDIA/SkillEvaluator by NVIDIA Corporation"
     },
     {
