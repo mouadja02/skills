@@ -2,18 +2,18 @@
 name: skillevaluator-operations
 description: >-
   Use when validating, comparing, or release-gating agent skills with NVIDIA SkillEvaluator — choose a static, overlap, harness, or live A/B tier; forecast dependencies and cost; run with explicit isolation and permission gates; and report exact evidence without overstating skipped tiers.
-version: "1.2.0"
+version: "1.3.0"
 license: Apache-2.0
-source: "https://github.com/NVIDIA/SkillEvaluator/tree/v1.2.1/skills/skillevaluator"
+source: "https://github.com/NVIDIA/SkillEvaluator/tree/v1.4.0/skills/skillevaluator"
 attribution: "NVIDIA/SkillEvaluator by NVIDIA Corporation"
-compatibility: "Python 3.12-3.14; skillevaluator 1.2.1. Tier 3 additionally requires a supported agent, provider access, and an isolated runtime."
+compatibility: "Python 3.12-3.14; skillevaluator 1.4.0. Tier 3 additionally requires a supported agent, provider access, and an isolated runtime."
 ---
 
-> **Attribution:** Adapted from [NVIDIA/SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator/tree/v1.2.1/skills/skillevaluator) by NVIDIA Corporation, licensed Apache-2.0. Modified for this collection.
+> **Attribution:** Adapted from [NVIDIA/SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator/tree/v1.4.0/skills/skillevaluator) by NVIDIA Corporation, licensed Apache-2.0. Modified for this collection.
 
 # SkillEvaluator Operations
 
-Choose the smallest evaluation tier that proves the requested claim, run it only when its dependencies and side effects are understood, and distinguish measured evidence from missing coverage. This workflow targets SkillEvaluator `1.2.1`; check `skillevaluator <command> --help` before relying on a flag with another release. `harness-check`, the Tier 3 `--backend` selector, and the CI bundle arrived in the 1.0 series, so older releases cannot run the complete workflow — upgrade instead of substituting a guessed command.
+Choose the smallest evaluation tier that proves the requested claim, run it only when its dependencies and side effects are understood, and distinguish measured evidence from missing coverage. This workflow targets SkillEvaluator `1.4.0`; check `skillevaluator <command> --help` before relying on a flag with another release. Version 1.4 adds full bundle evaluation, scoped bundle security baselines, retained bundle-report replay, and opt-in SARIF publication for complete Tier 1 CI scans.
 
 ## When to Use
 
@@ -22,18 +22,26 @@ Choose the smallest evaluation tier that proves the requested claim, run it only
 - Find repeated guidance or semantic overlap within a skill catalog.
 - Compare agent behavior with and without a skill, including pass@k and Skill Lift.
 - Add evidence-producing skill gates to CI or interpret SkillEvaluator reports and exit codes.
+- Evaluate a packaged plugin bundle across static checks, overlap, and live behavior without flattening member-level evidence.
+- Re-render retained bundle evidence after the original run without rescanning the source tree.
 
-Do not activate for ordinary application-code review, generic LLM benchmarking, or writing the target skill's domain content. Use `skill-smell-audit` for a dependency-free authoring review and `eval-driven-dev` for Python LLM applications.
+Do not activate for ordinary application-code review, generic LLM benchmarking, or writing the target skill's domain content. Use `skill-smell-audit` for a dependency-free authoring review and `eval-driven-dev` for Python LLM applications. Do not install or invoke SkillEvaluator for those non-skill jobs.
 
 ## Prerequisites
 
 1. Confirm the exact target path and requested claim.
-2. Require Python `>=3.12,<3.15` (the package declares the same bound) and pin the CLI for reproducibility:
+2. Require Python `>=3.12,<3.15` (the package declares the same bound) and pin the CLI for reproducibility. Use the immutable v1.4.0 release wheel and verify it instead of assuming a package registry has the same artifact:
    ```bash
-   uv tool install 'skillevaluator==1.2.1'
+   gh release download v1.4.0 --repo NVIDIA/SkillEvaluator \
+     --pattern 'skillevaluator-1.4.0-py3-none-any.whl' --pattern SHA256SUMS.txt
+   sha256sum -c SHA256SUMS.txt --ignore-missing   # macOS: shasum -a 256 -c SHA256SUMS.txt --ignore-missing
+   uv tool install ./skillevaluator-1.4.0-py3-none-any.whl
+   # Only when the selected claim needs Tier 2, Tier 3, or dependency auditing:
+   uv tool install --reinstall \
+     "skillevaluator[all] @ file://$PWD/skillevaluator-1.4.0-py3-none-any.whl"
    skillevaluator --version
    ```
-   Installation is a networked write: inspect the immutable release, package hashes, and available provenance, and obtain approval when the environment requires it. Do not assume a version-specific flag or subcommand exists — confirm it from the installed `--help` or the package's own command registry.
+   The `file://$PWD/...` form is POSIX; on Windows, use a drive-letter URL such as `file:///C:/path/skillevaluator-1.4.0-py3-none-any.whl`. The expected wheel digest is `52b62acc511bd982659f84677392338ef0b05f7092f5dfc3310e90ac07e9f23d`. The base install is sufficient for keyless static work; the `all` extra adds provider, Harbor, and security dependencies and must not be installed unless the selected tier needs them. Installation and release downloads are networked writes: inspect the immutable release, package hashes, and available provenance, and obtain approval when the environment requires it. Do not assume a version-specific flag or subcommand exists — confirm it from the installed `--help` or the package's own command registry.
 3. Never print, echo, commit, or place provider keys in evaluation configuration. Keys stay in the host environment.
 4. Treat the target skill and its scripts as untrusted. Read scripts before any runtime evaluation; use synthetic inputs and no production credentials.
 5. Read [references/tier-selection.md](references/tier-selection.md) before selecting a tier. Read [references/reporting-and-ci.md](references/reporting-and-ci.md) before publishing a verdict or CI gate.
@@ -103,6 +111,27 @@ skillevaluator tier2 <skill-dir> --catalog <catalog.json> -r cli,json -o <report
 
 This requires embeddings/provider access. Record the compared catalog revision and thresholds.
 
+**Packaged plugin or bundle:**
+
+```bash
+skillevaluator validate <bundle-dir> --full -c \
+  -r json,markdown,sarif,junit -o <report-dir>
+```
+
+For a supported bundle manifest, `--full` requests all three tiers on the unchanged bundle tree. Unlike a single skill, a bundle does not use autopilot or generate a starter dataset: Tier 3 cases must already come from the bundle or its member skills. Tier 3 is advisory by default; add `--block-on-agent-eval` only after variance, spend, sandboxing, and false-failure rates justify a blocking gate. Compatible native adapters can evaluate native-only bundles containing hooks, LSP servers, or settings, but the report must name any component kind that remained untested.
+
+Apply reviewed SkillSpector suppressions per scan unit rather than sharing one broad baseline:
+
+```bash
+skillevaluator validate <bundle-dir> --tiers 1 \
+  --skillspector-baseline-for . <bundle-root-baseline.yaml> \
+  --skillspector-baseline-for skills/<member> <member-baseline.yaml>
+```
+
+Use `.` for the bundle root and the exact bundle-relative member path for each member. Do not combine `--skillspector-baseline-for` with the single-target `--skillspector-baseline` or `--hook-waivers`; duplicate or unknown units are usage errors. Bundle-root Markdown links must resolve against the staged package, and layout checks use the nearest applicable folder marker.
+
+Preserve the saved bundle static and runtime snapshots. SkillEvaluator 1.4 exposes `load_plugin_runtime_report`, `render_plugin_runtime_reports`, and `render_plugin_static_reports` from `skillevaluator.reporting` so reviewed code can replay saved bundle evidence without reopening the source tree. Confirm these names exist in the installed release (for example `python -c "import skillevaluator.reporting as r; print(dir(r))"`) before relying on them. Reject conflicting run snapshots rather than silently choosing one.
+
 **Live A/B / Tier 3:** follow the isolation and trial plan in the reference. A smoke run with `--max-cases 1` is readiness evidence only, never publication evidence.
 
 ### 4. Validate the evaluation dataset before live runs
@@ -125,7 +154,7 @@ agent runs = cases × attempts × agents × 2
 
 The factor `2` is baseline plus with-skill. Add judge/provider calls separately. Obtain approval for the exact plan, provider use, and sandbox. Default to Docker; local mode is experimental and appropriate only for trusted skills under reviewed Bubblewrap/Seatbelt containment.
 
-Name the execution backend explicitly. `1.2.1` accepts `--backend harbor` (default) or `--backend nemo-gym` once NeMo Gym is configured; the backends differ in agent harness, grading, and sandbox, so record which one produced a run and never compare results collected under different backends.
+Name the execution backend explicitly. `1.4.0` accepts `--backend harbor` (default) or `--backend nemo-gym` once NeMo Gym is configured; the backends differ in agent harness, grading, and sandbox, so record which one produced a run and never compare results collected under different backends.
 
 ### 6. Execute and preserve evidence
 
@@ -143,7 +172,7 @@ Never use `--skip-baseline` for a lift claim. Use `--skip-with-skill` only for a
 
 ### 7. Interpret reports, not console impressions
 
-Capture the exact command, exit code, CLI version, report path, and source revision. Read JSON fields and publication semantics from the reporting reference. For multiple attempts, report both pass@k and pass^k and read the paired-case lift estimate, 95% bootstrap interval, and precision label from `<agent>/statistics.json`; an interval crossing zero is inconclusive evidence, not proof of no effect. A successful process does not prove every tier passed; an advisory or skipped tier remains unproven.
+Capture the exact command, exit code, CLI version, report path, and source revision. Read JSON fields and publication semantics from the reporting reference. For multiple attempts, report both pass@k and pass^k and read the paired-case lift estimate, 95% bootstrap interval, and precision label from `<agent>/statistics.json`; an interval crossing zero is inconclusive evidence, not proof of no effect. For bundle interaction reports, also record the contributing-case count and preserve the retained Tier 1/Tier 2 preflight evidence; a rebuilt report must not erase the static reasons a live run was incomplete. A successful process does not prove every tier passed; an advisory or skipped tier remains unproven.
 
 ### 8. Produce a truthful decision
 

@@ -1,6 +1,6 @@
 # Tier Selection and Live-Evaluation Safety
 
-This reference applies to SkillEvaluator `1.2.1`. Run `skillevaluator <command> --help` for the installed release; older releases may lack current harness, backend, dataset-validation, report, or CI semantics.
+This reference applies to SkillEvaluator `1.4.0`. Run `skillevaluator <command> --help` for the installed release; older releases may lack current bundle, harness, backend, dataset-validation, report-replay, or CI semantics.
 
 ## Select by claim
 
@@ -13,7 +13,8 @@ This reference applies to SkillEvaluator `1.2.1`. Run `skillevaluator <command> 
 | Intra-skill repetition | `tier2 PATH` | embeddings/provider | task improvement |
 | Catalog overlap | `similarity-check SKILLS` plus `tier2 --catalog` | embeddings/provider and pinned catalog | behavioral equivalence |
 | Baseline-versus-skill behavior | `tier3 evaluate PATH` | provider, agent, `tier3` extra, sandbox (`--backend harbor` default, or `nemo-gym`) | other models/harnesses not sampled |
-| Combined pipeline | `validate PATH` | every selected tier dependency | skipped/advisory tiers unless report says otherwise |
+| Full packaged-bundle evidence | `validate BUNDLE --full` | every selected tier dependency; pre-existing member/bundle evals for Tier 3 | Tier 3 is advisory unless `--block-on-agent-eval` |
+| Combined single-skill pipeline | `validate PATH` | every selected tier dependency | skipped/advisory tiers unless report says otherwise |
 
 ## Permission and readiness gates
 
@@ -59,6 +60,29 @@ skillevaluator tier2 <skill-dir> --catalog <catalog.json> \
 ```
 
 Do not equate semantic similarity with duplicate operational behavior. Inspect the matched sections and intended jobs.
+
+## Packaged bundle gate
+
+A supported plugin bundle keeps root and member evidence distinct:
+
+```bash
+skillevaluator validate <bundle-dir> --full -c \
+  -r json,markdown,sarif,junit -o <report-dir>
+```
+
+`--full` requests all three tiers. Bundle Tier 3 is opt-in through `--full`, `--tier3`, or a tier selection containing `3`; it is advisory by default and becomes an exit-code gate only with `--block-on-agent-eval`. Autopilot does not apply to a bundle, and SkillEvaluator does not generate a starter dataset for one. Require reviewed cases already present in the bundle or member skills before model spend; if none exist, report Tier 3 as not run, never as passed.
+
+Scope a reviewed security baseline to each scan unit:
+
+```bash
+skillevaluator validate <bundle-dir> --tiers 1 \
+  --skillspector-baseline-for . <bundle-root-baseline.yaml> \
+  --skillspector-baseline-for skills/<member> <member-baseline.yaml>
+```
+
+Use `.` for the bundle root and the exact bundle-relative member path for a member. Do not combine scoped baselines with `--skillspector-baseline` or `--hook-waivers`. Duplicate units, unknown units, or a scoped baseline on a non-bundle target are usage errors rather than incomplete evidence.
+
+Verify bundle-root Markdown links against the staged package, not the source checkout. Keep the nearest applicable folder marker for member layout checks. Native-only bundles can be evaluated when adapters support their hooks, LSP servers, or settings, but every untested component kind remains an explicit limitation.
 
 ## Tier 3 dataset gate
 

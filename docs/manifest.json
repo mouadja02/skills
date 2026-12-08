@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "generated_at": "2026-12-03T11:32:48.412Z",
+  "generated_at": "2026-12-08T11:12:17.291Z",
   "repo": "mouadja02/skills",
   "default_branch": "main",
-  "count": 816,
+  "count": 818,
   "categories": [
     "agent-design",
     "agent-eval",
@@ -44,7 +44,7 @@
   ],
   "counts_by_category": {
     "agent-design": 56,
-    "agent-eval": 33,
+    "agent-eval": 35,
     "api-backend": 12,
     "business-strategy": 39,
     "cloud-aws": 83,
@@ -672,6 +672,17 @@
       "description": "Builds AI-powered trading and financial analysis agents with multi-agent LLM architectures: research pipelines, sentiment signals, portfolio optimization, backtesting, risk guardrails, and market monitoring. Use when designing or implementing an LLM-based trading or market-analysis system."
     },
     {
+      "name": "agent-memory-behavior-evaluation",
+      "category": "agent-eval",
+      "install_path": "agent-eval/agent-memory-behavior-evaluation",
+      "path": "skills/agent-eval/agent-memory-behavior-evaluation",
+      "depth": 2,
+      "description": "Use when choosing or promoting an agent memory design (plain RAG, fact extraction, session notes, graph memory) and a recall benchmark cannot show whether the agent acts on what it remembers. Builds matched synthetic behavior probes, separates retrieval from application, and returns a bootstrap-backed promote-or-keep-baseline decision.",
+      "license": "MIT",
+      "source": "https://arxiv.org/abs/2611.22179; https://github.com/Jingyu6/rag-in-a-trenchcoat; https://arxiv.org/abs/2612.06319",
+      "attribution": "Original workflow informed by RAG in a Trenchcoat by Liu et al. (Apache-2.0, commit e9652c4984880787599df3117fde8fd5a0c0af46) and NoteTaker (arXiv 2612.06319, facts only); no upstream code, prompts, or data are copied"
+    },
+    {
       "name": "agent-memory-governance-evaluation",
       "category": "agent-eval",
       "install_path": "agent-eval/agent-memory-governance-evaluation",
@@ -882,6 +893,17 @@
       "license": "MIT"
     },
     {
+      "name": "deterministic-multihop-retrieval-benchmark",
+      "category": "agent-eval",
+      "install_path": "agent-eval/deterministic-multihop-retrieval-benchmark",
+      "path": "skills/agent-eval/deterministic-multihop-retrieval-benchmark",
+      "depth": 2,
+      "description": "Use when deciding whether a deterministic subject-document graph retriever should replace flat lexical/vector retrieval (or an LLM-built GraphRAG index) for multi-hop questions and you need matched baselines, digest-frozen gold chains, a call-ledger check for zero offline LLM use, bridge-path provenance, and a bootstrap-backed adopt-or-keep-flat decision. Not for ordinary single-hop RAG tuning or architecture advice.",
+      "license": "MIT",
+      "source": "https://github.com/WillCaptain/Ontology-RAG; https://arxiv.org/abs/2612.05414",
+      "attribution": "Original workflow informed by Ontology-RAG v1.1.0 (Apache-2.0, commit 337c59243abef0ed6e5bc5a147930df37d42998f); its reported numbers are self-reported and used only as framing. No upstream code, prompts, or benchmark data are copied. The bundled graph builder and retrievers are independent, simplified reference implementations."
+    },
+    {
       "name": "eval-driven-dev",
       "category": "agent-eval",
       "install_path": "agent-eval/eval-driven-dev",
@@ -1011,7 +1033,7 @@
       "depth": 2,
       "description": "Use when validating, comparing, or release-gating agent skills with NVIDIA SkillEvaluator — choose a static, overlap, harness, or live A/B tier; forecast dependencies and cost; run with explicit isolation and permission gates; and report exact evidence without overstating skipped tiers.",
       "license": "Apache-2.0",
-      "source": "https://github.com/NVIDIA/SkillEvaluator/tree/v1.2.1/skills/skillevaluator",
+      "source": "https://github.com/NVIDIA/SkillEvaluator/tree/v1.4.0/skills/skillevaluator",
       "attribution": "NVIDIA/SkillEvaluator by NVIDIA Corporation"
     },
     {

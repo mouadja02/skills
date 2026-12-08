@@ -24,10 +24,24 @@ From `skillevaluator-output-<timestamp>.json` or a Tier 1 report, read rather th
 | `severity_counts` | critical/high/medium/low finding totals |
 | `finding_groups[]` | deduplicated findings with `finding_id` |
 | `tier3.run_id` | live-run identity |
+| bundle/member finding groups | keep bundle-owned findings separate from each member skill |
+| Tier 2 catalog target/status | identify the compared catalog and whether each comparison completed |
+| retained bundle preflight evidence | static Tier 1/Tier 2 evidence carried into a rebuilt Tier 3 report |
+| interaction estimate and contributing cases | advisory paired bootstrap interval plus the number of cases that contributed |
 | `<agent>/statistics.json` paired lift fields | advisory paired-case estimate, 95% bootstrap interval, and precision; absent when arm attempt counts are unequal |
 | pass@k / pass^k | probability of at least one pass / probability every attempt passes; report both when `k > 1` |
 
 `overall_passed: true` can coexist with advisory or skipped coverage. Claim publishable only when the required policy is satisfied and `publication_status` is `pass`.
+
+## Replay saved bundle evidence
+
+SkillEvaluator 1.4 retains passive static and runtime projections for bundle runs. Reviewed Python code can import:
+
+- `load_plugin_runtime_report` to read a saved runtime snapshot;
+- `render_plugin_runtime_reports` to render a report with retained static and runtime evidence;
+- `render_plugin_static_reports` to render the saved static projection.
+
+These helpers operate on saved evidence; they do not justify rescanning an untrusted source tree. Require the expected run ID, reject malformed or conflicting snapshots, and preserve an `INCOMPLETE` package-preparation state when rebuilding reports. A replayed report is a presentation of existing evidence, not a new evaluation.
 
 ## Final report template
 
@@ -81,6 +95,20 @@ Keyless Tier 1 pattern:
 skillevaluator validate <skills-dir> --profile default --tiers 1 -c \
   -r json,markdown,sarif,junit -o reports --min-score 70
 ```
+
+For the v1.4.0 reusable GitHub workflow, publish a complete Tier 1 SARIF scan only with an explicit stable configuration:
+
+```yaml
+permissions:
+  security-events: write
+
+with:
+  scan-mode: all
+  upload-sarif: true
+  sarif-category: skillevaluator-tier1
+```
+
+Pin the reusable workflow in the caller's `uses:` line to a reviewed commit SHA rather than a mutable tag or branch. Use a stable `sarif-category` so reruns replace the same analysis instead of creating unrelated result streams. Changed-only scans and fork pull requests skip SARIF publication; do not report that skip as a successful Code Scanning upload. Code Scanning must be enabled, and the caller—not an untrusted fork workflow—must hold `security-events: write`.
 
 CI must pin the package version, Python version, policy file, target paths, and report retention. Keep provider keys in CI secrets and never expose untrusted fork workflows to privileged secrets.
 

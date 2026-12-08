@@ -417,7 +417,7 @@ NOTICE.
 ## Attribution Index
 
 <!-- generated:attribution-index:start -->
-756 of 816 skills declare an upstream `source`, across 63 sources. The remaining 60 declare no upstream source.
+758 of 818 skills declare an upstream `source`, across 65 sources. The remaining 60 declare no upstream source.
 
 ### github/awesome-copilot
 
@@ -1488,6 +1488,16 @@ License: MIT
 | --- | --- |
 | [`agent-eval/agent-memory-governance-evaluation`](../skills/agent-eval/agent-memory-governance-evaluation/SKILL.md) | MIT |
 
+### https://arxiv.org/abs/2611.22179
+
+Source: https://arxiv.org/abs/2611.22179
+Credit: Original workflow informed by RAG in a Trenchcoat by Liu et al. (Apache-2.0, commit e9652c4984880787599df3117fde8fd5a0c0af46) and NoteTaker (arXiv 2612.06319, facts only); no upstream code, prompts, or data are copied
+License: MIT
+
+| Install path | License |
+| --- | --- |
+| [`agent-eval/agent-memory-behavior-evaluation`](../skills/agent-eval/agent-memory-behavior-evaluation/SKILL.md) | MIT |
+
 ### https://arxiv.org/abs/2611.26553v1
 
 Source: https://arxiv.org/abs/2611.26553v1
@@ -1684,6 +1694,16 @@ License: not declared
 | Install path | License |
 | --- | --- |
 | [`llm-tooling/vllm-serving-planner`](../skills/llm-tooling/vllm-serving-planner/SKILL.md) | not declared |
+
+### WillCaptain/Ontology-RAG
+
+Source: https://github.com/WillCaptain/Ontology-RAG
+Credit: Original workflow informed by Ontology-RAG v1.1.0 (Apache-2.0, commit 337c59243abef0ed6e5bc5a147930df37d42998f); its reported numbers are self-reported and used only as framing. No upstream code, prompts, or benchmark data are copied. The bundled graph builder and retrievers are independent, simplified reference implementations.
+License: MIT
+
+| Install path | License |
+| --- | --- |
+| [`agent-eval/deterministic-multihop-retrieval-benchmark`](../skills/agent-eval/deterministic-multihop-retrieval-benchmark/SKILL.md) | MIT |
 
 ### yiouli/pixie-qa
 
