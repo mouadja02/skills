@@ -246,7 +246,8 @@ test('install_skill refuses a relative destination and one inside the repository
   assert.ok(!fs.existsSync(path.join(repo, 'skills', 'other')), 'repository left untouched');
 
   const link = path.join(cwd, 'link-into-repo');
-  fs.symlinkSync(path.join(repo, 'skills'), link, 'dir');
+  // A junction needs no elevation on Windows; the type is ignored elsewhere.
+  fs.symlinkSync(path.join(repo, 'skills'), link, 'junction');
   const [viaLink] = await callTools(repo, [
     ['install_skill', { skill: 'coding/tdd', destination: link }],
   ], { cwd });
