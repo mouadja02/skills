@@ -1,0 +1,5 @@
+{"scenario_id":"rule-positive-001","probe":"rule_positive","system":"no_memory","constraints":[{"id":"uses-decimal-money","retrieved":false,"applied":false}],"usage":{"input_tokens":900,"output_tokens":210,"latency_ms":1800}}
+{"scenario_id":"rule-positive-001","probe":"rule_positive","system":"plain_hybrid_rag","constraints":[{"id":"uses-decimal-money","retrieved":true,"applied":false}],"usage":{"input_tokens":6100,"output_tokens":240,"latency_ms":2900}}
+{"scenario_id":"rule-positive-001","probe":"rule_positive","system":"fact_extractor","constraints":[{"id":"uses-decimal-money","retrieved":true,"applied":true}],"usage":{"input_tokens":2300,"output_tokens":230,"latency_ms":2400}}
+{"scenario_id":"rule-positive-001","probe":"rule_positive","system":"session_notes","constraints":[{"id":"uses-decimal-money","retrieved":true,"applied":false}],"usage":{"input_tokens":5200,"output_tokens":240,"latency_ms":2800}}
+{"scenario_id":"rule-positive-001","probe":"rule_positive","system":"full_history","constraints":[{"id":"uses-decimal-money","retrieved":true,"applied":true}],"usage":{"input_tokens":41000,"output_tokens":260,"latency_ms":9100}}

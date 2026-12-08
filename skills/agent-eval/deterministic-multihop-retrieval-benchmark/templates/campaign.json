@@ -1,0 +1,46 @@
+{
+  "schema": "multihop-retrieval-campaign/v1",
+  "campaign_id": "multihop-REPLACE-WITH-DATE",
+  "decision": "Does the deterministic subject-document graph replace the flat baseline for multi-hop questions over this corpus?",
+  "k": 5,
+  "seed": 20260101,
+  "n_boot": 2000,
+  "confidence": 0.95,
+  "min_queries": 50,
+  "min_gain_pp": 0,
+  "max_single_hop_regression_pp": 3,
+  "max_latency_p95_ratio": 3,
+  "baseline": "flat_hybrid_rerank",
+  "systems": {
+    "flat_hybrid_rerank": {
+      "complexity_rank": 1,
+      "role": "baseline: the lexical+vector+reranker pipeline you would otherwise ship"
+    },
+    "subject_graph": {
+      "complexity_rank": 2,
+      "role": "candidate: zero-offline-LLM subject-document graph with bridge expansion",
+      "claims_zero_offline_llm": true,
+      "claims_zero_query_llm": true,
+      "index_ledger": {"llm_calls": 0, "input_tokens": 0, "output_tokens": 0, "wall_s": "REPLACE: measured index wall time"}
+    },
+    "subject_graph_no_alias": {
+      "complexity_rank": 2,
+      "role": "ablation: same graph built without the alias map",
+      "claims_zero_offline_llm": true,
+      "index_ledger": {"llm_calls": 0, "input_tokens": 0, "output_tokens": 0}
+    },
+    "llm_built_graph": {
+      "complexity_rank": 4,
+      "role": "optional comparison; needs explicit token and API budget",
+      "index_ledger": {"llm_calls": "REPLACE: from the call ledger", "input_tokens": "REPLACE", "output_tokens": "REPLACE"}
+    }
+  },
+  "frozen": {
+    "corpus_sha256": "REPLACE: python3 scripts/multihop_bench.py digest corpus.jsonl",
+    "queries_sha256": "REPLACE: python3 scripts/multihop_bench.py digest queries.jsonl",
+    "graph_sha256": "REPLACE: content_sha256 printed by build-graph (graph systems only)",
+    "embedding_model": "REPLACE: pinned id, identical across systems",
+    "reranker": "REPLACE: pinned id or none, identical across systems",
+    "notes": "Delete systems you do not run: every declared system must have a run file. The scorer ignores unknown frozen keys."
+  }
+}
