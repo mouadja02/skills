@@ -357,6 +357,15 @@ class ScoreTests(unittest.TestCase):
         self.assertEqual(rep["systems"]["base"]["strata"]["unanswerable"]["abstention_rate"], 0.0)
         self.assertEqual(rep["systems"]["cand"]["strata"]["answerable"]["n"], 48)
 
+    def test_failed_baseline_queries_are_not_decision_grade(self):
+        env = Env(self.tmp)
+        env.runs["base"][0].update(status="error", retrieved=[])
+        write_jsonl(self.tmp / "runs-base.jsonl", env.runs["base"])
+        rep = env.score()
+        self.assertEqual(rep["verdicts"]["cand"]["verdict"], "not_decision_grade")
+        self.assertIn("baseline has 1 non-ok queries", rep["verdicts"]["cand"]["reasons"][0])
+        self.assertEqual(rep["decision"], {"keep_baseline": "base"})
+
     def test_scoring_is_deterministic(self):
         env = Env(self.tmp)
         a = json.dumps(env.score(), sort_keys=True)
@@ -466,6 +475,13 @@ class CliTests(unittest.TestCase):
             res = self.run_cli("score", "--campaign", str(Path(d) / "missing.json"), "--corpus", "x", "--queries", "y", "--runs", "z")
             self.assertEqual(res.returncode, 2)
             self.assertIn("invalid:", res.stderr)
+
+    def test_subject_graph_run_without_graph_exits_2(self):
+        with tempfile.TemporaryDirectory() as d:
+            res = self.run_cli("run", "--corpus", str(FIX / "corpus.jsonl"), "--queries", str(FIX / "queries.jsonl"),
+                               "--system", "subject_graph", "--out", str(Path(d) / "s.jsonl"))
+            self.assertEqual(res.returncode, 2, res.stderr)
+            self.assertIn("subject_graph needs --graph", res.stderr)
 
     def test_unwritable_output_exits_2(self):
         with tempfile.TemporaryDirectory() as d:

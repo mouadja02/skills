@@ -389,9 +389,9 @@ def cmd_run(args) -> int:
     corpus = load_corpus(args.corpus)
     queries = load_queries(args.queries)  # gold fields are never read below
     bm = Bm25(corpus)
-    graph = load_graph(args.graph) if args.system == "subject_graph" else None
-    if args.system == "subject_graph" and graph is None:
+    if args.system == "subject_graph" and not args.graph:
         raise InputError("subject_graph needs --graph")
+    graph = load_graph(args.graph) if args.system == "subject_graph" else None
     lines = []
     for q in queries:
         started = time.perf_counter()
@@ -663,6 +663,8 @@ def score_campaign(campaign: dict, corpus_path, queries_path, run_paths, graph_p
                                         "unreachable_queries": [q for q in mh if not reachable[q]][:10]}
 
     base = campaign["baseline"]
+    # A failed baseline query scores zero, which would inflate every candidate's gain.
+    base_failed = len(qids) - report["systems"][base]["statuses"].get("ok", 0)
     verdicts: dict[str, dict] = {}
     for name in systems:
         if name == base:
@@ -680,6 +682,9 @@ def score_campaign(campaign: dict, corpus_path, queries_path, run_paths, graph_p
         if not multi or multi["n"] < campaign["min_queries"]:
             verdict = "not_decision_grade"
             reasons.append(f"multi_hop n={multi['n'] if multi else 0} < min_queries={campaign['min_queries']}")
+        elif base_failed:
+            verdict = "not_decision_grade"
+            reasons.append(f"baseline has {base_failed} non-ok queries; fix or rerun it before comparing")
         else:
             gates["primary_gain"] = multi["ci_pp"][0] > campaign["min_gain_pp"]
             sh = paired.get("single_hop")
