@@ -18,7 +18,7 @@ import {
   rm,
   stat,
 } from "node:fs/promises";
-import { existsSync } from "node:fs";
+import { existsSync, realpathSync } from "node:fs";
 import {
   basename,
   dirname,
@@ -280,7 +280,7 @@ const TOOLS = [
         destination: {
           type: "string",
           description:
-            "Destination directory. The skill folder is copied inside this directory unless preserve_path is true.",
+            "Absolute path of the destination directory. The skill folder is copied inside this directory unless preserve_path is true. Relative paths are rejected.",
         },
         preserve_path: {
           type: "boolean",
@@ -689,6 +689,20 @@ function isSameOrInside(child, parent) {
   return c === p || c.startsWith(p.endsWith(sep) ? p : p + sep);
 }
 
+// Resolves symlinks in the deepest existing ancestor of path, so a destination
+// that reaches the repository through a link is seen where it really lands.
+function realLocation(path) {
+  const missing = [];
+  let current = path;
+  while (!existsSync(current)) {
+    const parent = dirname(current);
+    if (parent === current) break;
+    missing.unshift(basename(current));
+    current = parent;
+  }
+  return join(realpathSync(current), ...missing);
+}
+
 // Lists the files a skill publishes, relative to its folder: Git-tracked files
 // minus archive-policy residue, the same set scripts/build-zips.mjs packs.
 // Outside a Git checkout only the exclusion policy can be applied.
@@ -743,15 +757,29 @@ async function toolInstallSkill(args) {
   }
 
   const source = join(ROOT, skill.path);
-  const destinationRoot = isAbsolute(destination)
-    ? resolve(destination)
-    : resolve(process.cwd(), destination);
+  // A relative path would resolve against the server's working directory,
+  // which the documented client config sets to the clone. Require the caller
+  // to name the location outright.
+  if (!isAbsolute(destination)) {
+    throw new Error(
+      `destination must be an absolute path. The server's working directory is ${process.cwd()}, and a relative destination would install there.`
+    );
+  }
+  const destinationRoot = resolve(destination);
   const target = args?.preserve_path
     ? join(destinationRoot, ...skill.install_path.split("/"))
     : join(destinationRoot, basename(skill.path));
 
   if (isSameOrInside(target, source) || isSameOrInside(source, target)) {
     throw new Error(`Destination overlaps the skill source: ${target}`);
+  }
+  if (
+    isSameOrInside(target, ROOT) ||
+    isSameOrInside(realLocation(target), realpathSync(ROOT))
+  ) {
+    throw new Error(
+      `Destination is inside the skills repository (${ROOT}). Choose a directory in the user's project.`
+    );
   }
   const replacing = existsSync(target);
   if (replacing && !args?.overwrite) {

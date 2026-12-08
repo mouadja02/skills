@@ -114,7 +114,7 @@ Give the agent a workflow like this:
 Use the repo-skills MCP server. Do not load the whole skill library.
 First call list_categories. Pick the most relevant category, then call list_skills.
 Use get_skill for previews. Only call read_skill_doc for the final selected skills.
-If a skill is useful, install it into this workspace's .claude/skills directory.
+If a skill is useful, install it into the absolute path of this workspace's .claude/skills directory.
 ```
 
 The intended interaction is:
@@ -165,6 +165,7 @@ C:/path/to/project/.claude/skills/coding/nasa-inspired-coding-rules
 
 `install_skill` follows the same rules as the published ZIPs:
 
+- `destination` must be an absolute path outside the skills repository. A relative path is rejected, because it would resolve against the server's working directory rather than your project. A path inside the clone is rejected too, including one that reaches it through a symlink.
 - `skill` must be an exact `install_path` or skill name. A partial name such as `mcp-builder` returns an error listing candidate install paths and writes nothing. The read tools still accept a unique partial name and report `"matched_by": "substring"` when they used one.
 - Only the skill's published files are copied: files tracked in the Git index, minus local residue such as `.env`, caches, `node_modules/`, and credential files. Untracked files are left out and listed under `skipped_untracked`. If the server root is not a Git checkout, only the residue rules apply (`"file_selection": "exclusion-policy"`).
 - `"overwrite": true` replaces the whole destination folder. The new copy is staged beside it and swapped in, so files from an older version do not survive, and a failed copy leaves the previous install in place.
@@ -181,7 +182,7 @@ C:/path/to/project/.claude/skills/coding/nasa-inspired-coding-rules
 | `read_category_doc` | Reads one category's `README.md`. |
 | `list_skill_files` | Lists bundled files for one skill. |
 | `read_skill_file` | Reads a supporting file inside one skill folder. |
-| `install_skill` | Copies one skill's published files into a target workspace directory. Needs an exact install path or name. |
+| `install_skill` | Copies one skill's published files into a target workspace directory. Needs an exact install path or name, and an absolute `destination`. |
 
 ## Manual Smoke Test
 
@@ -235,6 +236,8 @@ Auto-refresh behavior:
 | Auto-refresh is skipped | Check for local changes with `git status`; commit, stash, or disable auto-refresh. |
 | Auto-refresh fails offline | Set `SKILLS_MCP_AUTO_REFRESH=false` for offline sessions. |
 | Skill name is ambiguous | Use the full `install_path`, for example `coding/test-driven-development`. |
+| `install_skill` says `destination` must be an absolute path | Pass the full path of your project's skills directory, for example `C:/path/to/project/.claude/skills`. |
+| `install_skill` says the destination is inside the skills repository | Choose a directory in your own project, outside the clone the server runs from. |
 | `install_skill` says destination exists | Pick another destination or pass `"overwrite": true`. |
 | `install_skill` says there is no exact match | Pick one of the listed install paths, or use `search_skills`, then pass the full `install_path`. |
 | `install_skill` says `SKILL.md` is not tracked | The skill is new or local. Stage it with `git add -- skills/<install_path>` first. |
