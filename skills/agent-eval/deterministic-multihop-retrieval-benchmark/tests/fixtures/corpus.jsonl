@@ -1,0 +1,24 @@
+{"doc_id": "payments-gateway", "title": "Payments Gateway", "text": "Payments Gateway authorizes card payments for the checkout flow. It asks LedgerSvc to confirm balances before capture. Owned by Platform Team."}
+{"doc_id": "ledger-service", "title": "Ledger Service", "text": "Ledger Service keeps double-entry records for every captured payment. Its records live in Atlas Primary Store. Owned by Platform Team."}
+{"doc_id": "atlas-primary-store", "title": "Atlas Primary Store", "text": "Atlas Primary Store runs three replicas in the West region. A standby is promoted after sixty seconds without a heartbeat. Nightly copies run through Vault Backup Agent."}
+{"doc_id": "vault-backup-agent", "title": "Vault Backup Agent", "text": "Vault Backup Agent ships encrypted snapshots to cold storage. Restore drills are scheduled every quarter by Reliability Guild."}
+{"doc_id": "reliability-guild", "title": "Reliability Guild", "text": "Reliability Guild maintains the quarterly drill calendar and the escalation matrix. It also owns Incident Review Template."}
+{"doc_id": "search-api", "title": "Search API", "text": "Search API serves product queries. It reads from Catalog Index and caches answers in Edge Cache. Owned by Discovery Team."}
+{"doc_id": "catalog-index", "title": "Catalog Index", "text": "Catalog Index is rebuilt hourly by Index Builder Job. Stale reads above ten minutes page Discovery Team."}
+{"doc_id": "index-builder-job", "title": "Index Builder Job", "text": "Index Builder Job pulls product rows and writes shards to Object Archive. Failures retry three times."}
+{"doc_id": "object-archive", "title": "Object Archive", "text": "Object Archive discards shards after thirty days. Lifecycle rules are managed by Platform Team."}
+{"doc_id": "edge-cache", "title": "Edge Cache", "text": "Edge Cache keeps search responses for sixty seconds. Purge requests go through Cache Purge Tool."}
+{"doc_id": "cache-purge-tool", "title": "Cache Purge Tool", "text": "Cache Purge Tool invalidates keys by prefix. Access requires the Operator Role."}
+{"doc_id": "operator-role", "title": "Operator Role", "text": "Operator Role grants purge and restart rights. Grants are reviewed monthly by Security Office."}
+{"doc_id": "security-office", "title": "Security Office", "text": "Security Office reviews access grants and signs the audit report."}
+{"doc_id": "platform-team", "title": "Platform Team", "text": "Platform Team is on call for several services. The rota rotates weekly."}
+{"doc_id": "discovery-team", "title": "Discovery Team", "text": "Discovery Team owns search relevance and answers pages every second week."}
+{"doc_id": "atlas-deploy", "title": "Atlas (deployment tool)", "text": "Atlas deploys container releases to the clusters. Release windows are Tuesdays. Exceptions are approved by Platform Team."}
+{"doc_id": "atlas-ui", "title": "Atlas (design system)", "text": "Atlas is the component library used by Storefront Web for buttons and forms."}
+{"doc_id": "storefront-web", "title": "Storefront Web", "text": "Storefront Web renders the checkout page and calls Payments Gateway. Owned by Platform Team."}
+{"doc_id": "release-calendar", "title": "Release Calendar", "text": "Release Calendar lists freeze windows for the year. Platform Team approves exceptions."}
+{"doc_id": "notification-worker", "title": "Notification Worker", "text": "Notification Worker sends receipts after Payments Gateway captures funds. Failed sends are retried through Dead Letter Queue. Owned by Platform Team."}
+{"doc_id": "dead-letter-queue", "title": "Dead Letter Queue", "text": "Dead Letter Queue holds messages that failed five attempts. Replays need an Operator Role."}
+{"doc_id": "email-provider", "title": "Email Provider", "text": "Email Provider is a vendor that delivers receipts for Notification Worker. Its outages appear on Vendor Status Page."}
+{"doc_id": "vendor-status-page", "title": "Vendor Status Page", "text": "Vendor Status Page shows outages for external providers."}
+{"doc_id": "incident-review-template", "title": "Incident Review Template", "text": "Incident Review Template lists sections for timeline and impact. Reliability Guild reviews each completed copy."}

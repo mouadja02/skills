@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "generated_at": "2026-12-07T11:06:07.742Z",
+  "generated_at": "2026-12-08T11:12:17.291Z",
   "repo": "mouadja02/skills",
   "default_branch": "main",
-  "count": 817,
+  "count": 818,
   "categories": [
     "agent-design",
     "agent-eval",
@@ -44,7 +44,7 @@
   ],
   "counts_by_category": {
     "agent-design": 56,
-    "agent-eval": 34,
+    "agent-eval": 35,
     "api-backend": 12,
     "business-strategy": 39,
     "cloud-aws": 83,
@@ -891,6 +891,17 @@
       "depth": 2,
       "description": "Use when an agent is about to receive database write access and the team needs evidence of what a mistake can destroy and what recovery removes.",
       "license": "MIT"
+    },
+    {
+      "name": "deterministic-multihop-retrieval-benchmark",
+      "category": "agent-eval",
+      "install_path": "agent-eval/deterministic-multihop-retrieval-benchmark",
+      "path": "skills/agent-eval/deterministic-multihop-retrieval-benchmark",
+      "depth": 2,
+      "description": "Use when deciding whether a deterministic subject-document graph retriever should replace flat lexical/vector retrieval (or an LLM-built GraphRAG index) for multi-hop questions and you need matched baselines, digest-frozen gold chains, a call-ledger check for zero offline LLM use, bridge-path provenance, and a bootstrap-backed adopt-or-keep-flat decision. Not for ordinary single-hop RAG tuning or architecture advice.",
+      "license": "MIT",
+      "source": "https://github.com/WillCaptain/Ontology-RAG; https://arxiv.org/abs/2612.05414",
+      "attribution": "Original workflow informed by Ontology-RAG v1.1.0 (Apache-2.0, commit 337c59243abef0ed6e5bc5a147930df37d42998f); its reported numbers are self-reported and used only as framing. No upstream code, prompts, or benchmark data are copied. The bundled graph builder and retrievers are independent, simplified reference implementations."
     },
     {
       "name": "eval-driven-dev",

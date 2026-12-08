@@ -417,7 +417,7 @@ NOTICE.
 ## Attribution Index
 
 <!-- generated:attribution-index:start -->
-757 of 817 skills declare an upstream `source`, across 64 sources. The remaining 60 declare no upstream source.
+758 of 818 skills declare an upstream `source`, across 65 sources. The remaining 60 declare no upstream source.
 
 ### github/awesome-copilot
 
@@ -1694,6 +1694,16 @@ License: not declared
 | Install path | License |
 | --- | --- |
 | [`llm-tooling/vllm-serving-planner`](../skills/llm-tooling/vllm-serving-planner/SKILL.md) | not declared |
+
+### WillCaptain/Ontology-RAG
+
+Source: https://github.com/WillCaptain/Ontology-RAG
+Credit: Original workflow informed by Ontology-RAG v1.1.0 (Apache-2.0, commit 337c59243abef0ed6e5bc5a147930df37d42998f); its reported numbers are self-reported and used only as framing. No upstream code, prompts, or benchmark data are copied. The bundled graph builder and retrievers are independent, simplified reference implementations.
+License: MIT
+
+| Install path | License |
+| --- | --- |
+| [`agent-eval/deterministic-multihop-retrieval-benchmark`](../skills/agent-eval/deterministic-multihop-retrieval-benchmark/SKILL.md) | MIT |
 
 ### yiouli/pixie-qa
 
