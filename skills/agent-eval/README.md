@@ -6,7 +6,7 @@
 
 Agent evaluation, RAG evaluation, memory, autoresearch, benchmarking, and lifecycle improvement.
 
-**Total:** 34 skills.
+**Total:** 35 skills.
 
 ## Skills In This Category
 
@@ -33,6 +33,7 @@ Agent evaluation, RAG evaluation, memory, autoresearch, benchmarking, and lifecy
 | [`bounded-rag-optimization-experiment`](bounded-rag-optimization-experiment/SKILL.md) | `agent-eval/bounded-rag-optimization-experiment` | Use when an agent will iteratively optimize a RAG pipeline against a public development set while hidden evaluation, grader integrity, budgets, candidate provenance, and checkpoint promotion must remain controlled. |
 | [`coding-agent-task-reward-label-audit`](coding-agent-task-reward-label-audit/SKILL.md) | `agent-eval/coding-agent-task-reward-label-audit` | Use when auditing an existing repository-level coding-agent task collection whose hidden tests act as reward labels. Reproduces empty and gold baselines, executes correct alternatives and wrong-patch counterexamples, repairs or quarantin... |
 | [`database-agent-blast-radius-certification`](database-agent-blast-radius-certification/SKILL.md) | `agent-eval/database-agent-blast-radius-certification` | Use when an agent is about to receive database write access and the team needs evidence of what a mistake can destroy and what recovery removes. |
+| [`deterministic-multihop-retrieval-benchmark`](deterministic-multihop-retrieval-benchmark/SKILL.md) | `agent-eval/deterministic-multihop-retrieval-benchmark` | Use when deciding whether a deterministic subject-document graph retriever should replace flat lexical/vector retrieval (or an LLM-built GraphRAG index) for multi-hop questions and you need matched baselines, digest-frozen gold chains, a... |
 | [`eval-driven-dev`](eval-driven-dev/SKILL.md) | `agent-eval/eval-driven-dev` | Improve AI application with evaluation-driven development. Define eval criteria, instrument the application, build golden datasets, observe and evaluate application runs, analyze results, and produce a concrete action plan for improvemen... |
 | [`harness-benchmarking`](harness-benchmarking/SKILL.md) | `agent-eval/harness-benchmarking` | Use when designing evaluation suites for agentic systems, choosing agent benchmarks, measuring multi-agent performance, or critiquing single-score evaluation of agents. Based on arXiv:2605.26112v1. Trigger phrases: "evaluate my agent", "... |
 | [`local-ai-stack`](local-ai-stack/SKILL.md) | `agent-eval/local-ai-stack` | Set up and optimize a complete local AI infrastructure — Ollama, Open WebUI, local RAG pipelines, and private model serving. Use when running models locally for privacy, compliance, offline use, or cost, or setting up GPU-accelerated loc... |
