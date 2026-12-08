@@ -1,0 +1,28 @@
+{
+  "schema": "multihop-retrieval-campaign/v1",
+  "campaign_id": "fixture-rehearsal",
+  "decision": "Does the subject-document graph retriever replace flat BM25 for multi-hop runbook questions?",
+  "k": 5,
+  "seed": 20261208,
+  "n_boot": 2000,
+  "confidence": 0.95,
+  "min_queries": 5,
+  "min_gain_pp": 0,
+  "max_single_hop_regression_pp": 15,
+  "max_latency_p95_ratio": 50,
+  "baseline": "flat",
+  "systems": {
+    "flat": {"complexity_rank": 1},
+    "graph": {
+      "complexity_rank": 2,
+      "claims_zero_offline_llm": true,
+      "claims_zero_query_llm": true,
+      "index_ledger": {"llm_calls": 0, "input_tokens": 0, "output_tokens": 0, "wall_s": 0.002}
+    }
+  },
+  "frozen": {
+    "corpus_sha256": "a608375b54f8584b52232da2b0fe4e5e0128956ae69d7b03ae4aa71e1009bfa5",
+    "queries_sha256": "76e8dfb6d4cd89b43f6140d52107b43876416d34c02308cbc3540d3819041e66",
+    "graph_sha256": "b2fc3a04ca88b808356d1310646a8d475d7237d89ece4e6cafe587c7ad6f3139"
+  }
+}

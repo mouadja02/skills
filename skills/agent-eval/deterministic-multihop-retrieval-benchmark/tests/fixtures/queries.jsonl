@@ -1,0 +1,17 @@
+{"query_id": "s1", "text": "How long before Atlas Primary Store promotes a standby?", "hops": 1, "difficulty": "plain", "answerable": true, "gold_chain": ["atlas-primary-store"]}
+{"query_id": "s2", "text": "How long does Edge Cache keep search responses?", "hops": 1, "difficulty": "plain", "answerable": true, "gold_chain": ["edge-cache"]}
+{"query_id": "s3", "text": "How often is Catalog Index rebuilt?", "hops": 1, "difficulty": "plain", "answerable": true, "gold_chain": ["catalog-index"]}
+{"query_id": "s4", "text": "What does Dead Letter Queue hold?", "hops": 1, "difficulty": "plain", "answerable": true, "gold_chain": ["dead-letter-queue"]}
+{"query_id": "s5", "text": "When does Object Archive discard shards?", "hops": 1, "difficulty": "plain", "answerable": true, "gold_chain": ["object-archive"]}
+{"query_id": "s6", "text": "What does Security Office review?", "hops": 1, "difficulty": "plain", "answerable": true, "gold_chain": ["security-office"]}
+{"query_id": "s7", "text": "Which release windows does Atlas observe?", "hops": 1, "difficulty": "collision", "answerable": true, "gold_chain": ["atlas-deploy"]}
+{"query_id": "m1", "text": "What backs the records kept by Ledger Service?", "hops": 2, "difficulty": "plain", "answerable": true, "gold_chain": ["ledger-service", "atlas-primary-store"]}
+{"query_id": "m2", "text": "Which agent ships copies of the datastore that Ledger Service relies on?", "hops": 3, "difficulty": "plain", "answerable": true, "gold_chain": ["ledger-service", "atlas-primary-store", "vault-backup-agent"]}
+{"query_id": "m3", "text": "Which index does Search API read from?", "hops": 2, "difficulty": "plain", "answerable": true, "gold_chain": ["search-api", "catalog-index"]}
+{"query_id": "m4", "text": "Who reviews grants for the tool that Edge Cache uses for purge requests?", "hops": 3, "difficulty": "plain", "answerable": true, "gold_chain": ["edge-cache", "cache-purge-tool", "operator-role"]}
+{"query_id": "m5", "text": "Which team gets paged when the index that Search API reads goes stale?", "hops": 3, "difficulty": "plain", "answerable": true, "gold_chain": ["search-api", "catalog-index", "discovery-team"]}
+{"query_id": "m6", "text": "What happens to sends that Notification Worker cannot complete?", "hops": 2, "difficulty": "plain", "answerable": true, "gold_chain": ["notification-worker", "dead-letter-queue"]}
+{"query_id": "m7", "text": "What does Payments Gateway ask to confirm balances, and where is that service's data kept?", "hops": 3, "difficulty": "aliases", "answerable": true, "gold_chain": ["payments-gateway", "ledger-service", "atlas-primary-store"]}
+{"query_id": "m8", "text": "Who checks the finished write-ups for the guild that runs restore drills for Vault Backup Agent?", "hops": 3, "difficulty": "plain", "answerable": true, "gold_chain": ["vault-backup-agent", "reliability-guild", "incident-review-template"]}
+{"query_id": "u1", "text": "What is the refund policy for gift cards?", "hops": 0, "difficulty": "plain", "answerable": false, "gold_chain": []}
+{"query_id": "u2", "text": "Who chairs the annual shareholder meeting?", "hops": 0, "difficulty": "plain", "answerable": false, "gold_chain": []}
