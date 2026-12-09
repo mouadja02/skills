@@ -1,0 +1,37 @@
+{
+  "campaign_id": "replace-with-campaign-id",
+  "layers": ["wire", "converted", "outgoing"],
+  "shapes": ["ordinary_error", "empty_error_text", "structured_error"],
+  "default_config": "default",
+  "targets": [
+    {
+      "id": "target-1",
+      "version": "pin-exact-version-or-commit",
+      "error_channel": "available",
+      "variants": [{"id": "baseline"}]
+    }
+  ],
+  "obligations": [
+    {
+      "target": "target-1",
+      "shape": "ordinary_error",
+      "level": "direct",
+      "basis": "cite the spec section, host docs, or a same-language negative test"
+    },
+    {
+      "target": "target-1",
+      "shape": "empty_error_text",
+      "level": "conditional",
+      "basis": "cite the converter contract",
+      "condition": "state what must hold for the obligation to apply",
+      "condition_confirmed": null
+    },
+    {
+      "target": "target-1",
+      "shape": "structured_error",
+      "level": "unresolved",
+      "basis": "contract silent; record why"
+    }
+  ],
+  "unsupported": []
+}

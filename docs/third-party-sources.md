@@ -417,7 +417,7 @@ NOTICE.
 ## Attribution Index
 
 <!-- generated:attribution-index:start -->
-758 of 818 skills declare an upstream `source`, across 65 sources. The remaining 60 declare no upstream source.
+759 of 819 skills declare an upstream `source`, across 66 sources. The remaining 60 declare no upstream source.
 
 ### github/awesome-copilot
 
@@ -1517,6 +1517,16 @@ License: MIT
 | Install path | License |
 | --- | --- |
 | [`agent-eval/coding-agent-task-reward-label-audit`](../skills/agent-eval/coding-agent-task-reward-label-audit/SKILL.md) | MIT |
+
+### https://arxiv.org/abs/2612.10809
+
+Source: https://arxiv.org/abs/2612.10809
+Credit: Original workflow informed by Dan, 'When Failures Are Treated as Successes' (arXiv 2612.10809, SANER 2027) and its MIT-licensed artifact at commit 499fc77909276b337c178901f8f748be7c4abf48. The artifact's third-party snapshots, framework code and probes are not copied; the bundled validator and fixtures are independent and synthetic. Study findings are the authors' own and are used as framing only.
+License: MIT
+
+| Install path | License |
+| --- | --- |
+| [`agent-eval/agent-tool-failure-identity-audit`](../skills/agent-eval/agent-tool-failure-identity-audit/SKILL.md) | MIT |
 
 ### https://code.claude.com/docs/en/costs
 
