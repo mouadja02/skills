@@ -1,0 +1,9 @@
+{"advisories": [
+  {
+    "ghsa_id": "GHSA-test-0004-dddd",
+    "severity": "high",
+    "vulnerabilities": [
+      {"package": {"ecosystem": "npm", "name": "example-notes-server"}, "vulnerable_version_range": "< 1.4.0", "first_patched_version": "1.4.0"}
+    ]
+  }
+]}
