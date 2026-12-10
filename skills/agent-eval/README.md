@@ -6,7 +6,7 @@
 
 Agent evaluation, RAG evaluation, memory, autoresearch, benchmarking, and lifecycle improvement.
 
-**Total:** 36 skills.
+**Total:** 37 skills.
 
 ## Skills In This Category
 
@@ -47,6 +47,7 @@ Agent evaluation, RAG evaluation, memory, autoresearch, benchmarking, and lifecy
 | [`rag-stage-fault-localization`](rag-stage-fault-localization/SKILL.md) | `agent-eval/rag-stage-fault-localization` | Localize the earliest supported fault in a RAG trace. |
 | [`semantic-kernel`](semantic-kernel/SKILL.md) | `agent-eval/semantic-kernel` | Create, update, refactor, explain, or review Semantic Kernel solutions using shared guidance plus language-specific references for .NET and Python. Use when working on applications, plugins, or function-calling flows built on Semantic Ke... |
 | [`skill-lifecycle-optimization`](skill-lifecycle-optimization/SKILL.md) | `agent-eval/skill-lifecycle-optimization` | Use when improving, evolving, benchmarking, or maintaining agent skills over time. Treats skills as long-lived structured artifacts: execute tasks, diagnose trajectory evidence, accumulate textual momentum, patch at the correct abstracti... |
+| [`skill-section-ablation-study`](skill-section-ablation-study/SKILL.md) | `agent-eval/skill-section-ablation-study` | Use when you must decide which sections of ONE agent skill (SKILL.md) actually change an agent's behavior, or whether a skill can be shortened without loss, and pass rate alone cannot tell you. Derives one-section-removed, single-section... |
 | [`skillevaluator-operations`](skillevaluator-operations/SKILL.md) | `agent-eval/skillevaluator-operations` | Use when validating, comparing, or release-gating agent skills with NVIDIA SkillEvaluator — choose a static, overlap, harness, or live A/B tier; forecast dependencies and cost; run with explicit isolation and permission gates; and report... |
 
 [Back to the category index](../README.md)

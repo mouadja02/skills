@@ -1,0 +1,27 @@
+{
+  "campaign_id": "example-skill-ablation-2026",
+  "skill_id": "parser-null-fix",
+  "baseline_condition": "full",
+  "no_skill_condition": "no_skill",
+  "conditions": [
+    {"id": "full", "kind": "full"},
+    {"id": "minus_procedure", "kind": "minus"},
+    {"id": "minus_examples", "kind": "minus"},
+    {"id": "minus_validation", "kind": "minus"},
+    {"id": "minus_recovery_advice", "kind": "minus"},
+    {"id": "no_skill", "kind": "no_skill"}
+  ],
+  "tasks": ["t01", "t02", "t03", "t04", "t05", "t06", "t07", "t08", "t09", "t10", "t11", "t12"],
+  "trials": 6,
+  "step_budget": 30,
+  "tool_allowlist": ["Read", "Edit", "Write", "Bash", "Glob"],
+  "alpha": 0.05,
+  "min_tasks": 12,
+  "min_trials": 6,
+  "ceiling": 0.95,
+  "primary_metrics": ["pass", "first_edit_share"],
+  "margins": {"pass": 0.05, "first_edit_share": 0.03},
+  "dead_end_alert": 1.0,
+  "bootstrap": {"resamples": 2000, "seed": 7},
+  "notes": "Freeze this file before the first run. Replace tasks with your own; every task needs a hidden oracle and a first-edit target file."
+}

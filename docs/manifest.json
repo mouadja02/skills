@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "generated_at": "2026-12-09T11:08:25.826Z",
+  "generated_at": "2026-12-10T11:11:31.513Z",
   "repo": "mouadja02/skills",
   "default_branch": "main",
-  "count": 819,
+  "count": 820,
   "categories": [
     "agent-design",
     "agent-eval",
@@ -44,7 +44,7 @@
   ],
   "counts_by_category": {
     "agent-design": 56,
-    "agent-eval": 36,
+    "agent-eval": 37,
     "api-backend": 12,
     "business-strategy": 39,
     "cloud-aws": 83,
@@ -1035,6 +1035,17 @@
       "description": "Use when improving, evolving, benchmarking, or maintaining agent skills over time. Treats skills as long-lived structured artifacts: execute tasks, diagnose trajectory evidence, accumulate textual momentum, patch at the correct abstraction layer, test per model and harness, canary changes, and roll back regressions.",
       "source": "https://arxiv.org/abs/2605.27760; https://arxiv.org/abs/2605.27366; https://arxiv.org/abs/2605.30723; https://arxiv.org/abs/2605.30621; https://arxiv.org/abs/2605.31408; https://arxiv.org/abs/2605.23657",
       "attribution": "Derived from SkillGrad, MUSE-Autoskill, MASA, Harness Updating Is Not Harness Benefit, SkillsBench granularity study, and OpenSkillEval"
+    },
+    {
+      "name": "skill-section-ablation-study",
+      "category": "agent-eval",
+      "install_path": "agent-eval/skill-section-ablation-study",
+      "path": "skills/agent-eval/skill-section-ablation-study",
+      "depth": 2,
+      "description": "Use when you must decide which sections of ONE agent skill (SKILL.md) actually change an agent's behavior, or whether a skill can be shortened without loss, and pass rate alone cannot tell you. Derives one-section-removed, single-section, length-matched placebo and location-only variants from one canonical file, preflights every prescribed command in the sandbox, analyses repeated trials at the task level (first target edit, steps, stuck runs, dead-end calls) with exact paired tests, and emits keep/trim/rewrite decisions that refuse to rank an underpowered design. Re-run after a substantive skill edit or a model/harness change. Not for whole-skill on/off gating, trigger or routing tests, or iterative skill repair.",
+      "license": "MIT",
+      "source": "https://arxiv.org/abs/2612.12725",
+      "attribution": "Original workflow informed by Pasha et al., 'What Makes an Agent Skill Effective?' (arXiv 2612.12725, v1). The study's findings are one exploratory result (12 tasks per dataset, two Claude models, one harness, a post hoc trajectory metric) and are used only to motivate design rules. No paper or artifact code or prose is reused; the bundled helper and fixtures are independent and synthetic."
     },
     {
       "name": "skillevaluator-operations",
