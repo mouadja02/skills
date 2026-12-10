@@ -417,7 +417,7 @@ NOTICE.
 ## Attribution Index
 
 <!-- generated:attribution-index:start -->
-759 of 819 skills declare an upstream `source`, across 66 sources. The remaining 60 declare no upstream source.
+760 of 820 skills declare an upstream `source`, across 67 sources. The remaining 60 declare no upstream source.
 
 ### github/awesome-copilot
 
@@ -1527,6 +1527,16 @@ License: MIT
 | Install path | License |
 | --- | --- |
 | [`agent-eval/agent-tool-failure-identity-audit`](../skills/agent-eval/agent-tool-failure-identity-audit/SKILL.md) | MIT |
+
+### https://arxiv.org/abs/2612.12725
+
+Source: https://arxiv.org/abs/2612.12725
+Credit: Original workflow informed by Pasha et al., 'What Makes an Agent Skill Effective?' (arXiv 2612.12725, v1). The study's findings are one exploratory result (12 tasks per dataset, two Claude models, one harness, a post hoc trajectory metric) and are used only to motivate design rules. No paper or artifact code or prose is reused; the bundled helper and fixtures are independent and synthetic.
+License: MIT
+
+| Install path | License |
+| --- | --- |
+| [`agent-eval/skill-section-ablation-study`](../skills/agent-eval/skill-section-ablation-study/SKILL.md) | MIT |
 
 ### https://code.claude.com/docs/en/costs
 

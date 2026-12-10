@@ -2,7 +2,7 @@
 
 Auto-generated from `SKILL.md` frontmatter by `scripts/build-manifest.mjs`. Do not edit by hand.
 
-**Total:** 819 skills across 36 categories.
+**Total:** 820 skills across 36 categories.
 
 ## Install one skill
 
@@ -31,7 +31,7 @@ Where `<install_path>` is the value from the **Install path** column below (e.g.
 | Category | Skills |
 | --- | ---: |
 | [`agent-design`](#agent-design) | 56 |
-| [`agent-eval`](#agent-eval) | 36 |
+| [`agent-eval`](#agent-eval) | 37 |
 | [`api-backend`](#api-backend) | 12 |
 | [`business-strategy`](#business-strategy) | 39 |
 | [`cloud-aws`](#cloud-aws) | 83 |
@@ -167,6 +167,7 @@ Where `<install_path>` is the value from the **Install path** column below (e.g.
 | [`rag-stage-fault-localization`](./skills/agent-eval/rag-stage-fault-localization/SKILL.md) | `agent-eval/rag-stage-fault-localization` | Localize the earliest supported fault in a RAG trace. |
 | [`semantic-kernel`](./skills/agent-eval/semantic-kernel/SKILL.md) | `agent-eval/semantic-kernel` | Create, update, refactor, explain, or review Semantic Kernel solutions using shared guidance plus language-specific references for .NET and Python. Use when working on applications, plugins, or function-calling flows built on Semantic Kernel. |
 | [`skill-lifecycle-optimization`](./skills/agent-eval/skill-lifecycle-optimization/SKILL.md) | `agent-eval/skill-lifecycle-optimization` | Use when improving, evolving, benchmarking, or maintaining agent skills over time. Treats skills as long-lived structured artifacts: execute tasks, diagnose trajectory evidence, accumulate textual momentum, patch at the correct abstraction layer, test per model and harness, canary changes, and roll back regressions. |
+| [`skill-section-ablation-study`](./skills/agent-eval/skill-section-ablation-study/SKILL.md) | `agent-eval/skill-section-ablation-study` | Use when you must decide which sections of ONE agent skill (SKILL.md) actually change an agent's behavior, or whether a skill can be shortened without loss, and pass rate alone cannot tell you. Derives one-section-removed, single-section, length-matched placebo and location-only variants from one canonical file, preflights every prescribed command in the sandbox, analyses repeated trials at the task level (first target edit, steps, stuck runs, dead-end calls) with exact paired tests, and emits keep/trim/rewrite decisions that refuse to rank an underpowered design. Re-run after a substantive skill edit or a model/harness change. Not for whole-skill on/off gating, trigger or routing tests, or iterative skill repair. |
 | [`skillevaluator-operations`](./skills/agent-eval/skillevaluator-operations/SKILL.md) | `agent-eval/skillevaluator-operations` | Use when validating, comparing, or release-gating agent skills with NVIDIA SkillEvaluator — choose a static, overlap, harness, or live A/B tier; forecast dependencies and cost; run with explicit isolation and permission gates; and report exact evidence without overstating skipped tiers. |
 
 ## api-backend
