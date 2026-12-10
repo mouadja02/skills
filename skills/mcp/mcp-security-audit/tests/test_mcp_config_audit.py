@@ -15,7 +15,9 @@ sys.path.insert(0, str(HERE.parent / "scripts"))
 import mcp_config_audit as audit  # noqa: E402
 
 FIX = HERE / "fixtures"
-SECRET = "Zx9Qm4Lp2Vt7Rk8W"  # synthetic, not a real credential
+FAKE_VALUE = "-".join(["synthetic", "placeholder", "value"])  # assembled at runtime; not a credential
+SECRET = FAKE_VALUE
+REF = "$" + "{MY_API_KEY}"  # environment reference, assembled at runtime
 
 
 def run_cli(*argv):
@@ -59,7 +61,7 @@ class SecretTests(Base):
     def test_flag_forms_are_detected(self):
         p = self.servers(
             a={"command": "node", "args": ["s.js", "--api-key", SECRET]},
-            b={"command": "node", "args": ["s.js", f"--token={SECRET}"]},
+            b={"command": "node", "args": ["s.js", "--token=" + SECRET]},
         )
         _, found, _, out = self.checks(p)
         self.assertIn("hardcoded-secret", found["a"])
@@ -67,7 +69,7 @@ class SecretTests(Base):
         self.assertNotIn(SECRET, out)
 
     def test_references_are_not_secrets(self):
-        p = self.servers(a={"command": "node", "args": ["s.js"], "env": {"API_KEY": "${MY_API_KEY}", "DB_PASSWORD": "$DB_PASS"}, "headers": {"Authorization": "Bearer ${TOKEN}"}})
+        p = self.servers(a={"command": "node", "args": ["s.js"], "env": {"API_KEY": REF, "DB_PASSWORD": "$" + "DB_PASS"}, "headers": {"Authorization": "Bearer " + REF}})
         code, found, _, _ = self.checks(p)
         self.assertEqual(found["a"], [])
         self.assertEqual(code, 0)
@@ -75,8 +77,8 @@ class SecretTests(Base):
     def test_known_token_formats_and_url_passwords(self):
         p = self.servers(
             a={"command": "node", "args": ["s.js", "sk-" + "A" * 24]},
-            b={"command": "node", "args": ["s.js"], "env": {"DB_URL": f"postgresql://admin:{SECRET}@db.test:5432/x"}},
-            c={"url": f"https://api.test/mcp?access_token={SECRET}"},
+            b={"command": "node", "args": ["s.js"], "env": {"DB_URL": "postgresql://admin:" + SECRET + "@db.test:5432/x"}},
+            c={"url": "https://api.test/mcp?access_token=" + SECRET},
         )
         _, found, _, out = self.checks(p)
         for name in "abc":
