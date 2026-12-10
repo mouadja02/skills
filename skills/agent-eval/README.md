@@ -6,7 +6,7 @@
 
 Agent evaluation, RAG evaluation, memory, autoresearch, benchmarking, and lifecycle improvement.
 
-**Total:** 35 skills.
+**Total:** 36 skills.
 
 ## Skills In This Category
 
@@ -14,6 +14,7 @@ Agent evaluation, RAG evaluation, memory, autoresearch, benchmarking, and lifecy
 | --- | --- | --- |
 | [`agent-memory-behavior-evaluation`](agent-memory-behavior-evaluation/SKILL.md) | `agent-eval/agent-memory-behavior-evaluation` | Use when choosing or promoting an agent memory design (plain RAG, fact extraction, session notes, graph memory) and a recall benchmark cannot show whether the agent acts on what it remembers. Builds matched synthetic behavior probes, sep... |
 | [`agent-memory-governance-evaluation`](agent-memory-governance-evaluation/SKILL.md) | `agent-eval/agent-memory-governance-evaluation` | Use when comparing persistent agent memory backends or changing recall, retention, correction, deletion, or isolation policy. Designs a synthetic, license-aware governance campaign; holds the agent/model constant; verifies traces and lif... |
+| [`agent-tool-failure-identity-audit`](agent-tool-failure-identity-audit/SKILL.md) | `agent-eval/agent-tool-failure-identity-audit` | Use when an agent framework, MCP adapter, or message serializer converts tool results and you must prove that a failed tool call still reads as a failure at every layer (wire, converted object, outgoing provider request) and still drives... |
 | [`agent-trajectory-diagnostics`](agent-trajectory-diagnostics/SKILL.md) | `agent-eval/agent-trajectory-diagnostics` | Use when diagnosing agent benchmarks or runtime failures from trajectories instead of aggregate pass rates. Builds shared action-observation decision landscapes, identifies productive cores and trap regions, profiles Access/Trap/Repair b... |
 | [`agentic-benchmark-task-authoring`](agentic-benchmark-task-authoring/SKILL.md) | `agent-eval/agentic-benchmark-task-authoring` | Author isolated, verifier-hardened agent benchmark tasks. |
 | [`agentic-eval`](agentic-eval/SKILL.md) | `agent-eval/agentic-eval` | Patterns and techniques for evaluating and improving AI agent outputs. Use this skill when: - Implementing self-critique and reflection loops - Building evaluator-optimizer pipelines for quality-critical generation - Creating test-driven... |

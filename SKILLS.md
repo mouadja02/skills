@@ -2,7 +2,7 @@
 
 Auto-generated from `SKILL.md` frontmatter by `scripts/build-manifest.mjs`. Do not edit by hand.
 
-**Total:** 818 skills across 36 categories.
+**Total:** 819 skills across 36 categories.
 
 ## Install one skill
 
@@ -31,7 +31,7 @@ Where `<install_path>` is the value from the **Install path** column below (e.g.
 | Category | Skills |
 | --- | ---: |
 | [`agent-design`](#agent-design) | 56 |
-| [`agent-eval`](#agent-eval) | 35 |
+| [`agent-eval`](#agent-eval) | 36 |
 | [`api-backend`](#api-backend) | 12 |
 | [`business-strategy`](#business-strategy) | 39 |
 | [`cloud-aws`](#cloud-aws) | 83 |
@@ -134,6 +134,7 @@ Where `<install_path>` is the value from the **Install path** column below (e.g.
 | --- | --- | --- |
 | [`agent-memory-behavior-evaluation`](./skills/agent-eval/agent-memory-behavior-evaluation/SKILL.md) | `agent-eval/agent-memory-behavior-evaluation` | Use when choosing or promoting an agent memory design (plain RAG, fact extraction, session notes, graph memory) and a recall benchmark cannot show whether the agent acts on what it remembers. Builds matched synthetic behavior probes, separates retrieval from application, and returns a bootstrap-backed promote-or-keep-baseline decision. |
 | [`agent-memory-governance-evaluation`](./skills/agent-eval/agent-memory-governance-evaluation/SKILL.md) | `agent-eval/agent-memory-governance-evaluation` | Use when comparing persistent agent memory backends or changing recall, retention, correction, deletion, or isolation policy. Designs a synthetic, license-aware governance campaign; holds the agent/model constant; verifies traces and lifecycle effects; and returns per-dimension release evidence instead of one score. |
+| [`agent-tool-failure-identity-audit`](./skills/agent-eval/agent-tool-failure-identity-audit/SKILL.md) | `agent-eval/agent-tool-failure-identity-audit` | Use when an agent framework, MCP adapter, or message serializer converts tool results and you must prove that a failed tool call still reads as a failure at every layer (wire, converted object, outgoing provider request) and still drives retry and consecutive-error policy the same way as the host's own error path. Runs matched failure, error-channel and success-control executions, adjudicates each cell against a named obligation, and emits a framework-by-failure-shape matrix with minimal reproducers. Re-run on every framework, adapter or MCP SDK bump. Not for task-accuracy benchmarks, building MCP servers, or filing upstream issues. |
 | [`agent-trajectory-diagnostics`](./skills/agent-eval/agent-trajectory-diagnostics/SKILL.md) | `agent-eval/agent-trajectory-diagnostics` | Use when diagnosing agent benchmarks or runtime failures from trajectories instead of aggregate pass rates. Builds shared action-observation decision landscapes, identifies productive cores and trap regions, profiles Access/Trap/Repair behavior, and designs conservative trap-triggered recovery experiments. |
 | [`agentic-benchmark-task-authoring`](./skills/agent-eval/agentic-benchmark-task-authoring/SKILL.md) | `agent-eval/agentic-benchmark-task-authoring` | Author isolated, verifier-hardened agent benchmark tasks. |
 | [`agentic-eval`](./skills/agent-eval/agentic-eval/SKILL.md) | `agent-eval/agentic-eval` | Patterns and techniques for evaluating and improving AI agent outputs. Use this skill when: - Implementing self-critique and reflection loops - Building evaluator-optimizer pipelines for quality-critical generation - Creating test-driven code refinement workflows - Designing rubric-based or LLM-as-judge evaluation systems - Adding iterative improvement to agent outputs (code, reports, analysis) - Measuring and improving agent response quality |

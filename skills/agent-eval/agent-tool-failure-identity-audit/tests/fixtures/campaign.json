@@ -1,0 +1,113 @@
+{
+  "campaign_id": "synthetic-failure-identity-v1",
+  "layers": [
+    "wire",
+    "converted",
+    "outgoing"
+  ],
+  "shapes": [
+    "ordinary_error",
+    "empty_error_text",
+    "structured_error"
+  ],
+  "default_config": "default",
+  "targets": [
+    {
+      "id": "framework-a",
+      "version": "synthetic-1.0",
+      "error_channel": "available",
+      "variants": [
+        {
+          "id": "baseline"
+        },
+        {
+          "id": "fix-first-serializer",
+          "fix_of": "baseline"
+        },
+        {
+          "id": "fix-both-serializers",
+          "fix_of": "baseline"
+        }
+      ]
+    },
+    {
+      "id": "framework-b",
+      "version": "synthetic-2.0",
+      "error_channel": "available",
+      "variants": [
+        {
+          "id": "baseline"
+        }
+      ]
+    },
+    {
+      "id": "framework-c",
+      "version": "synthetic-3.0",
+      "error_channel": "none",
+      "variants": [
+        {
+          "id": "baseline"
+        }
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "target": "framework-a",
+      "shape": "ordinary_error",
+      "level": "direct",
+      "basis": "synthetic: typed failure member declared on both sides of the conversion"
+    },
+    {
+      "target": "framework-a",
+      "shape": "empty_error_text",
+      "level": "direct",
+      "basis": "synthetic: typed failure member declared on both sides of the conversion"
+    },
+    {
+      "target": "framework-a",
+      "shape": "structured_error",
+      "level": "direct",
+      "basis": "synthetic: typed failure member declared on both sides of the conversion"
+    },
+    {
+      "target": "framework-b",
+      "shape": "ordinary_error",
+      "level": "policy_contrast",
+      "basis": "synthetic: maintainers state nil-error return is the default policy"
+    },
+    {
+      "target": "framework-b",
+      "shape": "empty_error_text",
+      "level": "direct",
+      "basis": "synthetic: wire flag must survive an empty message"
+    },
+    {
+      "target": "framework-b",
+      "shape": "structured_error",
+      "level": "unresolved",
+      "basis": "synthetic: contract silent on structured payloads"
+    },
+    {
+      "target": "framework-c",
+      "shape": "ordinary_error",
+      "level": "conditional",
+      "basis": "synthetic: converter docs",
+      "condition": "host consumes the outgoing status member",
+      "condition_confirmed": null
+    },
+    {
+      "target": "framework-c",
+      "shape": "structured_error",
+      "level": "direct",
+      "basis": "synthetic: structured errors map to an error member in the host contract"
+    }
+  ],
+  "unsupported": [
+    {
+      "target": "framework-c",
+      "shape": "empty_error_text",
+      "reason": "synthetic: framework cannot construct an empty-text failure"
+    }
+  ]
+}
