@@ -1,0 +1,24 @@
+[
+  {
+    "ghsa_id": "GHSA-test-0001-aaaa",
+    "state": "published",
+    "vulnerabilities": [
+      {"package": {"ecosystem": "pip", "name": "Example_MCP.Server"}, "vulnerable_version_range": "<= 2026.11.27", "patched_versions": "2026.12.5"}
+    ]
+  },
+  {
+    "ghsa_id": "GHSA-test-0002-bbbb",
+    "state": "published",
+    "vulnerabilities": [
+      {"package": {"ecosystem": "pip", "name": "example-mcp-server"}, "vulnerable_version_range": "2026.11.27", "patched_versions": "2026.12.5"}
+    ]
+  },
+  {
+    "ghsa_id": "GHSA-test-0003-cccc",
+    "vulnerabilities": [
+      {"package": {"ecosystem": "npm", "name": "@example/fs-server"}, "vulnerable_version_range": ">= 2.0.0, < 2.4.2", "patched_versions": "2.4.2"},
+      {"package": {"ecosystem": "npm", "name": "@example/pre-server"}, "vulnerable_version_range": "< 3.0.0-rc.1"},
+      {"package": {"ecosystem": "go", "name": "example.test/other"}, "vulnerable_version_range": "< 9.9.9"}
+    ]
+  }
+]
