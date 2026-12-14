@@ -1,0 +1,23 @@
+Agent Harness Audit
+
+This package is adapted from the harness-audit and prompt-audit guidance in
+anthropics/skills (skills/claude-api/shared/harness-audit.md and prompt-audit.md),
+published under the Apache License, Version 2.0 (see LICENSE.txt).
+
+Upstream source (pinned):
+https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/claude-api
+
+Statement of changes (Apache-2.0 section 4(b)): this collection's version
+- shortens and rewords the upstream audit method and anti-pattern tables;
+- removes all provider- and model-specific facts and routes, replacing them with a
+  run-time lookup of the target model's current official documentation;
+- drops the upstream's dependencies on files not shipped here (model-migration,
+  cost-optimization, caching, eval notes) and on a Claude-only API surface;
+- adds a read-only signal scanner, a report validator, a JSON report example and
+  offline tests, which are original to this collection.
+
+Anthropic's trademarks are used only to identify the upstream project. No
+endorsement by the upstream authors is implied. The upstream repository root
+declares no license field; the Apache-2.0 text used here is the per-skill
+LICENSE.txt at the pinned commit (sha256
+bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362).

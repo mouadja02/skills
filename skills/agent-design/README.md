@@ -6,13 +6,14 @@
 
 Agent architecture, orchestration, harnesses, safety, scaffolding, and coding-agent interfaces.
 
-**Total:** 56 skills.
+**Total:** 57 skills.
 
 ## Skills In This Category
 
 | Skill | Install path | Description |
 | --- | --- | --- |
 | [`agent-governance`](agent-governance/SKILL.md) | `agent-design/agent-governance` | Patterns and techniques for adding governance, safety, and trust controls to AI agent systems. Use this skill when: - Building AI agents that call external tools (APIs, databases, file systems) - Implementing policy-based access controls... |
+| [`agent-harness-audit`](agent-harness-audit/SKILL.md) | `agent-design/agent-harness-audit` | Use when a model, provider or harness version changes and you must find which parts of an agent harness (loop limits, tools, context handling, sub-agents, reviewers, injected reminders, request settings) were written for an older model.... |
 | [`agent-owasp-compliance`](agent-owasp-compliance/SKILL.md) | `agent-design/agent-owasp-compliance` | Check any AI agent codebase against the OWASP Agentic Security Initiative (ASI) Top 10 risks. Use this skill when: - Evaluating an agent system's security posture before production deployment - Running a compliance check against OWASP AS... |
 | [`agent-supply-chain`](agent-supply-chain/SKILL.md) | `agent-design/agent-supply-chain` | Verify supply chain integrity for AI agent plugins, tools, and dependencies. Use this skill when: - Generating SHA-256 integrity manifests for agent plugins or tool packages - Verifying that installed plugins match their published manife... |
 | [`agentic-browser-automation`](agentic-browser-automation/SKILL.md) | `agent-design/agentic-browser-automation` | Build AI-powered browser agents that autonomously navigate, scrape, fill forms, and extract data from dynamic websites using LLM reasoning + Playwright. Use when building a scraper that must survive site redesigns, an agent that complete... |

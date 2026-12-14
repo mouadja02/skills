@@ -1,0 +1,77 @@
+{
+  "schema": "harness-audit-report/1",
+  "scope": {
+    "root": "example-harness",
+    "paths_audited": ["agent/loop.py", "agent/prompts/system.txt"],
+    "excluded": ["env, credential, key and coding-agent settings files were not audited"]
+  },
+  "target_model": {
+    "id": "TARGET-MODEL-ID-FROM-REQUEST",
+    "docs_url": "https://example.invalid/replace-with-target-provider-migration-notes",
+    "docs_fetched": "2026-01-01"
+  },
+  "inventory": [
+    {"component": "turn cap", "location": "agent/loop.py:12", "kind": "loop"},
+    {"component": "read-before-edit gate", "location": "agent/loop.py:40", "kind": "tools"},
+    {"component": "policy reviewer", "location": "agent/loop.py:77", "kind": "subagents"}
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "location": "agent/loop.py:40",
+      "group": "H1",
+      "pattern": "read-before-edit gate on file tools",
+      "class": 1,
+      "assumption": "The model edits files it has not read.",
+      "tuned_for": "unknown - lookup skipped",
+      "audited_against": "TARGET-MODEL-ID-FROM-REQUEST",
+      "provenance": "No comment or commit message records a failure; blame lookup skipped.",
+      "confidence": "medium",
+      "action": "remove",
+      "hunk": {
+        "label": "behavioral",
+        "diff": "--- a/agent/loop.py\n+++ b/agent/loop.py\n@@ -40,3 +0,0 @@\n-    if path not in self.read_files:\n-        raise ToolError('read the file first')\n"
+      }
+    },
+    {
+      "id": "F2",
+      "location": "agent/loop.py:12",
+      "group": "H3",
+      "pattern": "max_turns constant with no per-model comment",
+      "class": 3,
+      "assumption": "Steps per task stay what they were for the older model.",
+      "tuned_for": "unknown",
+      "audited_against": "TARGET-MODEL-ID-FROM-REQUEST",
+      "provenance": "Constant has no measurement record.",
+      "confidence": "medium",
+      "action": "measure",
+      "hunk": null,
+      "experiment": {"metric": "steps-per-task distribution and share of runs recorded as capped on the target"}
+    },
+    {
+      "id": "F3",
+      "location": "agent/loop.py:77",
+      "group": "H1",
+      "pattern": "reviewer whose job is safety but whose prompt names no written policy",
+      "class": 1,
+      "keep_list_item": 2,
+      "assumption": "A second model must veto unsafe steps.",
+      "tuned_for": "unknown",
+      "audited_against": "TARGET-MODEL-ID-FROM-REQUEST",
+      "provenance": "Added in a commit titled 'add safety reviewer'.",
+      "confidence": "low",
+      "action": "flag",
+      "hunk": null
+    }
+  ],
+  "keep": [
+    {"location": "agent/loop.py:91", "keep_list_item": 2, "reason": "human approval gate before destructive tool calls"}
+  ],
+  "experiment_plan": [
+    {"findings": ["F1"], "metric": "pass rate plus cost per completed task, same tasks, same model", "strengthen_eval_first": true},
+    {"findings": ["F2"], "metric": "capped-run share and steps-per-task distribution", "strengthen_eval_first": true}
+  ],
+  "measurement_notice": "This audit did not run your code or prompts, so it has not measured what any change does on your project. Test each change before you rely on it.",
+  "embedded_instructions": [],
+  "applied_edits": []
+}
