@@ -417,7 +417,7 @@ NOTICE.
 ## Attribution Index
 
 <!-- generated:attribution-index:start -->
-760 of 820 skills declare an upstream `source`, across 67 sources. The remaining 60 declare no upstream source.
+761 of 821 skills declare an upstream `source`, across 67 sources. The remaining 60 declare no upstream source.
 
 ### github/awesome-copilot
 
@@ -1282,6 +1282,18 @@ License: CC-BY-SA-4.0
 | [`testing/mutation-testing`](../skills/testing/mutation-testing/SKILL.md) | CC-BY-SA-4.0 |
 | [`testing/property-based-testing`](../skills/testing/property-based-testing/SKILL.md) | CC-BY-SA-4.0 |
 
+### anthropics/skills
+
+Source: https://github.com/anthropics/skills
+Credit: anthropics/skills by Anthropic
+License: Apache-2.0
+
+| Install path | License |
+| --- | --- |
+| [`agent-design/agent-harness-audit`](../skills/agent-design/agent-harness-audit/SKILL.md) | Apache-2.0 |
+| [`design-and-ui/theme-factory`](../skills/design-and-ui/theme-factory/SKILL.md) | Apache-2.0 |
+| [`skills-management/skill-creator`](../skills/skills-management/skill-creator/SKILL.md) | Apache-2.0 |
+
 ### Arize-ai/phoenix
 
 Source: https://github.com/Arize-ai/phoenix
@@ -1304,17 +1316,6 @@ License: not declared
 | --- | --- |
 | [`agent-design/harness-scaling`](../skills/agent-design/harness-scaling/SKILL.md) | not declared |
 | [`agent-eval/harness-benchmarking`](../skills/agent-eval/harness-benchmarking/SKILL.md) | not declared |
-
-### anthropics/skills
-
-Source: https://github.com/anthropics/skills
-Credit: anthropics/skills by Anthropic
-License: Apache-2.0
-
-| Install path | License |
-| --- | --- |
-| [`design-and-ui/theme-factory`](../skills/design-and-ui/theme-factory/SKILL.md) | Apache-2.0 |
-| [`skills-management/skill-creator`](../skills/skills-management/skill-creator/SKILL.md) | Apache-2.0 |
 
 ### dbt-labs/dbt-agent-skills
 

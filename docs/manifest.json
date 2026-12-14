@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "generated_at": "2026-12-10T19:11:45.300Z",
+  "generated_at": "2026-12-14T11:10:28.716Z",
   "repo": "mouadja02/skills",
   "default_branch": "main",
-  "count": 820,
+  "count": 821,
   "categories": [
     "agent-design",
     "agent-eval",
@@ -43,7 +43,7 @@
     "testing"
   ],
   "counts_by_category": {
-    "agent-design": 56,
+    "agent-design": 57,
     "agent-eval": 37,
     "api-backend": 12,
     "business-strategy": 39,
@@ -91,6 +91,17 @@
       "license": "MIT",
       "source": "https://github.com/github/awesome-copilot",
       "attribution": "github/awesome-copilot by GitHub Community"
+    },
+    {
+      "name": "agent-harness-audit",
+      "category": "agent-design",
+      "install_path": "agent-design/agent-harness-audit",
+      "path": "skills/agent-design/agent-harness-audit",
+      "depth": 2,
+      "description": "Use when a model, provider or harness version changes and you must find which parts of an agent harness (loop limits, tools, context handling, sub-agents, reviewers, injected reminders, request settings) were written for an older model. Records provenance and the model each part was tuned for, classifies it, protects safety and deterministic checks, and emits a validated report, an unapplied diff and a one-change-at-a-time test plan.",
+      "license": "Apache-2.0",
+      "source": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/claude-api/shared",
+      "attribution": "anthropics/skills by Anthropic"
     },
     {
       "name": "agent-owasp-compliance",

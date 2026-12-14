@@ -2,7 +2,7 @@
 
 Auto-generated from `SKILL.md` frontmatter by `scripts/build-manifest.mjs`. Do not edit by hand.
 
-**Total:** 820 skills across 36 categories.
+**Total:** 821 skills across 36 categories.
 
 ## Install one skill
 
@@ -30,7 +30,7 @@ Where `<install_path>` is the value from the **Install path** column below (e.g.
 
 | Category | Skills |
 | --- | ---: |
-| [`agent-design`](#agent-design) | 56 |
+| [`agent-design`](#agent-design) | 57 |
 | [`agent-eval`](#agent-eval) | 37 |
 | [`api-backend`](#api-backend) | 12 |
 | [`business-strategy`](#business-strategy) | 39 |
@@ -72,6 +72,7 @@ Where `<install_path>` is the value from the **Install path** column below (e.g.
 | Skill | Install path | Description |
 | --- | --- | --- |
 | [`agent-governance`](./skills/agent-design/agent-governance/SKILL.md) | `agent-design/agent-governance` | Patterns and techniques for adding governance, safety, and trust controls to AI agent systems. Use this skill when: - Building AI agents that call external tools (APIs, databases, file systems) - Implementing policy-based access controls for agent tool usage - Adding semantic intent classification to detect dangerous prompts - Creating trust scoring systems for multi-agent workflows - Building audit trails for agent actions and decisions - Enforcing rate limits, content filters, or tool restrictions on agents - Working with any agent framework (PydanticAI, CrewAI, OpenAI Agents, LangChain, AutoGen) |
+| [`agent-harness-audit`](./skills/agent-design/agent-harness-audit/SKILL.md) | `agent-design/agent-harness-audit` | Use when a model, provider or harness version changes and you must find which parts of an agent harness (loop limits, tools, context handling, sub-agents, reviewers, injected reminders, request settings) were written for an older model. Records provenance and the model each part was tuned for, classifies it, protects safety and deterministic checks, and emits a validated report, an unapplied diff and a one-change-at-a-time test plan. |
 | [`agent-owasp-compliance`](./skills/agent-design/agent-owasp-compliance/SKILL.md) | `agent-design/agent-owasp-compliance` | Check any AI agent codebase against the OWASP Agentic Security Initiative (ASI) Top 10 risks. Use this skill when: - Evaluating an agent system's security posture before production deployment - Running a compliance check against OWASP ASI 2026 standards - Mapping existing security controls to the 10 agentic risks - Generating a compliance report for security review or audit - Comparing agent framework security features against the standard - Any request like "is my agent OWASP compliant?", "check ASI compliance", or "agentic security audit" |
 | [`agent-supply-chain`](./skills/agent-design/agent-supply-chain/SKILL.md) | `agent-design/agent-supply-chain` | Verify supply chain integrity for AI agent plugins, tools, and dependencies. Use this skill when: - Generating SHA-256 integrity manifests for agent plugins or tool packages - Verifying that installed plugins match their published manifests - Detecting tampered, modified, or untracked files in agent tool directories - Auditing dependency pinning and version policies for agent components - Building provenance chains for agent plugin promotion (dev → staging → production) - Any request like "verify plugin integrity", "generate manifest", "check supply chain", or "sign this plugin" |
 | [`agentic-browser-automation`](./skills/agent-design/agentic-browser-automation/SKILL.md) | `agent-design/agentic-browser-automation` | Build AI-powered browser agents that autonomously navigate, scrape, fill forms, and extract data from dynamic websites using LLM reasoning + Playwright. Use when building a scraper that must survive site redesigns, an agent that completes multi-step web workflows, or a replacement for brittle Selenium/Puppeteer scripts. |
