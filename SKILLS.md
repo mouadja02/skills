@@ -2,7 +2,7 @@
 
 Auto-generated from `SKILL.md` frontmatter by `scripts/build-manifest.mjs`. Do not edit by hand.
 
-**Total:** 821 skills across 36 categories.
+**Total:** 822 skills across 36 categories.
 
 ## Install one skill
 
@@ -53,7 +53,7 @@ Where `<install_path>` is the value from the **Install path** column below (e.g.
 | [`go-to-market`](#go-to-market) | 11 |
 | [`java-kotlin`](#java-kotlin) | 11 |
 | [`llm-tooling`](#llm-tooling) | 43 |
-| [`marketing-and-growth`](#marketing-and-growth) | 26 |
+| [`marketing-and-growth`](#marketing-and-growth) | 27 |
 | [`mcp`](#mcp) | 15 |
 | [`messaging`](#messaging) | 1 |
 | [`microsoft-agents`](#microsoft-agents) | 11 |
@@ -839,6 +839,7 @@ Where `<install_path>` is the value from the **Install path** column below (e.g.
 | [`paid-ads`](./skills/marketing-and-growth/paid-ads/SKILL.md) | `marketing-and-growth/paid-ads` | When the user wants help with paid advertising campaigns on Google Ads, Meta (Facebook/Instagram), LinkedIn, Twitter/X, or other ad platforms |
 | [`programmatic-seo`](./skills/marketing-and-growth/programmatic-seo/SKILL.md) | `marketing-and-growth/programmatic-seo` | When the user wants to create SEO-driven pages at scale using templates and data. Also use when the user mentions "programmatic SEO," "template pages," "pages at scale," "directory pages," "location pages," "[keyword] + [city] pages," "comparison pages," "integration pages," or "building many pages for SEO." For auditing existing SEO issues, see seo-audit. |
 | [`release-tweets`](./skills/marketing-and-growth/release-tweets/SKILL.md) | `marketing-and-growth/release-tweets` | Drafts release tweets and social copy from changelogs, tags, npm or appcast data, and release artifacts: launch tweets, threads, and X announcements. Use when announcing a shipped version; this skill writes release copy, not the release itself. |
+| [`schema-markup`](./skills/marketing-and-growth/schema-markup/SKILL.md) | `marketing-and-growth/schema-markup` | Use when a user wants to generate, audit, or validate Schema.org JSON-LD for a single page or local file. Choose the appropriate structured data type, ground the markup in the page content, and check its required fields before suggesting a change. |
 | [`signup-flow-cro`](./skills/marketing-and-growth/signup-flow-cro/SKILL.md) | `marketing-and-growth/signup-flow-cro` | When the user wants to optimize signup, registration, account creation, or trial activation flows. Also use when the user mentions "signup conversions," "registration friction," "signup form optimization," "free trial signup," "reduce signup dropoff," or "account creation flow." For post-signup onboarding, see onboarding-cro. For lead capture forms (not account creation), see form-cro. |
 | [`sponsor-finder`](./skills/marketing-and-growth/sponsor-finder/SKILL.md) | `marketing-and-growth/sponsor-finder` | Find which of a GitHub repository's dependencies are sponsorable via GitHub Sponsors. Uses deps.dev API for dependency resolution across npm, PyPI, Cargo, Go, RubyGems, Maven, and NuGet. Checks npm funding metadata, FUNDING.yml files, and web search. Verifies every link. Shows direct and transitive dependencies with OSSF Scorecard health data. Invoke with /sponsor followed by a GitHub owner/repo (e.g. "/sponsor expressjs/express"). |
 | [`x-twitter-growth`](./skills/marketing-and-growth/x-twitter-growth/SKILL.md) | `marketing-and-growth/x-twitter-growth` | X/Twitter growth engine for building audience, crafting viral content, and analyzing engagement. Use when the user wants to grow on X/Twitter, write tweets or threads, analyze their X profile, research competitors on X, plan a posting strategy, or optimize engagement. Complements social-content (generic multi-platform) with X-specific depth: algorithm mechanics, thread engineering, reply strategy, profile optimization, and competitive intelligence via web search. |

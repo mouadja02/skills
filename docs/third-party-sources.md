@@ -414,10 +414,23 @@ vendored.
 License: Apache-2.0. The package carries the upstream LICENSE and an attribution
 NOTICE.
 
+## Akii SEO & AI Search Optimizer
+
+Source repository: https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer
+
+The local `marketing-and-growth/schema-markup` skill comes from
+[`skills/schema-markup/SKILL.md`](https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer/blob/1b58d4f1cd9795460d896c2e57666dd4bbf2a5e8/skills/schema-markup/SKILL.md)
+at release `v3.0.4`, commit `1b58d4f1cd9795460d896c2e57666dd4bbf2a5e8`.
+The original skill workflow is preserved. The local package adds catalog metadata and activation guidance.
+
+License: MIT.
+
+Copyright (c) 2026 Akii.
+
 ## Attribution Index
 
 <!-- generated:attribution-index:start -->
-761 of 821 skills declare an upstream `source`, across 67 sources. The remaining 60 declare no upstream source.
+762 of 822 skills declare an upstream `source`, across 68 sources. The remaining 60 declare no upstream source.
 
 ### github/awesome-copilot
 
@@ -1548,6 +1561,16 @@ License: MIT
 | Install path | License |
 | --- | --- |
 | [`context-engineering/coding-agent-token-efficiency`](../skills/context-engineering/coding-agent-token-efficiency/SKILL.md) | MIT |
+
+### akii-technologies-ltd/akii-seo-ai-search-optimizer
+
+Source: https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer
+Credit: akii-technologies-ltd/akii-seo-ai-search-optimizer by Akii
+License: MIT
+
+| Install path | License |
+| --- | --- |
+| [`marketing-and-growth/schema-markup`](../skills/marketing-and-growth/schema-markup/SKILL.md) | MIT |
 
 ### andrewstellman/quality-playbook
 
