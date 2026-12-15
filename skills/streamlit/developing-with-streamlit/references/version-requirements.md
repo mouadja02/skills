@@ -1,6 +1,6 @@
-# Streamlit version requirements (1.50 → 1.67)
+# Streamlit version requirements (1.50 → 1.68)
 
-The guidance in this package targets **Streamlit 1.67.0** (November 2026). Many apps run older versions: a pinned `requirements.txt`, a Streamlit in Snowflake warehouse runtime, or a shared platform image. Before using a feature below, check the version the app actually runs:
+The guidance in this package targets **Streamlit 1.67.0** (November 2026); the dashboard, loading-state, and chart guidance follows the **1.68.0** release (December 2026). Many apps run older versions: a pinned `requirements.txt`, a Streamlit in Snowflake warehouse runtime, or a shared platform image. Before using a feature below, check the version the app actually runs:
 
 ```bash
 python -c "import streamlit; print(streamlit.__version__)"
@@ -8,7 +8,7 @@ python -c "import streamlit; print(streamlit.__version__)"
 
 If the feature is newer than the installed version, either ask the user to upgrade (see [setting-up-streamlit-environment](../skills/setting-up-streamlit-environment/SKILL.md)) or use the fallback in the last column. To confirm a signature on the installed version, run `streamlit docs st.<command>` (1.59+) or `python -c "import streamlit as st, inspect; print(inspect.signature(st.<command>))"`.
 
-Versions come from the [official release notes](https://docs.streamlit.io/develop/quick-reference/release-notes). Every command, parameter, and config key named here was checked against the installed 1.67.0 package, and the boundaries for `st.echarts_chart`, `st.grid`, `st.skeleton`, `persist_state`, parallel and keyed fragments, `live=`, `alt=`, side-drawer dialogs, `refresh_mode`, `wrap=`, and `select_all` were confirmed against 1.58.0 and 1.63.0.
+Versions come from the [official release notes](https://docs.streamlit.io/develop/quick-reference/release-notes). Every command, parameter, and config key named here was checked against the installed 1.67.0 package, and the boundaries for `st.echarts_chart`, `st.grid`, `st.skeleton`, `persist_state`, parallel and keyed fragments, `live=`, `alt=`, side-drawer dialogs, `refresh_mode`, `wrap=`, and `select_all` were confirmed against 1.58.0 and 1.63.0. The 1.68 rows were confirmed by installing 1.67.0 and 1.68.0 side by side: the `divider`, `gap`, and `icon_size` parameters exist only on 1.68.0, and a documented `with slot.skeleton():` probe places a bare `st.line_chart` outside the container on 1.67.0 and inside it on 1.68.0.
 
 ## Layout and containers
 
@@ -31,6 +31,8 @@ Versions come from the [official release notes](https://docs.streamlit.io/develo
 | `st.dialog(position="left" / "right")` side drawers | 1.65 | Centered `st.dialog` |
 | `st.grid` | 1.67 | `st.columns` rows or `st.container(horizontal=True)` |
 | Integer pixel `width` on `st.dialog` | 1.67 | `"small"`, `"medium"`, or `"large"` |
+| `with st.skeleton():` fills its slot (bare `st.*` calls inside a `with slot.skeleton():` block land in `slot`), labels a cached function's spinner text, and standalone skeletons keep the previous content mounted | 1.68 | Reserve `slot = st.container()` and write to it explicitly (`slot.line_chart(...)`) |
+| `divider=` on `st.columns`, `gap=` on `st.divider`, `icon_size=` on `st.logo` | 1.68 | `st.divider()` between columns; default spacing and logo size |
 
 ## Widgets and input
 
