@@ -417,7 +417,7 @@ NOTICE.
 ## Attribution Index
 
 <!-- generated:attribution-index:start -->
-761 of 821 skills declare an upstream `source`, across 67 sources. The remaining 60 declare no upstream source.
+761 of 822 skills declare an upstream `source`, across 67 sources. The remaining 61 declare no upstream source.
 
 ### github/awesome-copilot
 

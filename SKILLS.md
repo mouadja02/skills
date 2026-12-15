@@ -2,7 +2,7 @@
 
 Auto-generated from `SKILL.md` frontmatter by `scripts/build-manifest.mjs`. Do not edit by hand.
 
-**Total:** 821 skills across 36 categories.
+**Total:** 822 skills across 36 categories.
 
 ## Install one skill
 
@@ -41,7 +41,7 @@ Where `<install_path>` is the value from the **Install path** column below (e.g.
 | [`communication`](#communication) | 1 |
 | [`context-engineering`](#context-engineering) | 21 |
 | [`creative`](#creative) | 2 |
-| [`databases`](#databases) | 28 |
+| [`databases`](#databases) | 29 |
 | [`design-and-ui`](#design-and-ui) | 34 |
 | [`dev-workflow`](#dev-workflow) | 29 |
 | [`devops`](#devops) | 44 |
@@ -465,6 +465,7 @@ Where `<install_path>` is the value from the **Install path** column below (e.g.
 | [`ef-core`](./skills/databases/ef-core/SKILL.md) | `databases/ef-core` | Use when working with Entity Framework Core — modeling entities and relationships, migrations, LINQ query performance, change tracking, N+1 problems, and connection and transaction handling. |
 | [`etl-to-dbt`](./skills/databases/etl-to-dbt/SKILL.md) | `databases/etl-to-dbt` | Converts ETL pipeline metadata (Informatica IICS, PowerCenter XML, and similar) into clean dbt models, SQL, and YAML rather than a mechanical one-to-one translation. Use when migrating legacy ETL mappings to dbt. |
 | [`fabric-lakehouse`](./skills/databases/fabric-lakehouse/SKILL.md) | `databases/fabric-lakehouse` | Explains and designs Microsoft Fabric Lakehouse solutions: Delta tables, the SQL analytics endpoint, shortcuts, and AI functions. Use when building, optimizing, or documenting a Fabric Lakehouse. |
+| [`live-system-query-grounding`](./skills/databases/live-system-query-grounding/SKILL.md) | `databases/live-system-query-grounding` | Use when a natural-language data question must become a trustworthy read-only query against a live database or API (text-to-SQL, analyst copilot, metric lookup). Probes real schemas and stored values, gates and repairs within a budget, then ships a verified receipt or an explicit abstention. |
 | [`migrating-oracle-to-postgres-stored-procedures`](./skills/databases/migrating-oracle-to-postgres-stored-procedures/SKILL.md) | `databases/migrating-oracle-to-postgres-stored-procedures` | Migrates Oracle PL/SQL stored procedures to PostgreSQL PL/pgSQL. Translates Oracle-specific syntax, preserves method signatures and type-anchored parameters, leverages orafce where appropriate, and applies COLLATE "C" for Oracle-compatible text sorting. Use when converting Oracle stored procedures or functions to PostgreSQL equivalents during a database migration. |
 | [`pdftk-server`](./skills/databases/pdftk-server/SKILL.md) | `databases/pdftk-server` | Skill for using the command-line tool pdftk (PDFtk Server) for working with PDF files. Use when asked to merge PDFs, split PDFs, rotate pages, encrypt or decrypt PDFs, fill PDF forms, apply watermarks, stamp overlays, extract metadata, burst documents into pages, repair corrupted PDFs, attach or extract files, or perform any PDF manipulation from the command line. |
 | [`planning-oracle-to-postgres-migration-integration-testing`](./skills/databases/planning-oracle-to-postgres-migration-integration-testing/SKILL.md) | `databases/planning-oracle-to-postgres-migration-integration-testing` | Creates an integration testing plan for .NET data access artifacts during Oracle-to-PostgreSQL database migrations. Analyzes a single project to identify repositories, DAOs, and service layers that interact with the database, then produces a structured testing plan. Use when planning integration test coverage for a migrated project, identifying which data access methods need tests, or preparing for Oracle-to-PostgreSQL migration validation. |

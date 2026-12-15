@@ -6,7 +6,7 @@
 
 Database design, SQL optimization, migrations, analytics, Snowflake, PostgreSQL, and dbt.
 
-**Total:** 28 skills.
+**Total:** 29 skills.
 
 ## Skills In This Category
 
@@ -26,6 +26,7 @@ Database design, SQL optimization, migrations, analytics, Snowflake, PostgreSQL,
 | [`ef-core`](ef-core/SKILL.md) | `databases/ef-core` | Use when working with Entity Framework Core — modeling entities and relationships, migrations, LINQ query performance, change tracking, N+1 problems, and connection and transaction handling. |
 | [`etl-to-dbt`](etl-to-dbt/SKILL.md) | `databases/etl-to-dbt` | Converts ETL pipeline metadata (Informatica IICS, PowerCenter XML, and similar) into clean dbt models, SQL, and YAML rather than a mechanical one-to-one translation. Use when migrating legacy ETL mappings to dbt. |
 | [`fabric-lakehouse`](fabric-lakehouse/SKILL.md) | `databases/fabric-lakehouse` | Explains and designs Microsoft Fabric Lakehouse solutions: Delta tables, the SQL analytics endpoint, shortcuts, and AI functions. Use when building, optimizing, or documenting a Fabric Lakehouse. |
+| [`live-system-query-grounding`](live-system-query-grounding/SKILL.md) | `databases/live-system-query-grounding` | Use when a natural-language data question must become a trustworthy read-only query against a live database or API (text-to-SQL, analyst copilot, metric lookup). Probes real schemas and stored values, gates and repairs within a budget, t... |
 | [`migrating-oracle-to-postgres-stored-procedures`](migrating-oracle-to-postgres-stored-procedures/SKILL.md) | `databases/migrating-oracle-to-postgres-stored-procedures` | Migrates Oracle PL/SQL stored procedures to PostgreSQL PL/pgSQL. Translates Oracle-specific syntax, preserves method signatures and type-anchored parameters, leverages orafce where appropriate, and applies COLLATE "C" for Oracle-compatib... |
 | [`pdftk-server`](pdftk-server/SKILL.md) | `databases/pdftk-server` | Skill for using the command-line tool pdftk (PDFtk Server) for working with PDF files. Use when asked to merge PDFs, split PDFs, rotate pages, encrypt or decrypt PDFs, fill PDF forms, apply watermarks, stamp overlays, extract metadata, b... |
 | [`planning-oracle-to-postgres-migration-integration-testing`](planning-oracle-to-postgres-migration-integration-testing/SKILL.md) | `databases/planning-oracle-to-postgres-migration-integration-testing` | Creates an integration testing plan for .NET data access artifacts during Oracle-to-PostgreSQL database migrations. Analyzes a single project to identify repositories, DAOs, and service layers that interact with the database, then produc... |

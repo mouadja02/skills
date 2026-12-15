@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "request": "Total revenue in 2025 from delivered orders placed by United States customers, in cents.",
+  "authority": {
+    "read_only": true,
+    "mechanism": "SQLite mode=ro connection + query_only + authorizer allowing only SELECT/READ/FUNCTION/RECURSIVE (scripts/grounded_sqlite.py)"
+  },
+  "budget": {
+    "max_tool_calls": 12,
+    "max_repairs": 2,
+    "row_cap": 200
+  },
+  "schema_fingerprint": "54e1e76a30a9e7a027817cd5e27e7a091a254d4ed165aaa03db493aef34797cb",
+  "tool_calls": 6,
+  "probes": [
+    {
+      "kind": "values",
+      "table": "customers",
+      "column": "country_code",
+      "where": null,
+      "limit": 60,
+      "values": [
+        "US",
+        "DE",
+        "FR",
+        "GB",
+        "USA"
+      ],
+      "counts": [
+        4,
+        2,
+        2,
+        2,
+        2
+      ],
+      "distinct_total": 5,
+      "truncated": false,
+      "schema_fingerprint": "54e1e76a30a9e7a027817cd5e27e7a091a254d4ed165aaa03db493aef34797cb",
+      "digest": "c2eb7d025cd4dd7d85f0a80696b144ed20ef6bd46810cb911b942321b33c58c2",
+      "id": "p1"
+    },
+    {
+      "kind": "values",
+      "table": "orders",
+      "column": "status",
+      "where": null,
+      "limit": 60,
+      "values": [
+        "delivered",
+        "cancelled",
+        "returned",
+        "shipped"
+      ],
+      "counts": [
+        12,
+        6,
+        6,
+        6
+      ],
+      "distinct_total": 4,
+      "truncated": false,
+      "schema_fingerprint": "54e1e76a30a9e7a027817cd5e27e7a091a254d4ed165aaa03db493aef34797cb",
+      "digest": "bb9c51d6d1382023b8c5aed5d878c9f5326355a45ed6bbe023ee9c59c7d0ebf8",
+      "id": "p2"
+    }
+  ],
+  "attempts": [
+    {
+      "n": 1,
+      "query": "SELECT SUM(o.total_cents) FROM orders o JOIN customers c ON c.id = o.customer_id WHERE c.country_code = 'US' AND o.status = 'delivered' AND o.ordered_at >= '2025-01-01' AND o.ordered_at < '2026-01-01'",
+      "static_ok": true,
+      "explain_ok": false,
+      "executed": false,
+      "outcome": "rejected",
+      "failure_class": "unknown_column",
+      "note": "no such column: o.total_cents"
+    },
+    {
+      "n": 2,
+      "query": "SELECT SUM(o.amount_cents) FROM orders o JOIN customers c ON c.id = o.customer_id WHERE c.country_code IN ('US', 'USA') AND o.status = 'delivered' AND o.ordered_at >= '2025-01-01' AND o.ordered_at < '2026-01-01'",
+      "static_ok": true,
+      "explain_ok": true,
+      "executed": true,
+      "outcome": "accepted",
+      "result": {
+        "row_count": 1,
+        "truncated": false,
+        "digest": "14951c85efb66cd412f67ce03d506056d9f300cd342eef6de8c006ba4ddb1794"
+      }
+    }
+  ],
+  "literal_bindings": [
+    {
+      "literal": "US",
+      "table": "customers",
+      "column": "country_code",
+      "probe": "p1"
+    },
+    {
+      "literal": "USA",
+      "table": "customers",
+      "column": "country_code",
+      "probe": "p1"
+    },
+    {
+      "literal": "delivered",
+      "table": "orders",
+      "column": "status",
+      "probe": "p2"
+    }
+  ],
+  "ungrounded_literals": [
+    {
+      "literal": "2025-01-01",
+      "reason": "calendar-year lower bound taken verbatim from the request ('in 2025')"
+    },
+    {
+      "literal": "2026-01-01",
+      "reason": "exclusive upper bound of the same calendar year"
+    }
+  ],
+  "assumptions": [
+    "'United States' maps to two stored codes: 'US' (also present in countries.code) and legacy 'USA' (absent from countries.code); both are included.",
+    "Revenue is SUM(orders.amount_cents) over status 'delivered'; orders_archive holds only 2023-2024 rows and is excluded.",
+    "Year is the calendar year of orders.ordered_at."
+  ],
+  "decision": {
+    "status": "answered",
+    "final_attempt": 2
+  }
+}
