@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "generated_at": "2026-12-14T11:10:28.716Z",
+  "generated_at": "2026-12-15T11:10:28.531Z",
   "repo": "mouadja02/skills",
   "default_branch": "main",
-  "count": 821,
+  "count": 822,
   "categories": [
     "agent-design",
     "agent-eval",
@@ -54,7 +54,7 @@
     "communication": 1,
     "context-engineering": 21,
     "creative": 2,
-    "databases": 28,
+    "databases": 29,
     "design-and-ui": 34,
     "dev-workflow": 29,
     "devops": 44,
@@ -3730,6 +3730,15 @@
       "license": "MIT",
       "source": "https://github.com/microsoft/skills-for-fabric",
       "attribution": "microsoft/skills-for-fabric by Microsoft"
+    },
+    {
+      "name": "live-system-query-grounding",
+      "category": "databases",
+      "install_path": "databases/live-system-query-grounding",
+      "path": "skills/databases/live-system-query-grounding",
+      "depth": 2,
+      "description": "Use when a natural-language data question must become a trustworthy read-only query against a live database or API (text-to-SQL, analyst copilot, metric lookup). Probes real schemas and stored values, gates and repairs within a budget, then ships a verified receipt or an explicit abstention.",
+      "license": "MIT"
     },
     {
       "name": "migrating-oracle-to-postgres-stored-procedures",
