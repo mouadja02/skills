@@ -7,5 +7,9 @@ Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 Upstream source:
 https://github.com/NVIDIA/SkillEvaluator/tree/d99d30403f33aebe96b2c9ae75d80cce1cc05515/skills/skillevaluator
 
+Command and report semantics were revalidated against the v1.5.0 release
+(commit 29deb79c358789b415f474922db81139fb5b1f3e):
+https://github.com/NVIDIA/SkillEvaluator/tree/v1.5.0/skills/skillevaluator
+
 The adapted documentation has been modified for this collection. NVIDIA's
 trademarks are used only to identify the upstream project.

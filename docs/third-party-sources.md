@@ -406,8 +406,12 @@ contributed it to github/awesome-copilot.
 Source repository: https://github.com/NVIDIA/SkillEvaluator
 
 The local `agent-eval/skillevaluator-operations` package adapts the upstream
-`skills/skillevaluator/` operational workflow at commit
-`d99d30403f33aebe96b2c9ae75d80cce1cc05515` for SkillEvaluator 0.9.0. It keeps
+`skills/skillevaluator/` operational workflow, first at commit
+`d99d30403f33aebe96b2c9ae75d80cce1cc05515` (SkillEvaluator 0.9.0) and since
+revalidated against the v1.5.0 tag (commit
+`29deb79c358789b415f474922db81139fb5b1f3e`), including its release wheel
+(SHA-256 `9acde4d2cd2012f4964edfdc0b56a0e4781a49a9b8aca5994ab6dbe073171d3b`)
+and CLI reference. It keeps
 tier selection, dependency and permission gates, live-evaluation isolation, and
 truthful report semantics while condensing version-specific command references.
 The CLI remains an external pinned dependency; no upstream executable code is
