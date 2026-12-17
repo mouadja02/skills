@@ -419,7 +419,7 @@ NOTICE.
 ## Attribution Index
 
 <!-- generated:attribution-index:start -->
-761 of 822 skills declare an upstream `source`, across 67 sources. The remaining 61 declare no upstream source.
+762 of 823 skills declare an upstream `source`, across 68 sources. The remaining 61 declare no upstream source.
 
 ### github/awesome-copilot
 
@@ -1520,6 +1520,16 @@ License: MIT
 | Install path | License |
 | --- | --- |
 | [`agent-eval/coding-agent-task-reward-label-audit`](../skills/agent-eval/coding-agent-task-reward-label-audit/SKILL.md) | MIT |
+
+### https://arxiv.org/abs/2612.04357
+
+Source: https://arxiv.org/abs/2612.04357
+Credit: Original workflow informed by Yang, Jeon, Baek and Shin, 'Grounded Policy Learning for Computer Use Agents' (arXiv 2612.04357) and its MIT-licensed CUASense protocol (GPL repository commit 48c5de0e1928d975bb69dfa7eef28b0b2d828425; dataset card MIT, derived from MIT-licensed AgentNetBench/OpenCUA). The Screen Sensitivity Index definition is theirs. The bundled scorer, ledgers, controls, validation rules and fixtures are independent and synthetic; no upstream code, screenshots or data are copied.
+License: MIT
+
+| Install path | License |
+| --- | --- |
+| [`agent-eval/computer-use-screen-state-sensitivity-evaluation`](../skills/agent-eval/computer-use-screen-state-sensitivity-evaluation/SKILL.md) | MIT |
 
 ### https://arxiv.org/abs/2612.10809
 

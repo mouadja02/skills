@@ -1,0 +1,33 @@
+{
+  "bootstrap": {
+    "draws": 300,
+    "seed": 0
+  },
+  "campaign_id": "synthetic-demo-1",
+  "equivalence": {
+    "pointer_tolerance": 0.0141,
+    "text_similarity": 0.8,
+    "use_target_box": false
+  },
+  "min_trajectories_per_stratum": 3,
+  "policy": {
+    "id": "synthetic-policy",
+    "version": "0"
+  },
+  "sampling": {
+    "n": 8,
+    "temperature": 1.0,
+    "top_p": 0.9
+  },
+  "strata": [
+    "level",
+    "area_bin"
+  ],
+  "thresholds": {
+    "max_control_ssi": 0.2,
+    "max_unparsed_rate": 0.1,
+    "min_ssi": 0.5,
+    "min_task_success": 0.5
+  },
+  "top_insensitive": 3
+}

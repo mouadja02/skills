@@ -6,7 +6,7 @@
 
 Agent evaluation, RAG evaluation, memory, autoresearch, benchmarking, and lifecycle improvement.
 
-**Total:** 37 skills.
+**Total:** 38 skills.
 
 ## Skills In This Category
 
@@ -33,6 +33,7 @@ Agent evaluation, RAG evaluation, memory, autoresearch, benchmarking, and lifecy
 | [`autoresearch-status`](autoresearch-agent/skills/autoresearch-status/SKILL.md) | `agent-eval/autoresearch-agent/skills/autoresearch-status` | Shows the autoresearch experiment dashboard: results, active loops, and progress across all experiments. Use when the user runs /ar:status or asks how running experiments or optimization loops are doing. |
 | [`bounded-rag-optimization-experiment`](bounded-rag-optimization-experiment/SKILL.md) | `agent-eval/bounded-rag-optimization-experiment` | Use when an agent will iteratively optimize a RAG pipeline against a public development set while hidden evaluation, grader integrity, budgets, candidate provenance, and checkpoint promotion must remain controlled. |
 | [`coding-agent-task-reward-label-audit`](coding-agent-task-reward-label-audit/SKILL.md) | `agent-eval/coding-agent-task-reward-label-audit` | Use when auditing an existing repository-level coding-agent task collection whose hidden tests act as reward labels. Reproduces empty and gold baselines, executes correct alternatives and wrong-patch counterexamples, repairs or quarantin... |
+| [`computer-use-screen-state-sensitivity-evaluation`](computer-use-screen-state-sensitivity-evaluation/SKILL.md) | `agent-eval/computer-use-screen-state-sensitivity-evaluation` | Use when you must test whether a browser or desktop (computer-use / GUI) agent actually conditions its next action on the current screenshot, or just replays what the instruction and action history make plausible. Builds matched original... |
 | [`database-agent-blast-radius-certification`](database-agent-blast-radius-certification/SKILL.md) | `agent-eval/database-agent-blast-radius-certification` | Use when an agent is about to receive database write access and the team needs evidence of what a mistake can destroy and what recovery removes. |
 | [`deterministic-multihop-retrieval-benchmark`](deterministic-multihop-retrieval-benchmark/SKILL.md) | `agent-eval/deterministic-multihop-retrieval-benchmark` | Use when deciding whether a deterministic subject-document graph retriever should replace flat lexical/vector retrieval (or an LLM-built GraphRAG index) for multi-hop questions and you need matched baselines, digest-frozen gold chains, a... |
 | [`eval-driven-dev`](eval-driven-dev/SKILL.md) | `agent-eval/eval-driven-dev` | Improve AI application with evaluation-driven development. Define eval criteria, instrument the application, build golden datasets, observe and evaluate application runs, analyze results, and produce a concrete action plan for improvemen... |

@@ -2,7 +2,7 @@
 
 Auto-generated from `SKILL.md` frontmatter by `scripts/build-manifest.mjs`. Do not edit by hand.
 
-**Total:** 822 skills across 36 categories.
+**Total:** 823 skills across 36 categories.
 
 ## Install one skill
 
@@ -31,7 +31,7 @@ Where `<install_path>` is the value from the **Install path** column below (e.g.
 | Category | Skills |
 | --- | ---: |
 | [`agent-design`](#agent-design) | 57 |
-| [`agent-eval`](#agent-eval) | 37 |
+| [`agent-eval`](#agent-eval) | 38 |
 | [`api-backend`](#api-backend) | 12 |
 | [`business-strategy`](#business-strategy) | 39 |
 | [`cloud-aws`](#cloud-aws) | 83 |
@@ -154,6 +154,7 @@ Where `<install_path>` is the value from the **Install path** column below (e.g.
 | [`autoresearch-status`](./skills/agent-eval/autoresearch-agent/skills/autoresearch-status/SKILL.md) | `agent-eval/autoresearch-agent/skills/autoresearch-status` | Shows the autoresearch experiment dashboard: results, active loops, and progress across all experiments. Use when the user runs /ar:status or asks how running experiments or optimization loops are doing. |
 | [`bounded-rag-optimization-experiment`](./skills/agent-eval/bounded-rag-optimization-experiment/SKILL.md) | `agent-eval/bounded-rag-optimization-experiment` | Use when an agent will iteratively optimize a RAG pipeline against a public development set while hidden evaluation, grader integrity, budgets, candidate provenance, and checkpoint promotion must remain controlled. |
 | [`coding-agent-task-reward-label-audit`](./skills/agent-eval/coding-agent-task-reward-label-audit/SKILL.md) | `agent-eval/coding-agent-task-reward-label-audit` | Use when auditing an existing repository-level coding-agent task collection whose hidden tests act as reward labels. Reproduces empty and gold baselines, executes correct alternatives and wrong-patch counterexamples, repairs or quarantines flawed tasks, and emits an execution-linked release manifest. |
+| [`computer-use-screen-state-sensitivity-evaluation`](./skills/agent-eval/computer-use-screen-state-sensitivity-evaluation/SKILL.md) | `agent-eval/computer-use-screen-state-sensitivity-evaluation` | Use when you must test whether a browser or desktop (computer-use / GUI) agent actually conditions its next action on the current screenshot, or just replays what the instruction and action history make plausible. Builds matched original/edited-screen pairs with identical instruction and history, samples repeated actions per context, scores a chance-corrected Screen Sensitivity Index with trajectory-level bootstrap intervals and null/cosmetic controls, and reports it beside task success with parse failures and the least-sensitive inputs. Not for running a browser task, building a GUI benchmark, or scoring step accuracy. |
 | [`database-agent-blast-radius-certification`](./skills/agent-eval/database-agent-blast-radius-certification/SKILL.md) | `agent-eval/database-agent-blast-radius-certification` | Use when an agent is about to receive database write access and the team needs evidence of what a mistake can destroy and what recovery removes. |
 | [`deterministic-multihop-retrieval-benchmark`](./skills/agent-eval/deterministic-multihop-retrieval-benchmark/SKILL.md) | `agent-eval/deterministic-multihop-retrieval-benchmark` | Use when deciding whether a deterministic subject-document graph retriever should replace flat lexical/vector retrieval (or an LLM-built GraphRAG index) for multi-hop questions and you need matched baselines, digest-frozen gold chains, a call-ledger check for zero offline LLM use, bridge-path provenance, and a bootstrap-backed adopt-or-keep-flat decision. Not for ordinary single-hop RAG tuning or architecture advice. |
 | [`eval-driven-dev`](./skills/agent-eval/eval-driven-dev/SKILL.md) | `agent-eval/eval-driven-dev` | Improve AI application with evaluation-driven development. Define eval criteria, instrument the application, build golden datasets, observe and evaluate application runs, analyze results, and produce a concrete action plan for improvements. ALWAYS USE THIS SKILL when the user asks to set up QA, add tests, add evals, evaluate, benchmark, fix wrong behaviors, improve quality, or do quality assurance for any Python project that calls an LLM model. |
