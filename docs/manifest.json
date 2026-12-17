@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "generated_at": "2026-12-15T11:10:28.531Z",
+  "generated_at": "2026-12-17T11:11:25.272Z",
   "repo": "mouadja02/skills",
   "default_branch": "main",
-  "count": 822,
+  "count": 823,
   "categories": [
     "agent-design",
     "agent-eval",
@@ -44,7 +44,7 @@
   ],
   "counts_by_category": {
     "agent-design": 57,
-    "agent-eval": 37,
+    "agent-eval": 38,
     "api-backend": 12,
     "business-strategy": 39,
     "cloud-aws": 83,
@@ -904,6 +904,17 @@
       "license": "MIT",
       "source": "https://arxiv.org/abs/2611.30207; https://github.com/Arist12/SWE-Gym-Verified",
       "attribution": "Original workflow informed by SWE-Gym-Verified taskaudit (Apache-2.0, commit ecb39c8a31eb1d043cc3f1c7bfff7bb86aa89778) and independent benchmark-oracle audits"
+    },
+    {
+      "name": "computer-use-screen-state-sensitivity-evaluation",
+      "category": "agent-eval",
+      "install_path": "agent-eval/computer-use-screen-state-sensitivity-evaluation",
+      "path": "skills/agent-eval/computer-use-screen-state-sensitivity-evaluation",
+      "depth": 2,
+      "description": "Use when you must test whether a browser or desktop (computer-use / GUI) agent actually conditions its next action on the current screenshot, or just replays what the instruction and action history make plausible. Builds matched original/edited-screen pairs with identical instruction and history, samples repeated actions per context, scores a chance-corrected Screen Sensitivity Index with trajectory-level bootstrap intervals and null/cosmetic controls, and reports it beside task success with parse failures and the least-sensitive inputs. Not for running a browser task, building a GUI benchmark, or scoring step accuracy.",
+      "license": "MIT",
+      "source": "https://arxiv.org/abs/2612.04357; https://github.com/yanghyeonseo/GPL; https://huggingface.co/datasets/yanghs1018/CUASense",
+      "attribution": "Original workflow informed by Yang, Jeon, Baek and Shin, 'Grounded Policy Learning for Computer Use Agents' (arXiv 2612.04357) and its MIT-licensed CUASense protocol (GPL repository commit 48c5de0e1928d975bb69dfa7eef28b0b2d828425; dataset card MIT, derived from MIT-licensed AgentNetBench/OpenCUA). The Screen Sensitivity Index definition is theirs. The bundled scorer, ledgers, controls, validation rules and fixtures are independent and synthetic; no upstream code, screenshots or data are copied."
     },
     {
       "name": "database-agent-blast-radius-certification",
