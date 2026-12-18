@@ -1,7 +1,7 @@
 ---
 name: dbt-unit-testing
 description: Use when adding fixture-driven unit tests for dbt SQL model logic, fixing a transformation bug, or developing a model test-first. Covers complete dependency mocks, incremental and ephemeral cases, safe development execution, and CI handoff. For column uniqueness or null checks alone, use ordinary dbt data tests.
-version: "1.0.0"
+version: "1.0.1"
 license: Apache-2.0
 source: "https://github.com/dbt-labs/dbt-agent-skills"
 attribution: "Adapted from dbt-labs/dbt-agent-skills, adding-dbt-unit-test, commit b8facde20b7a92c40ce3e6b86b71c4b92aa44040; see LICENSE."
@@ -70,8 +70,11 @@ only a disposable local DuckDB database and synthetic data.
    project's normal build/data-test suite after fixing the model.
 7. **Hand off reproducibly.** Commit model changes and fixture YAML/CSV/SQL
    together, with the exact command, engine/adapter versions and observed result.
-   Run unit tests in development/CI. Follow the project's supported exclusion
-   flags for production runs; do not copy obsolete environment-variable names.
+   Run unit tests in development/CI and keep them out of production builds with
+   `dbt build --exclude-resource-type unit_test` (dbt's docs also name the
+   `DBT_ENGINE_EXCLUDE_RESOURCE_TYPES` environment variable). Confirm the selected
+   set with the same flag on `dbt ls`; on dbt Core 1.12.8 the bundled example went
+   from 5 built resources (2 models and 3 unit tests) to 2 models.
 
 See [advanced cases](references/advanced-cases.md) before handling incremental,
 versioned, adapter-specific, or introspective-macro models.
@@ -84,7 +87,8 @@ ties. Its upstream relation contains the full synthetic payment history. Its
 inclusive watermark is an example policy, not a universal late-arrival policy.
 
 Install a compatible dbt DuckDB adapter in your development environment. This
-example was verified with `dbt-duckdb==1.11.1`; record the resolved dbt version.
+example was verified with `dbt-duckdb==1.11.1` and re-run with dbt Core 1.12.8
+plus `dbt-duckdb==1.12.0`; record the resolved dbt version.
 Copy it out of the installed skill before running it so generated files stay out
 of the package:
 
@@ -100,6 +104,12 @@ dbt test --project-dir "$demo" --profiles-dir "$demo" --target demo --select "te
 `DBT_DEMO_PATH` must point to a new disposable local file. The example profile
 has no network database credentials. Expected: all three unit tests pass. Keep
 reports in the copied project's `target/` and `logs/`, not in this skill folder.
+
+Prove the tests can fail before trusting a green run. In the copied project only,
+change `case when p.status = 'settled'` in `models/fct_order_revenue.sql` so
+pending payments count as revenue (the full-refresh test must fail), or change
+`where paid_at >=` to `where paid_at >` (the timestamp-tie test must fail), and
+rerun the `test_type:unit` command. Restore the copy afterwards.
 
 ## Verification and evaluation scenarios
 

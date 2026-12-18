@@ -40,6 +40,15 @@ It can replace existing relations with zero-row versions. Use a new disposable
 schema/database, or let the user choose a safe project-specific setup. Never
 modify a production profile or run a production job as a test prerequisite.
 
+## Local execution of unit tests (experimental, not exercised here)
+
+dbt's unit-test documentation describes an opt-in `compute: local` setting on a unit test that runs
+the fixtures on local DuckDB instead of the warehouse. It needs
+`DBT_ENGINE_EXPERIMENTAL_LOCAL_UNIT_TESTS=true`, is limited to Snowflake and BigQuery, requires the
+direct upstream relations to exist (dbt fetches their schemas), and fails rather than falling back to
+the warehouse when SQL cannot be translated to DuckDB. The bundled DuckDB example does not use it and
+this package did not run it; read the current documentation before relying on it.
+
 ## Debugging and production handoff
 
 A parser/type/relation error is not a failed business assertion. Preserve its
