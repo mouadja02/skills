@@ -284,8 +284,14 @@ models:
       - name: status
         data_tests:
           - accepted_values:
-              values: ["Active", "Inactive", "Pending"]
+              arguments:
+                values: ["Active", "Inactive", "Pending"]
 ```
+
+Generic-test inputs (`values`, `to`/`field` for `relationships`, `expression`, ...) go under `arguments:`
+on dbt Core 1.10.5+ (required on Fusion); top-level inputs still run on Core 1.12 but emit
+`MissingArgumentsPropertyInGenericTestDeprecation`. Pinned to an older Core? List them directly under
+the test instead.
 
 ---
 
