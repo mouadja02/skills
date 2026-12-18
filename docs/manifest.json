@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "generated_at": "2026-12-17T19:11:52.214Z",
+  "generated_at": "2026-12-18T11:11:41.869Z",
   "repo": "mouadja02/skills",
   "default_branch": "main",
-  "count": 823,
+  "count": 824,
   "categories": [
     "agent-design",
     "agent-eval",
@@ -44,7 +44,7 @@
   ],
   "counts_by_category": {
     "agent-design": 57,
-    "agent-eval": 38,
+    "agent-eval": 39,
     "api-backend": 12,
     "business-strategy": 39,
     "cloud-aws": 83,
@@ -681,6 +681,17 @@
       "path": "skills/agent-design/trading-agent-builder",
       "depth": 2,
       "description": "Builds AI-powered trading and financial analysis agents with multi-agent LLM architectures: research pipelines, sentiment signals, portfolio optimization, backtesting, risk guardrails, and market monitoring. Use when designing or implementing an LLM-based trading or market-analysis system."
+    },
+    {
+      "name": "agent-harness-pairing-benchmark",
+      "category": "agent-eval",
+      "install_path": "agent-eval/agent-harness-pairing-benchmark",
+      "path": "skills/agent-eval/agent-harness-pairing-benchmark",
+      "depth": 2,
+      "description": "Use when you must decide which agent harness (a vendor's first-party CLI, a third-party harness, or a minimal bash loop) to run for a given model tier and workload, or whether a harness's advantage survives a model change. Freezes a matched model x harness x task matrix, meters every request, audits passes for cheating, tests task-level paired differences with multiplicity control and equivalence margins, tests whether the ranking depends on the model, attributes causes with single-variable ablations, and emits a digest-bound pairing decision with retest triggers. Includes a stdlib ledger validator and scorer. Not for choosing a model, designing harness architecture, benchmarking one harness, or a one-off qualitative comparison.",
+      "license": "MIT",
+      "source": "https://arxiv.org/abs/2612.02442; https://github.com/microsoft/FreeHand; https://www.8090.ai/research/same-model-different-harness; https://efraingaray.com/en/blog/arneses-agentes-minimax-terminal-bench; https://minghinmatthewlam.github.io/openbench/analysis-2026-07.html",
+      "attribution": "Original workflow synthesized from the Freehand paper (arXiv 2612.02442, 'Freehand: The Bitter Lesson Comes to Agent Harnesses', v1 abstract and MIT-licensed microsoft/FreeHand commit 06343fe89fb088929df4e2b073fd218ffb30b747, factual benchmark settings only) and three independent public matched-harness studies (8090 Research, a MiniMax Terminal-Bench harness study, OpenBench). The ledger format, scorer, statistics layout, decision rule and fixtures are independent and synthetic; no upstream code, prompts, data or prices are copied. Findings quoted from those sources are theirs, single-source and not reproduced locally."
     },
     {
       "name": "agent-memory-behavior-evaluation",

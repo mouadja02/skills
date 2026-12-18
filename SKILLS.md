@@ -2,7 +2,7 @@
 
 Auto-generated from `SKILL.md` frontmatter by `scripts/build-manifest.mjs`. Do not edit by hand.
 
-**Total:** 823 skills across 36 categories.
+**Total:** 824 skills across 36 categories.
 
 ## Install one skill
 
@@ -31,7 +31,7 @@ Where `<install_path>` is the value from the **Install path** column below (e.g.
 | Category | Skills |
 | --- | ---: |
 | [`agent-design`](#agent-design) | 57 |
-| [`agent-eval`](#agent-eval) | 38 |
+| [`agent-eval`](#agent-eval) | 39 |
 | [`api-backend`](#api-backend) | 12 |
 | [`business-strategy`](#business-strategy) | 39 |
 | [`cloud-aws`](#cloud-aws) | 83 |
@@ -133,6 +133,7 @@ Where `<install_path>` is the value from the **Install path** column below (e.g.
 
 | Skill | Install path | Description |
 | --- | --- | --- |
+| [`agent-harness-pairing-benchmark`](./skills/agent-eval/agent-harness-pairing-benchmark/SKILL.md) | `agent-eval/agent-harness-pairing-benchmark` | Use when you must decide which agent harness (a vendor's first-party CLI, a third-party harness, or a minimal bash loop) to run for a given model tier and workload, or whether a harness's advantage survives a model change. Freezes a matched model x harness x task matrix, meters every request, audits passes for cheating, tests task-level paired differences with multiplicity control and equivalence margins, tests whether the ranking depends on the model, attributes causes with single-variable ablations, and emits a digest-bound pairing decision with retest triggers. Includes a stdlib ledger validator and scorer. Not for choosing a model, designing harness architecture, benchmarking one harness, or a one-off qualitative comparison. |
 | [`agent-memory-behavior-evaluation`](./skills/agent-eval/agent-memory-behavior-evaluation/SKILL.md) | `agent-eval/agent-memory-behavior-evaluation` | Use when choosing or promoting an agent memory design (plain RAG, fact extraction, session notes, graph memory) and a recall benchmark cannot show whether the agent acts on what it remembers. Builds matched synthetic behavior probes, separates retrieval from application, and returns a bootstrap-backed promote-or-keep-baseline decision. |
 | [`agent-memory-governance-evaluation`](./skills/agent-eval/agent-memory-governance-evaluation/SKILL.md) | `agent-eval/agent-memory-governance-evaluation` | Use when comparing persistent agent memory backends or changing recall, retention, correction, deletion, or isolation policy. Designs a synthetic, license-aware governance campaign; holds the agent/model constant; verifies traces and lifecycle effects; and returns per-dimension release evidence instead of one score. |
 | [`agent-tool-failure-identity-audit`](./skills/agent-eval/agent-tool-failure-identity-audit/SKILL.md) | `agent-eval/agent-tool-failure-identity-audit` | Use when an agent framework, MCP adapter, or message serializer converts tool results and you must prove that a failed tool call still reads as a failure at every layer (wire, converted object, outgoing provider request) and still drives retry and consecutive-error policy the same way as the host's own error path. Runs matched failure, error-channel and success-control executions, adjudicates each cell against a named obligation, and emits a framework-by-failure-shape matrix with minimal reproducers. Re-run on every framework, adapter or MCP SDK bump. Not for task-accuracy benchmarks, building MCP servers, or filing upstream issues. |

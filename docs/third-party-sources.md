@@ -423,7 +423,7 @@ NOTICE.
 ## Attribution Index
 
 <!-- generated:attribution-index:start -->
-762 of 823 skills declare an upstream `source`, across 68 sources. The remaining 61 declare no upstream source.
+763 of 824 skills declare an upstream `source`, across 69 sources. The remaining 61 declare no upstream source.
 
 ### github/awesome-copilot
 
@@ -1524,6 +1524,16 @@ License: MIT
 | Install path | License |
 | --- | --- |
 | [`agent-eval/coding-agent-task-reward-label-audit`](../skills/agent-eval/coding-agent-task-reward-label-audit/SKILL.md) | MIT |
+
+### https://arxiv.org/abs/2612.02442
+
+Source: https://arxiv.org/abs/2612.02442
+Credit: Original workflow synthesized from the Freehand paper (arXiv 2612.02442, 'Freehand: The Bitter Lesson Comes to Agent Harnesses', v1 abstract and MIT-licensed microsoft/FreeHand commit 06343fe89fb088929df4e2b073fd218ffb30b747, factual benchmark settings only) and three independent public matched-harness studies (8090 Research, a MiniMax Terminal-Bench harness study, OpenBench). The ledger format, scorer, statistics layout, decision rule and fixtures are independent and synthetic; no upstream code, prompts, data or prices are copied. Findings quoted from those sources are theirs, single-source and not reproduced locally.
+License: MIT
+
+| Install path | License |
+| --- | --- |
+| [`agent-eval/agent-harness-pairing-benchmark`](../skills/agent-eval/agent-harness-pairing-benchmark/SKILL.md) | MIT |
 
 ### https://arxiv.org/abs/2612.04357
 

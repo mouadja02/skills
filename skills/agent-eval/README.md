@@ -6,12 +6,13 @@
 
 Agent evaluation, RAG evaluation, memory, autoresearch, benchmarking, and lifecycle improvement.
 
-**Total:** 38 skills.
+**Total:** 39 skills.
 
 ## Skills In This Category
 
 | Skill | Install path | Description |
 | --- | --- | --- |
+| [`agent-harness-pairing-benchmark`](agent-harness-pairing-benchmark/SKILL.md) | `agent-eval/agent-harness-pairing-benchmark` | Use when you must decide which agent harness (a vendor's first-party CLI, a third-party harness, or a minimal bash loop) to run for a given model tier and workload, or whether a harness's advantage survives a model change. Freezes a matc... |
 | [`agent-memory-behavior-evaluation`](agent-memory-behavior-evaluation/SKILL.md) | `agent-eval/agent-memory-behavior-evaluation` | Use when choosing or promoting an agent memory design (plain RAG, fact extraction, session notes, graph memory) and a recall benchmark cannot show whether the agent acts on what it remembers. Builds matched synthetic behavior probes, sep... |
 | [`agent-memory-governance-evaluation`](agent-memory-governance-evaluation/SKILL.md) | `agent-eval/agent-memory-governance-evaluation` | Use when comparing persistent agent memory backends or changing recall, retention, correction, deletion, or isolation policy. Designs a synthetic, license-aware governance campaign; holds the agent/model constant; verifies traces and lif... |
 | [`agent-tool-failure-identity-audit`](agent-tool-failure-identity-audit/SKILL.md) | `agent-eval/agent-tool-failure-identity-audit` | Use when an agent framework, MCP adapter, or message serializer converts tool results and you must prove that a failed tool call still reads as a failure at every layer (wire, converted object, outgoing provider request) and still drives... |

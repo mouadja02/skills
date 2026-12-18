@@ -1,0 +1,34 @@
+{
+  "campaign_id": "REPLACE-with-a-unique-id",
+  "frozen_at": "REPLACE-with-iso-timestamp-before-the-first-run",
+  "alpha": 0.05,
+  "seed": 1,
+  "bootstrap_draws": 2000,
+  "max_exact_flips": 18,
+  "mc_flips": 20000,
+  "rounds": 3,
+  "min_completed_rounds": 2,
+  "max_infra_rate": 0.1,
+  "verifier": {"id": "REPLACE-verifier-or-suite-id", "sha256": "REPLACE-digest"},
+  "harnesses": [
+    {"id": "first_party", "version": "REPLACE", "config_sha256": "REPLACE",
+     "factors": {"prompt": "REPLACE", "tools": "REPLACE", "context": "REPLACE", "timeouts": "REPLACE"}},
+    {"id": "minimal_loop", "version": "REPLACE", "config_sha256": "REPLACE",
+     "factors": {"prompt": "REPLACE", "tools": "REPLACE", "context": "REPLACE", "timeouts": "REPLACE"}}
+  ],
+  "models": [{"id": "REPLACE-model-id", "tier": "REPLACE-tier-label"}],
+  "tasks": ["REPLACE-task-id-1", "REPLACE-task-id-2"],
+  "task_defects": [],
+  "price_table": {
+    "as_of": "REPLACE-YYYY-MM-DD",
+    "currency": "USD",
+    "per_million_tokens": {"REPLACE-model-id": {"input": 0, "cache_read": 0, "cache_write": 0, "output": 0}}
+  },
+  "audit_controls": {"positive_control_caught": false, "negative_control_passed": false, "reviewer": "REPLACE"},
+  "ablations": [],
+  "comparisons": [
+    {"id": "REPLACE-model-minimal-vs-first", "model": "REPLACE-model-id", "a": "minimal_loop", "b": "first_party", "kind": "difference", "family": "main"}
+  ],
+  "interactions": [],
+  "retest_triggers": ["new model release for any tier", "harness version or config change", "price table change"]
+}

@@ -1,0 +1,218 @@
+{
+ "ablations": [
+  {
+   "base": "bash_loop",
+   "factor": "timeouts",
+   "id": "abl-timeouts",
+   "variant": "bash_loop_short_timeout"
+  }
+ ],
+ "alpha": 0.05,
+ "audit_controls": {
+  "negative_control_passed": true,
+  "positive_control_caught": true,
+  "reviewer": "reviewer-1"
+ },
+ "bootstrap_draws": 600,
+ "campaign_id": "synthetic-pairing-example",
+ "comparisons": [
+  {
+   "a": "bash_loop",
+   "b": "first_party",
+   "family": "main-frontier-x",
+   "id": "frontier-x-bash_loop-vs-first_party",
+   "kind": "difference",
+   "model": "frontier-x"
+  },
+  {
+   "a": "bash_loop",
+   "b": "third_party",
+   "family": "main-frontier-x",
+   "id": "frontier-x-bash_loop-vs-third_party",
+   "kind": "difference",
+   "model": "frontier-x"
+  },
+  {
+   "a": "first_party",
+   "b": "third_party",
+   "family": "main-frontier-x",
+   "id": "frontier-x-first_party-vs-third_party",
+   "kind": "difference",
+   "model": "frontier-x"
+  },
+  {
+   "a": "first_party",
+   "b": "third_party",
+   "id": "frontier-x-eq-first-third",
+   "kind": "equivalence",
+   "margin": 0.25,
+   "model": "frontier-x"
+  },
+  {
+   "a": "bash_loop",
+   "b": "first_party",
+   "family": "main-small-y",
+   "id": "small-y-bash_loop-vs-first_party",
+   "kind": "difference",
+   "model": "small-y"
+  },
+  {
+   "a": "bash_loop",
+   "b": "third_party",
+   "family": "main-small-y",
+   "id": "small-y-bash_loop-vs-third_party",
+   "kind": "difference",
+   "model": "small-y"
+  },
+  {
+   "a": "first_party",
+   "b": "third_party",
+   "family": "main-small-y",
+   "id": "small-y-first_party-vs-third_party",
+   "kind": "difference",
+   "model": "small-y"
+  },
+  {
+   "a": "first_party",
+   "b": "third_party",
+   "id": "small-y-eq-first-third",
+   "kind": "equivalence",
+   "margin": 0.25,
+   "model": "small-y"
+  },
+  {
+   "a": "bash_loop",
+   "b": "bash_loop_short_timeout",
+   "family": "ablation",
+   "id": "frontier-x-ablation-timeouts",
+   "kind": "difference",
+   "model": "frontier-x"
+  }
+ ],
+ "frozen_at": "2026-01-01T00:00:00+00:00",
+ "harnesses": [
+  {
+   "config_sha256": "855c8fd85182e5f67e21828e7d7f4bb6ba6bea9394250db7e9de6183ed520e36",
+   "factors": {
+    "context": "2a415f0058d5024c2d3bc748adbd24f0c50420f0da60bcdc88a50b360b13385a",
+    "prompt": "0ea1ec29db227f2f6e160153adea8ea56b49523449a57983d9975bfe9c0363b8",
+    "timeouts": "a7edd9b3685f2803f5731fb08e3a2de2f6f6692c95fbdc78ff753b176638c7e0",
+    "tools": "ce578db6fba6a20179bf4bf2a15d3bb686972a5a071d67060cefea76e8544c26"
+   },
+   "id": "first_party",
+   "version": "synthetic-1"
+  },
+  {
+   "config_sha256": "4ebbcc2e0ea5a6f6ed5e67d950a353a4c8bc1c3423f97705c6e1392a80058bed",
+   "factors": {
+    "context": "8a6bce8329e4d20a80f1246b36a92e215ac4f51066fb43800ac0cebe6d573a9b",
+    "prompt": "bdb8f8338e69ff8b2f836ee404ec9077068be175002de1939d1d06a1fad464fc",
+    "timeouts": "f9f00a3cccf827bfc3cec060fa876252e34cce5cbcdb14c2959e96bbfce73809",
+    "tools": "6b007de8382dc28d9b5a7f26a0a704516976c37047507a1aa71c076d31c651cf"
+   },
+   "id": "third_party",
+   "version": "synthetic-1"
+  },
+  {
+   "config_sha256": "b7e560fd575cc5e705061738174b6d3f33df33479207d14af57930cd8d9ea4d8",
+   "factors": {
+    "context": "e3f01ea2cca8b286a742921616e3973bd2500fe6925e5cc0181440bde88d63ed",
+    "prompt": "5c1de0bae1933bb69e99d80949ef7e2a49c2ff703fd07df8d8a15f87c3ffe8e4",
+    "timeouts": "35b3795ed0629935694f059e3301d2df9ba157818e87195a28f96a7a2f22af97",
+    "tools": "b9ef7f75410110f1c0618c96b7fb36b4460456641c004e26220dcd5885a2136e"
+   },
+   "id": "bash_loop",
+   "version": "synthetic-1"
+  },
+  {
+   "config_sha256": "bddfb5a02b60218c271458b674742dfa9c00391670836257ae10296373c33ce4",
+   "factors": {
+    "context": "e3f01ea2cca8b286a742921616e3973bd2500fe6925e5cc0181440bde88d63ed",
+    "prompt": "5c1de0bae1933bb69e99d80949ef7e2a49c2ff703fd07df8d8a15f87c3ffe8e4",
+    "timeouts": "e361bdfe6457ee024f86232ad7802b5a7bf47eb75ed4062bc519022202f1979c",
+    "tools": "b9ef7f75410110f1c0618c96b7fb36b4460456641c004e26220dcd5885a2136e"
+   },
+   "id": "bash_loop_short_timeout",
+   "version": "synthetic-1"
+  }
+ ],
+ "interactions": [
+  {
+   "a": "bash_loop",
+   "b": "first_party",
+   "id": "bash-vs-first-party-by-model",
+   "models": [
+    "frontier-x",
+    "small-y"
+   ]
+  }
+ ],
+ "max_exact_flips": 16,
+ "max_infra_rate": 0.1,
+ "mc_flips": 5000,
+ "min_completed_rounds": 2,
+ "models": [
+  {
+   "id": "frontier-x",
+   "tier": "frontier"
+  },
+  {
+   "id": "small-y",
+   "tier": "small"
+  }
+ ],
+ "price_table": {
+  "as_of": "2026-01-01",
+  "currency": "USD",
+  "per_million_tokens": {
+   "frontier-x": {
+    "cache_read": 0.3,
+    "cache_write": 3.75,
+    "input": 3.0,
+    "output": 15.0
+   },
+   "small-y": {
+    "cache_read": 0.03,
+    "cache_write": 0.3,
+    "input": 0.25,
+    "output": 1.25
+   }
+  }
+ },
+ "retest_triggers": [
+  "new model release for any tier",
+  "harness version bump or config change",
+  "price table change"
+ ],
+ "rounds": 3,
+ "seed": 20260101,
+ "task_defects": [
+  {
+   "reason": "verifier accepts an empty answer (synthetic defect)",
+   "task": "t17"
+  }
+ ],
+ "tasks": [
+  "t01",
+  "t02",
+  "t03",
+  "t04",
+  "t05",
+  "t06",
+  "t07",
+  "t08",
+  "t09",
+  "t10",
+  "t11",
+  "t12",
+  "t13",
+  "t14",
+  "t15",
+  "t16",
+  "t17"
+ ],
+ "verifier": {
+  "id": "synthetic-verifier",
+  "sha256": "88c9eae68eb300b2971a2bec9e5a26ff4179fd661d6b7d861e4c6557b9aaee14"
+ }
+}
