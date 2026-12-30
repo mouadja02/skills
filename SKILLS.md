@@ -2,7 +2,7 @@
 
 Auto-generated from `SKILL.md` frontmatter by `scripts/build-manifest.mjs`. Do not edit by hand.
 
-**Total:** 824 skills across 36 categories.
+**Total:** 825 skills across 36 categories.
 
 ## Install one skill
 
@@ -54,7 +54,7 @@ Where `<install_path>` is the value from the **Install path** column below (e.g.
 | [`java-kotlin`](#java-kotlin) | 11 |
 | [`llm-tooling`](#llm-tooling) | 43 |
 | [`marketing-and-growth`](#marketing-and-growth) | 26 |
-| [`mcp`](#mcp) | 15 |
+| [`mcp`](#mcp) | 16 |
 | [`messaging`](#messaging) | 1 |
 | [`microsoft-agents`](#microsoft-agents) | 11 |
 | [`microsoft-data`](#microsoft-data) | 17 |
@@ -858,6 +858,7 @@ Where `<install_path>` is the value from the **Install path** column below (e.g.
 | [`mcp-cli`](./skills/mcp/mcp-cli/SKILL.md) | `mcp/mcp-cli` | Interface for MCP (Model Context Protocol) servers via CLI. Use when you need to interact with external tools, APIs, or data sources through MCP servers, list available MCP servers/tools, or call MCP tools from command line. |
 | [`mcp-oauth-interoperability-diagnostics`](./skills/mcp/mcp-oauth-interoperability-diagnostics/SKILL.md) | `mcp/mcp-oauth-interoperability-diagnostics` | Use when MCP OAuth clients, resources, or authorization servers disagree on discovery, exact resource URIs, scopes, PKCE, token exchange, retry, or mid-session reauthorization — classify a redacted flow offline before bounded replay. |
 | [`mcp-security-audit`](./skills/mcp/mcp-security-audit/SKILL.md) | `mcp/mcp-security-audit` | Use when reviewing .mcp.json, .vscode/mcp.json or any MCP client config before trusting it: "is my MCP config secure?", "audit my MCP servers", pre-commit checks, onboarding a server. Runs a bundled static auditor for hardcoded secrets, shell launchers and injection patterns, mutable npx/uvx/pipx package selectors, plaintext remote endpoints and unapproved servers, and can match exact pinned versions against saved GitHub advisories while saying plainly when a version cannot be determined. Never executes configured commands. |
+| [`mcp-server-build-and-evaluation`](./skills/mcp/mcp-server-build-and-evaluation/SKILL.md) | `mcp/mcp-server-build-and-evaluation` | Use when building a new MCP server for an external API or service and proving its tools work for a model: choose the current SDK line (Python mcp 2.x or 1.x, TypeScript v2 or v1), build, verify with a scripted client and Inspector, then author ten independent read-only verifiable questions and run them through a bundled safe harness that reports accuracy and tool-design feedback. |
 | [`mcp-server-builder`](./skills/mcp/mcp-server-builder/SKILL.md) | `mcp/mcp-server-builder` | Design and ship production-ready MCP (Model Context Protocol) servers from OpenAPI contracts instead of hand-written tool wrappers. Python and TypeScript support, schema validation, safe evolution. Use when exposing an existing API as an MCP server, building tool integrations for Claude or Codex or Cursor, or scaffolding an MCP project from scratch. |
 | [`php-mcp-server-generator`](./skills/mcp/php-mcp-server-generator/SKILL.md) | `mcp/php-mcp-server-generator` | Generate a complete PHP Model Context Protocol server project with tools, resources, prompts, and tests using the official PHP SDK. Use when creating an MCP server in PHP. |
 | [`python-mcp-server-generator`](./skills/mcp/python-mcp-server-generator/SKILL.md) | `mcp/python-mcp-server-generator` | Generates a complete Model Context Protocol server project in Python with tools, resources, prompts, and configuration. Use when creating a new MCP server in Python or exposing Python functions or an API to AI assistants over MCP. |

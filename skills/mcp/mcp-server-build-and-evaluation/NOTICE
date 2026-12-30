@@ -1,0 +1,26 @@
+MCP Server Build and Evaluation
+
+This package is adapted from the mcp-builder skill in anthropics/skills
+(skills/mcp-builder), published under the Apache License, Version 2.0 (see LICENSE.txt).
+
+Upstream source (pinned):
+https://github.com/anthropics/skills/tree/ca45fc496a3436251f191354091d557da31c15b5/skills/mcp-builder
+(latest path commit ca45fc49, 2026-10-28: "Update mcp-builder skill: teach v2 of the MCP TypeScript SDK")
+
+Statement of changes (Apache-2.0 section 4(b)): this collection's version
+- merges the upstream SKILL.md, best-practices, Python, TypeScript v2 and evaluation guides
+  into one skill with four shorter references; drops the upstream TypeScript v1 guide
+  (the v1 to v2 translation table and migration command are kept);
+- rewrites the Python guide for both mcp SDK lines (FastMCP in 1.x, MCPServer in 2.x) with a
+  verified example, ToolError handling and a version table;
+- recompiles and runs the TypeScript example and self-check against
+  @modelcontextprotocol/server 2.6.0;
+- replaces the upstream evaluation harness (scripts/evaluation.py, scripts/connections.py,
+  scripts/example_evaluation.xml, scripts/requirements.txt) with an original harness,
+  scripts/mcp_eval.py, plus offline tests, that exposes only read-only tools, answers every
+  tool_use block, caps turns/time/size, requires an explicit model and sandbox confirmation,
+  forwards secrets by environment-variable name, and supports mcp 1.x and 2.x;
+- removes SSE transport support (deprecated).
+
+Anthropic's trademarks are used only to identify the upstream project. No endorsement by the
+upstream authors is implied. The upstream repository root is not redistributed here.

@@ -423,7 +423,7 @@ NOTICE.
 ## Attribution Index
 
 <!-- generated:attribution-index:start -->
-763 of 824 skills declare an upstream `source`, across 69 sources. The remaining 61 declare no upstream source.
+764 of 825 skills declare an upstream `source`, across 69 sources. The remaining 61 declare no upstream source.
 
 ### github/awesome-copilot
 
@@ -1262,6 +1262,18 @@ License: MIT
 | [`design-and-ui/ui-ux-pro-max`](../skills/design-and-ui/ui-ux-pro-max/SKILL.md) | MIT |
 | [`diagrams-slides/slides`](../skills/diagrams-slides/slides/SKILL.md) | MIT |
 
+### anthropics/skills
+
+Source: https://github.com/anthropics/skills
+License: Apache-2.0
+
+| Install path | License |
+| --- | --- |
+| [`agent-design/agent-harness-audit`](../skills/agent-design/agent-harness-audit/SKILL.md) | Apache-2.0 |
+| [`design-and-ui/theme-factory`](../skills/design-and-ui/theme-factory/SKILL.md) | Apache-2.0 |
+| [`mcp/mcp-server-build-and-evaluation`](../skills/mcp/mcp-server-build-and-evaluation/SKILL.md) | Apache-2.0 |
+| [`skills-management/skill-creator`](../skills/skills-management/skill-creator/SKILL.md) | Apache-2.0 |
+
 ### getsentry/skills
 
 Source: https://github.com/getsentry/skills
@@ -1287,18 +1299,6 @@ License: CC-BY-SA-4.0
 | [`devops/supply-chain-risk-auditor`](../skills/devops/supply-chain-risk-auditor/SKILL.md) | CC-BY-SA-4.0 |
 | [`testing/mutation-testing`](../skills/testing/mutation-testing/SKILL.md) | CC-BY-SA-4.0 |
 | [`testing/property-based-testing`](../skills/testing/property-based-testing/SKILL.md) | CC-BY-SA-4.0 |
-
-### anthropics/skills
-
-Source: https://github.com/anthropics/skills
-Credit: anthropics/skills by Anthropic
-License: Apache-2.0
-
-| Install path | License |
-| --- | --- |
-| [`agent-design/agent-harness-audit`](../skills/agent-design/agent-harness-audit/SKILL.md) | Apache-2.0 |
-| [`design-and-ui/theme-factory`](../skills/design-and-ui/theme-factory/SKILL.md) | Apache-2.0 |
-| [`skills-management/skill-creator`](../skills/skills-management/skill-creator/SKILL.md) | Apache-2.0 |
 
 ### Arize-ai/phoenix
 
