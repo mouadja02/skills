@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "generated_at": "2026-12-18T11:11:41.869Z",
+  "generated_at": "2026-12-29T20:55:55.674Z",
   "repo": "mouadja02/skills",
   "default_branch": "main",
-  "count": 824,
+  "count": 825,
   "categories": [
     "agent-design",
     "agent-eval",
@@ -67,7 +67,7 @@
     "java-kotlin": 11,
     "llm-tooling": 43,
     "marketing-and-growth": 26,
-    "mcp": 15,
+    "mcp": 16,
     "messaging": 1,
     "microsoft-agents": 11,
     "microsoft-data": 17,
@@ -7278,6 +7278,17 @@
       "license": "MIT",
       "source": "https://github.com/github/awesome-copilot",
       "attribution": "github/awesome-copilot by GitHub Community"
+    },
+    {
+      "name": "mcp-server-build-and-evaluation",
+      "category": "mcp",
+      "install_path": "mcp/mcp-server-build-and-evaluation",
+      "path": "skills/mcp/mcp-server-build-and-evaluation",
+      "depth": 2,
+      "description": "Use when building a new MCP server for an external API or service and proving its tools work for a model: choose the current SDK line (Python mcp 2.x or 1.x, TypeScript v2 or v1), build, verify with a scripted client and Inspector, then author ten independent read-only verifiable questions and run them through a bundled safe harness that reports accuracy and tool-design feedback.",
+      "license": "Apache-2.0",
+      "source": "https://github.com/anthropics/skills/tree/ca45fc496a3436251f191354091d557da31c15b5/skills/mcp-builder",
+      "attribution": "anthropics/skills (mcp-builder) by Anthropic"
     },
     {
       "name": "mcp-server-builder",
