@@ -6,7 +6,7 @@
 
 Marketing strategy, content, acquisition, SEO, CRO, and lifecycle growth.
 
-**Total:** 26 skills.
+**Total:** 27 skills.
 
 ## Skills In This Category
 
@@ -35,6 +35,7 @@ Marketing strategy, content, acquisition, SEO, CRO, and lifecycle growth.
 | [`paid-ads`](paid-ads/SKILL.md) | `marketing-and-growth/paid-ads` | When the user wants help with paid advertising campaigns on Google Ads, Meta (Facebook/Instagram), LinkedIn, Twitter/X, or other ad platforms |
 | [`programmatic-seo`](programmatic-seo/SKILL.md) | `marketing-and-growth/programmatic-seo` | When the user wants to create SEO-driven pages at scale using templates and data. Also use when the user mentions "programmatic SEO," "template pages," "pages at scale," "directory pages," "location pages," "[keyword] + [city] pages," "c... |
 | [`release-tweets`](release-tweets/SKILL.md) | `marketing-and-growth/release-tweets` | Drafts release tweets and social copy from changelogs, tags, npm or appcast data, and release artifacts: launch tweets, threads, and X announcements. Use when announcing a shipped version; this skill writes release copy, not the release... |
+| [`schema-markup`](schema-markup/SKILL.md) | `marketing-and-growth/schema-markup` | Use when a user wants to generate, audit, or validate Schema.org JSON-LD for a single page or local file. Choose the appropriate structured data type, ground the markup in the page content, and check its required fields before suggesting... |
 | [`signup-flow-cro`](signup-flow-cro/SKILL.md) | `marketing-and-growth/signup-flow-cro` | When the user wants to optimize signup, registration, account creation, or trial activation flows. Also use when the user mentions "signup conversions," "registration friction," "signup form optimization," "free trial signup," "reduce si... |
 | [`sponsor-finder`](sponsor-finder/SKILL.md) | `marketing-and-growth/sponsor-finder` | Find which of a GitHub repository's dependencies are sponsorable via GitHub Sponsors. Uses deps.dev API for dependency resolution across npm, PyPI, Cargo, Go, RubyGems, Maven, and NuGet. Checks npm funding metadata, FUNDING.yml files, an... |
 | [`x-twitter-growth`](x-twitter-growth/SKILL.md) | `marketing-and-growth/x-twitter-growth` | X/Twitter growth engine for building audience, crafting viral content, and analyzing engagement. Use when the user wants to grow on X/Twitter, write tweets or threads, analyze their X profile, research competitors on X, plan a posting st... |
