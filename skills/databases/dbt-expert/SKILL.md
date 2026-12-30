@@ -4,7 +4,7 @@ description: >-
   Writes and reviews dbt projects targeting Snowflake: models, schema.yml metadata, sources, tests,
   macros, and project structure. Use when building or reviewing dbt models, generating dbt YAML, or
   applying dbt best practices.
-version: "1.1.0"
+version: "1.1.1"
 ---
 
 # dbt Expert
@@ -153,8 +153,15 @@ models:
       - name: account_type
         data_tests:
           - accepted_values:
-              values: ["Customer", "Partner", "Prospect"]
+              arguments:
+                values: ["Customer", "Partner", "Prospect"]
 ```
+
+Nest every generic-test input under `arguments:` and keep options such as `severity`, `where` or
+`store_failures` under `config:`. Top-level inputs (`accepted_values: {values: [...]}`) still parse on
+dbt Core 1.12.8 but emit `MissingArgumentsPropertyInGenericTestDeprecation`; `arguments:` needs dbt Core
+1.10.5+ and is required on Fusion. On an older pinned Core, list the inputs directly under the test
+instead.
 
 ```yaml
 # models/staging/_sources.yml
@@ -186,21 +193,29 @@ sources:
 
 **Generic tests** (in schema.yml): `not_null`, `unique`, `accepted_values`, `relationships`
 
-**dbt-utils tests** (install `dbt-utils`):
+**dbt-utils tests** (install `dbt-utils`). The first two are model-level (`data_tests:` under the model);
+`not_empty_string` is column-level and takes only the optional `trim_whitespace`:
 ```yaml
-- dbt_utils.expression_is_true:
-    expression: "amount >= 0"
-- dbt_utils.unique_combination_of_columns:
-    combination_of_columns: ["date_day", "account_id", "metric"]
-- dbt_utils.not_empty_string:
-    column_name: account_name
+# model level
+data_tests:
+  - dbt_utils.expression_is_true:
+      arguments:
+        expression: "amount >= 0"
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns: ["date_day", "account_id", "metric"]
+# column level, under `columns: - name: account_name`
+data_tests:
+  - dbt_utils.not_empty_string
 ```
 
-**dbt-expectations** for statistical tests:
+**dbt-expectations** for statistical tests (column level):
 ```yaml
-- dbt_expectations.expect_column_values_to_be_between:
-    min_value: 0
-    max_value: 1
+data_tests:
+  - dbt_expectations.expect_column_values_to_be_between:
+      arguments:
+        min_value: 0
+        max_value: 1
 ```
 
 **Singular tests** (`tests/` folder) — custom SQL that returns rows on failure:
@@ -344,6 +359,7 @@ When generating dbt YAML files from code (e.g., from ETL metadata), follow these
 - **schema.yml**: one file per subfolder (staging, marts, etc.), named `_<layer>.yml`
 - Always include `version: 2` at the top of every YAML file
 - Columns referenced in `data_tests` must match the SQL output column names exactly
+- Put generic-test inputs under `arguments:` (dbt Core 1.10.5+), never at the top level of the test
 - `identifier` field in sources is only needed when the dbt model name differs from the actual table name
 - Freshness config only belongs on sources, not models
 - `ref()` creates lineage — always use it instead of hardcoding table names
@@ -367,7 +383,9 @@ dbt list --select tag:daily        # Find all models tagged daily
 
 ## Verification
 
-- Run `dbt parse` with the project's pinned dbt Core and `dbt-snowflake` versions.
+- Run `dbt parse --show-all-deprecations` with the project's pinned dbt Core and `dbt-snowflake`
+  versions, and fix every deprecation your change introduced. `--warn-error` turns each remaining
+  warning into a failed parse (exit 2), so enable it in CI only once the project is clean.
 - Run `dbt compile --select <changed-model>` against an explicit development target.
 - For incremental changes, test full-refresh and incremental paths, inspect the
   compiled strategy SQL, and verify the `unique_key`, lookback, late-arrival, and

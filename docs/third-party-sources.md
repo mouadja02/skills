@@ -88,6 +88,8 @@ Current upstream: https://github.com/streamlit/streamlit, path `lib/streamlit/.a
 
 The local `streamlit/developing-with-streamlit` package was first adapted from the upstream `developing-with-streamlit/` skill package in streamlit/agent-skills, which was archived on 2026-07-25 when the skill moved into the Streamlit package. In December 2026 the package was refreshed from the 1.67.0 bundled skill: each nested sub-skill now carries the matching upstream reference, local-only sections from the earlier edition are kept, and four sub-skills were added (`making-streamlit-apps-accessible`, `adding-streamlit-authentication`, `testing-streamlit-apps`, `configuring-streamlit-server`). The accessibility reference comes from the upstream `develop` branch at commit `df2d9da251625e4ba6019a6d931096aec25cc777`, because the APIs it relies on shipped in 1.65 but the reference itself had not yet been released. Theme configs and app templates were added from the same 1.67.0 tree; the earlier app templates are kept under `templates/apps-legacy/`. `references/version-requirements.md` and `references/ui-ux-review-checklist.md` are original to this collection.
 
+A later December 2026 maintenance pass refreshed three parts of the package from the Streamlit 1.68.0 bundled skill (tag `1.68.0`, commit `5533881a9af22b8cb85a584d208f81454f040c06`): `skills/building-streamlit-dashboards`, `skills/optimizing-streamlit-performance`, and `skills/displaying-streamlit-data/references/charts.md`, plus the matching best-practice bullets in the package `SKILL.md` and new 1.68 rows in `references/version-requirements.md`. The accessibility reference matches the 1.68.0 release byte for byte. The remaining sub-skills, the app and theme templates (including the new 1.68.0 `dashboard-revenue`, `compute-demand-simulator`, `act-review-queue`, `chat-analyst` templates and `bi-dashboard` theme) stay at the 1.67.0 baseline and are linked rather than bundled.
+
 License: Apache-2.0 (streamlit/streamlit has no NOTICE file).
 
 ## Qdrant Agent Skills
@@ -404,8 +406,12 @@ contributed it to github/awesome-copilot.
 Source repository: https://github.com/NVIDIA/SkillEvaluator
 
 The local `agent-eval/skillevaluator-operations` package adapts the upstream
-`skills/skillevaluator/` operational workflow at commit
-`d99d30403f33aebe96b2c9ae75d80cce1cc05515` for SkillEvaluator 0.9.0. It keeps
+`skills/skillevaluator/` operational workflow, first at commit
+`d99d30403f33aebe96b2c9ae75d80cce1cc05515` (SkillEvaluator 0.9.0) and since
+revalidated against the v1.5.0 tag (commit
+`29deb79c358789b415f474922db81139fb5b1f3e`), including its release wheel
+(SHA-256 `9acde4d2cd2012f4964edfdc0b56a0e4781a49a9b8aca5994ab6dbe073171d3b`)
+and CLI reference. It keeps
 tier selection, dependency and permission gates, live-evaluation isolation, and
 truthful report semantics while condensing version-specific command references.
 The CLI remains an external pinned dependency; no upstream executable code is
@@ -430,7 +436,7 @@ Copyright (c) 2026 Akii.
 ## Attribution Index
 
 <!-- generated:attribution-index:start -->
-762 of 822 skills declare an upstream `source`, across 68 sources. The remaining 60 declare no upstream source.
+765 of 826 skills declare an upstream `source`, across 70 sources. The remaining 61 declare no upstream source.
 
 ### github/awesome-copilot
 
@@ -1269,6 +1275,18 @@ License: MIT
 | [`design-and-ui/ui-ux-pro-max`](../skills/design-and-ui/ui-ux-pro-max/SKILL.md) | MIT |
 | [`diagrams-slides/slides`](../skills/diagrams-slides/slides/SKILL.md) | MIT |
 
+### anthropics/skills
+
+Source: https://github.com/anthropics/skills
+License: Apache-2.0
+
+| Install path | License |
+| --- | --- |
+| [`agent-design/agent-harness-audit`](../skills/agent-design/agent-harness-audit/SKILL.md) | Apache-2.0 |
+| [`design-and-ui/theme-factory`](../skills/design-and-ui/theme-factory/SKILL.md) | Apache-2.0 |
+| [`mcp/mcp-server-build-and-evaluation`](../skills/mcp/mcp-server-build-and-evaluation/SKILL.md) | Apache-2.0 |
+| [`skills-management/skill-creator`](../skills/skills-management/skill-creator/SKILL.md) | Apache-2.0 |
+
 ### getsentry/skills
 
 Source: https://github.com/getsentry/skills
@@ -1294,18 +1312,6 @@ License: CC-BY-SA-4.0
 | [`devops/supply-chain-risk-auditor`](../skills/devops/supply-chain-risk-auditor/SKILL.md) | CC-BY-SA-4.0 |
 | [`testing/mutation-testing`](../skills/testing/mutation-testing/SKILL.md) | CC-BY-SA-4.0 |
 | [`testing/property-based-testing`](../skills/testing/property-based-testing/SKILL.md) | CC-BY-SA-4.0 |
-
-### anthropics/skills
-
-Source: https://github.com/anthropics/skills
-Credit: anthropics/skills by Anthropic
-License: Apache-2.0
-
-| Install path | License |
-| --- | --- |
-| [`agent-design/agent-harness-audit`](../skills/agent-design/agent-harness-audit/SKILL.md) | Apache-2.0 |
-| [`design-and-ui/theme-factory`](../skills/design-and-ui/theme-factory/SKILL.md) | Apache-2.0 |
-| [`skills-management/skill-creator`](../skills/skills-management/skill-creator/SKILL.md) | Apache-2.0 |
 
 ### Arize-ai/phoenix
 
@@ -1531,6 +1537,26 @@ License: MIT
 | Install path | License |
 | --- | --- |
 | [`agent-eval/coding-agent-task-reward-label-audit`](../skills/agent-eval/coding-agent-task-reward-label-audit/SKILL.md) | MIT |
+
+### https://arxiv.org/abs/2612.02442
+
+Source: https://arxiv.org/abs/2612.02442
+Credit: Original workflow synthesized from the Freehand paper (arXiv 2612.02442, 'Freehand: The Bitter Lesson Comes to Agent Harnesses', v1 abstract and MIT-licensed microsoft/FreeHand commit 06343fe89fb088929df4e2b073fd218ffb30b747, factual benchmark settings only) and three independent public matched-harness studies (8090 Research, a MiniMax Terminal-Bench harness study, OpenBench). The ledger format, scorer, statistics layout, decision rule and fixtures are independent and synthetic; no upstream code, prompts, data or prices are copied. Findings quoted from those sources are theirs, single-source and not reproduced locally.
+License: MIT
+
+| Install path | License |
+| --- | --- |
+| [`agent-eval/agent-harness-pairing-benchmark`](../skills/agent-eval/agent-harness-pairing-benchmark/SKILL.md) | MIT |
+
+### https://arxiv.org/abs/2612.04357
+
+Source: https://arxiv.org/abs/2612.04357
+Credit: Original workflow informed by Yang, Jeon, Baek and Shin, 'Grounded Policy Learning for Computer Use Agents' (arXiv 2612.04357) and its MIT-licensed CUASense protocol (GPL repository commit 48c5de0e1928d975bb69dfa7eef28b0b2d828425; dataset card MIT, derived from MIT-licensed AgentNetBench/OpenCUA). The Screen Sensitivity Index definition is theirs. The bundled scorer, ledgers, controls, validation rules and fixtures are independent and synthetic; no upstream code, screenshots or data are copied.
+License: MIT
+
+| Install path | License |
+| --- | --- |
+| [`agent-eval/computer-use-screen-state-sensitivity-evaluation`](../skills/agent-eval/computer-use-screen-state-sensitivity-evaluation/SKILL.md) | MIT |
 
 ### https://arxiv.org/abs/2612.10809
 

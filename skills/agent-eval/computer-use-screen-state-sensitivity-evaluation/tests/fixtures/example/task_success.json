@@ -1,0 +1,6 @@
+{
+  "metric": "task_success_rate",
+  "n": 50,
+  "source": "independent isolated benchmark run (synthetic)",
+  "value": 0.62
+}

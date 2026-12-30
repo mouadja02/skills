@@ -1,13 +1,15 @@
 # Tier Selection and Live-Evaluation Safety
 
-This reference applies to SkillEvaluator `1.4.0`. Run `skillevaluator <command> --help` for the installed release; older releases may lack current bundle, harness, backend, dataset-validation, report-replay, or CI semantics.
+This reference applies to SkillEvaluator `1.5.0`. Run `skillevaluator <command> --help` for the installed release; older releases may lack current bundle, harness, backend, dataset-validation, report-replay, report-comparison, or CI semantics.
 
 ## Select by claim
 
 | Claim | Smallest useful command | Extra dependencies | What it does not prove |
 | --- | --- | --- | --- |
 | Basic authoring quality | `quality-check PATH` | none beyond base CLI | complete static safety or behavioral lift |
-| Harness loader compatibility | `harness-check PATH --harness codex,hermes` | none beyond base CLI; needs >=1.0.0 | live activation or task success |
+| Harness loader compatibility | `harness-check PATH --harness codex,hermes` | none beyond base CLI; needs >=1.0.0; plugin manifests need >=1.5.0 | live activation or task success |
+| Edit did not add findings | `report-diff BEFORE.json AFTER.json --fail-on-new` | two `-r json` reports from the same command and scope | that unchanged findings are acceptable, or severity escalations (check `changed`) |
+| Offline feedback while editing | `watch PATH` or `pytest --skillevaluator=PATH` | none (pytest >=7.2 for the plugin) | scanner-backed security, overlap, or behavior |
 | Static publication gate | `tier1 PATH --no-llm` | scanners; may download them | overlap or behavioral lift |
 | LLM rubric/security review | `tier1 PATH` or `rubric-eval PATH` | provider key and `llm` extra | live agent benefit |
 | Intra-skill repetition | `tier2 PATH` | embeddings/provider | task improvement |
@@ -21,6 +23,7 @@ This reference applies to SkillEvaluator `1.4.0`. Run `skillevaluator <command> 
 Ask before:
 
 - installing or upgrading the CLI or extras;
+- running `doctor --verify-setup`, which builds Docker environments and executes commands the skill supplies;
 - allowing `health-check`/`doctor` to download SkillSpector or Gitleaks;
 - sending skill text, prompts, trajectories, or reports to a provider;
 - incurring model or managed-sandbox spend;
@@ -131,6 +134,6 @@ Local mode (`--env-mode local`) is experimental. Use it only for trusted skills 
 
 ## Smoke versus release evidence
 
-A one-case run such as `--max-cases 1` can prove the pipeline starts. It cannot establish representative lift. Label it `smoke only`; do not publish its score as a release verdict.
+A one-case run such as `--max-cases 1` can prove the pipeline starts. It cannot establish representative lift. Label it `smoke only`; do not publish its score as a release verdict. The same holds for `--case` selections and `--rerun-failed` reruns: 1.5.0 records them in `run_config.json` and they are never publication evidence.
 
 For release evidence, record all selected cases and attempts, preserve failures and trajectories, and compare both arms under the same pinned configuration. Do not use `--skip-baseline` for a lift claim. With multiple attempts, report both pass@k and pass^k. Read the paired-case lift estimate, 95% bootstrap interval, and precision label from the generated statistics; do not fabricate an interval when `--stop-on-pass` leaves unequal attempt counts.

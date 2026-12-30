@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "generated_at": "2026-12-14T21:30:25.381Z",
+  "generated_at": "2026-12-30T14:11:35.883Z",
   "repo": "mouadja02/skills",
   "default_branch": "main",
-  "count": 822,
+  "count": 826,
   "categories": [
     "agent-design",
     "agent-eval",
@@ -44,7 +44,7 @@
   ],
   "counts_by_category": {
     "agent-design": 57,
-    "agent-eval": 37,
+    "agent-eval": 39,
     "api-backend": 12,
     "business-strategy": 39,
     "cloud-aws": 83,
@@ -54,7 +54,7 @@
     "communication": 1,
     "context-engineering": 21,
     "creative": 2,
-    "databases": 28,
+    "databases": 29,
     "design-and-ui": 34,
     "dev-workflow": 29,
     "devops": 44,
@@ -67,7 +67,7 @@
     "java-kotlin": 11,
     "llm-tooling": 43,
     "marketing-and-growth": 27,
-    "mcp": 15,
+    "mcp": 16,
     "messaging": 1,
     "microsoft-agents": 11,
     "microsoft-data": 17,
@@ -683,6 +683,17 @@
       "description": "Builds AI-powered trading and financial analysis agents with multi-agent LLM architectures: research pipelines, sentiment signals, portfolio optimization, backtesting, risk guardrails, and market monitoring. Use when designing or implementing an LLM-based trading or market-analysis system."
     },
     {
+      "name": "agent-harness-pairing-benchmark",
+      "category": "agent-eval",
+      "install_path": "agent-eval/agent-harness-pairing-benchmark",
+      "path": "skills/agent-eval/agent-harness-pairing-benchmark",
+      "depth": 2,
+      "description": "Use when you must decide which agent harness (a vendor's first-party CLI, a third-party harness, or a minimal bash loop) to run for a given model tier and workload, or whether a harness's advantage survives a model change. Freezes a matched model x harness x task matrix, meters every request, audits passes for cheating, tests task-level paired differences with multiplicity control and equivalence margins, tests whether the ranking depends on the model, attributes causes with single-variable ablations, and emits a digest-bound pairing decision with retest triggers. Includes a stdlib ledger validator and scorer. Not for choosing a model, designing harness architecture, benchmarking one harness, or a one-off qualitative comparison.",
+      "license": "MIT",
+      "source": "https://arxiv.org/abs/2612.02442; https://github.com/microsoft/FreeHand; https://www.8090.ai/research/same-model-different-harness; https://efraingaray.com/en/blog/arneses-agentes-minimax-terminal-bench; https://minghinmatthewlam.github.io/openbench/analysis-2026-07.html",
+      "attribution": "Original workflow synthesized from the Freehand paper (arXiv 2612.02442, 'Freehand: The Bitter Lesson Comes to Agent Harnesses', v1 abstract and MIT-licensed microsoft/FreeHand commit 06343fe89fb088929df4e2b073fd218ffb30b747, factual benchmark settings only) and three independent public matched-harness studies (8090 Research, a MiniMax Terminal-Bench harness study, OpenBench). The ledger format, scorer, statistics layout, decision rule and fixtures are independent and synthetic; no upstream code, prompts, data or prices are copied. Findings quoted from those sources are theirs, single-source and not reproduced locally."
+    },
+    {
       "name": "agent-memory-behavior-evaluation",
       "category": "agent-eval",
       "install_path": "agent-eval/agent-memory-behavior-evaluation",
@@ -906,6 +917,17 @@
       "attribution": "Original workflow informed by SWE-Gym-Verified taskaudit (Apache-2.0, commit ecb39c8a31eb1d043cc3f1c7bfff7bb86aa89778) and independent benchmark-oracle audits"
     },
     {
+      "name": "computer-use-screen-state-sensitivity-evaluation",
+      "category": "agent-eval",
+      "install_path": "agent-eval/computer-use-screen-state-sensitivity-evaluation",
+      "path": "skills/agent-eval/computer-use-screen-state-sensitivity-evaluation",
+      "depth": 2,
+      "description": "Use when you must test whether a browser or desktop (computer-use / GUI) agent actually conditions its next action on the current screenshot, or just replays what the instruction and action history make plausible. Builds matched original/edited-screen pairs with identical instruction and history, samples repeated actions per context, scores a chance-corrected Screen Sensitivity Index with trajectory-level bootstrap intervals and null/cosmetic controls, and reports it beside task success with parse failures and the least-sensitive inputs. Not for running a browser task, building a GUI benchmark, or scoring step accuracy.",
+      "license": "MIT",
+      "source": "https://arxiv.org/abs/2612.04357; https://github.com/yanghyeonseo/GPL; https://huggingface.co/datasets/yanghs1018/CUASense",
+      "attribution": "Original workflow informed by Yang, Jeon, Baek and Shin, 'Grounded Policy Learning for Computer Use Agents' (arXiv 2612.04357) and its MIT-licensed CUASense protocol (GPL repository commit 48c5de0e1928d975bb69dfa7eef28b0b2d828425; dataset card MIT, derived from MIT-licensed AgentNetBench/OpenCUA). The Screen Sensitivity Index definition is theirs. The bundled scorer, ledgers, controls, validation rules and fixtures are independent and synthetic; no upstream code, screenshots or data are copied."
+    },
+    {
       "name": "database-agent-blast-radius-certification",
       "category": "agent-eval",
       "install_path": "agent-eval/database-agent-blast-radius-certification",
@@ -1066,7 +1088,7 @@
       "depth": 2,
       "description": "Use when validating, comparing, or release-gating agent skills with NVIDIA SkillEvaluator — choose a static, overlap, harness, or live A/B tier; forecast dependencies and cost; run with explicit isolation and permission gates; and report exact evidence without overstating skipped tiers.",
       "license": "Apache-2.0",
-      "source": "https://github.com/NVIDIA/SkillEvaluator/tree/v1.4.0/skills/skillevaluator",
+      "source": "https://github.com/NVIDIA/SkillEvaluator/tree/v1.5.0/skills/skillevaluator",
       "attribution": "NVIDIA/SkillEvaluator by NVIDIA Corporation"
     },
     {
@@ -3730,6 +3752,15 @@
       "license": "MIT",
       "source": "https://github.com/microsoft/skills-for-fabric",
       "attribution": "microsoft/skills-for-fabric by Microsoft"
+    },
+    {
+      "name": "live-system-query-grounding",
+      "category": "databases",
+      "install_path": "databases/live-system-query-grounding",
+      "path": "skills/databases/live-system-query-grounding",
+      "depth": 2,
+      "description": "Use when a natural-language data question must become a trustworthy read-only query against a live database or API (text-to-SQL, analyst copilot, metric lookup). Probes real schemas and stored values, gates and repairs within a budget, then ships a verified receipt or an explicit abstention.",
+      "license": "MIT"
     },
     {
       "name": "migrating-oracle-to-postgres-stored-procedures",
@@ -7258,6 +7289,17 @@
       "license": "MIT",
       "source": "https://github.com/github/awesome-copilot",
       "attribution": "github/awesome-copilot by GitHub Community"
+    },
+    {
+      "name": "mcp-server-build-and-evaluation",
+      "category": "mcp",
+      "install_path": "mcp/mcp-server-build-and-evaluation",
+      "path": "skills/mcp/mcp-server-build-and-evaluation",
+      "depth": 2,
+      "description": "Use when building a new MCP server for an external API or service and proving its tools work for a model: choose the current SDK line (Python mcp 2.x or 1.x, TypeScript v2 or v1), build, verify with a scripted client and Inspector, then author ten independent read-only verifiable questions and run them through a bundled safe harness that reports accuracy and tool-design feedback.",
+      "license": "Apache-2.0",
+      "source": "https://github.com/anthropics/skills/tree/ca45fc496a3436251f191354091d557da31c15b5/skills/mcp-builder",
+      "attribution": "anthropics/skills (mcp-builder) by Anthropic"
     },
     {
       "name": "mcp-server-builder",

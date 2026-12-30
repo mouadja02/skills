@@ -14,7 +14,7 @@ For every run preserve:
 
 ## Interpret JSON conservatively
 
-From `skillevaluator-output-<timestamp>.json` or a Tier 1 report, read rather than infer:
+From `skillevaluator-output-<timestamp>-<run-id>.json` (1.5 adds the run ID to the name, so concurrent runs no longer overwrite each other; 1.4 wrote `skillevaluator-output-<timestamp>.json`) or a Tier 1 report, read rather than infer:
 
 | Field | Interpretation |
 | --- | --- |
@@ -32,6 +32,30 @@ From `skillevaluator-output-<timestamp>.json` or a Tier 1 report, read rather th
 | pass@k / pass^k | probability of at least one pass / probability every attempt passes; report both when `k > 1` |
 
 `overall_passed: true` can coexist with advisory or skipped coverage. Claim publishable only when the required policy is satisfied and `publication_status` is `pass`.
+
+## Compare two reports
+
+`skillevaluator report-diff BASE.json NEW.json` lists new, fixed, and unchanged findings and per-skill quality score changes between two `-r json` reports from the same command, scope, and policy. Findings match on `finding_id` plus a per-location `occurrence_id`.
+
+| Exit | Meaning |
+| ---: | --- |
+| 0 | no new finding at or above `--min-severity` (also returned when `--fail-on-new` is absent, even if findings were added) |
+| 1 | `--fail-on-new` and a new finding met the threshold |
+| 2 | usage error (such as `--min-severity` without `--fail-on-new`), unreadable input, `--json` not writable, or incomplete evidence in either report |
+
+Rules for using it as a gate:
+
+- Run it with `--json diff.json` and archive that file with both inputs; the console summary alone is not evidence.
+- The finding message is part of its identity, so a measured value in the message (a line count, a description length) turns one drifting finding into a fixed plus a new entry. Pair them by `check_name` before reporting a regression; an improving edit can exit 1.
+- A severity increase on an existing finding appears under `changed` and does not fail `--fail-on-new`. Gate on `changed` explicitly when escalations matter.
+- Treat a version, quality-configuration, or validator-coverage warning as a comparability limit and report it. Findings from a validator stage present in only one report are excluded from `new` and `fixed`.
+- A folder scan that stopped at a CRITICAL finding records an incomplete catalog traversal and is refused; compare per-skill reports instead.
+
+## Badge and plugin-JSON notes
+
+Adding `badge` to `-r` writes a shields.io endpoint file (`skillevaluator-quality.badge.json` from `quality-check`; observed content `{"schemaVersion":1,"label":"skill quality","message":"84.5/100 B","color":"green",...}`). A failing gate still writes the badge but ends the CI job, so publish it from a step that always runs. shields.io refuses `github.com` hosts; use a `raw.githubusercontent.com` URL for a branch copy.
+
+Plugin results from `harness-check` use one key per manifest path (and one per bundled skill folder) in 1.5; code written against the 1.4 `<root> (plugin)` key must group rows with `artifact_type == "plugin"` by `plugin_root` and keep each row's `harness` and `source_path`.
 
 ## Replay saved bundle evidence
 
@@ -96,7 +120,7 @@ skillevaluator validate <skills-dir> --profile default --tiers 1 -c \
   -r json,markdown,sarif,junit -o reports --min-score 70
 ```
 
-For the v1.4.0 reusable GitHub workflow, publish a complete Tier 1 SARIF scan only with an explicit stable configuration:
+For the reusable GitHub workflow (`evaluate-skills.yml`; the stable skill-checks template does not expose these inputs), publish a complete Tier 1 SARIF scan only with an explicit stable configuration:
 
 ```yaml
 permissions:
@@ -108,7 +132,9 @@ with:
   sarif-category: skillevaluator-tier1
 ```
 
-Pin the reusable workflow in the caller's `uses:` line to a reviewed commit SHA rather than a mutable tag or branch. Use a stable `sarif-category` so reruns replace the same analysis instead of creating unrelated result streams. Changed-only scans and fork pull requests skip SARIF publication; do not report that skip as a successful Code Scanning upload. Code Scanning must be enabled, and the caller—not an untrusted fork workflow—must hold `security-events: write`.
+Pin the reusable workflow in the caller's `uses:` line to a reviewed commit SHA rather than a mutable tag or branch. Use a stable `sarif-category` so reruns replace the same analysis instead of creating unrelated result streams. Changed-only scans and fork pull requests skip SARIF publication; an incomplete full scan is also never published (with `incomplete: report` the upload is skipped with a warning and the job stays green). Do not report any of those as a successful Code Scanning upload: a green job does not guarantee SARIF was published. Code Scanning must be enabled, and the caller—not an untrusted fork workflow—must hold `security-events: write`.
+
+For visibility-only runs, `enforcement-mode: advisory` uploads evidence without blocking on the verdict. Version 1.5 adds `incomplete: report`, which keeps a scan whose scanner returned a report visible but non-blocking; it requires `enforcement-mode: advisory` (with `strict` it is a configuration error). Pin the workflow and scanner image to the same release: an older image rejects the flag. Never describe an advisory run with an incomplete scan as a pass.
 
 CI must pin the package version, Python version, policy file, target paths, and report retention. Keep provider keys in CI secrets and never expose untrusted fork workflows to privileged secrets.
 

@@ -1,0 +1,12 @@
+{
+  "campaign_id": "synthetic-demo-1",
+  "policy": {
+    "id": "synthetic-policy",
+    "version": "0"
+  },
+  "sampling": {
+    "n": 8,
+    "temperature": 1.0,
+    "top_p": 0.9
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "campaign_id": "REPLACE-with-a-unique-id",
+  "policy": {"id": "REPLACE-policy-name", "version": "REPLACE-exact-version-or-digest"},
+  "sampling": {"n": 8, "temperature": 1.0, "top_p": 0.9},
+  "bootstrap": {"draws": 1000, "seed": 0},
+  "equivalence": {"pointer_tolerance": 0.0141, "text_similarity": 0.8, "use_target_box": true},
+  "strata": ["level", "area_bin"],
+  "min_trajectories_per_stratum": 10,
+  "thresholds": {
+    "min_ssi": 0.5,
+    "max_control_ssi": 0.1,
+    "max_unparsed_rate": 0.05,
+    "min_task_success": 0.5
+  },
+  "top_insensitive": 5
+}
