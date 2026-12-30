@@ -427,7 +427,9 @@ Source repository: https://github.com/akii-technologies-ltd/akii-seo-ai-search-o
 The local `marketing-and-growth/schema-markup` skill comes from
 [`skills/schema-markup/SKILL.md`](https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer/blob/1b58d4f1cd9795460d896c2e57666dd4bbf2a5e8/skills/schema-markup/SKILL.md)
 at release `v3.0.4`, commit `1b58d4f1cd9795460d896c2e57666dd4bbf2a5e8`.
-The original skill workflow is preserved. The local package adds catalog metadata and activation guidance.
+The local package adds catalog metadata and activation guidance, updates the rich result
+guidance to match current Google documentation, corrects the Markdown and MDX insertion
+steps, and removes unsourced claims and promotional text.
 
 License: MIT.
 
