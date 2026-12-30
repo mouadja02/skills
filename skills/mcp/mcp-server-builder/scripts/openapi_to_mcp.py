@@ -13,6 +13,7 @@ Output:
 
 import argparse
 import json
+import keyword
 import re
 import sys
 from dataclasses import dataclass, asdict
@@ -166,14 +167,24 @@ def extract_tools(spec: Dict[str, Any]) -> List[Dict[str, Any]]:
     return tools
 
 
+def python_identifier(name: str) -> str:
+    """Return a valid, non-keyword Python function name for a tool name."""
+    ident = sanitize_tool_name(name)
+    if not ident.isidentifier() or keyword.iskeyword(ident):
+        ident = f"tool_{ident}"
+    return ident
+
+
 def python_scaffold(server_name: str, tools: List[Dict[str, Any]]) -> str:
     handlers = []
     for tool in tools:
-        fname = sanitize_tool_name(tool["name"])
+        fname = python_identifier(tool["name"])
+        # repr() always yields a valid Python literal, so quotes, backslashes and
+        # triple quotes in an OpenAPI summary cannot break the generated file.
         handlers.append(
-            f"@mcp.tool()\ndef {fname}(input: dict) -> dict:\n"
-            f"    \"\"\"{tool['description']}\"\"\"\n"
-            f"    return {{\"tool\": \"{tool['name']}\", \"status\": \"todo\", \"input\": input}}\n"
+            f"@mcp.tool(name={tool['name']!r}, description={tool['description']!r})\n"
+            f"def {fname}(input: dict) -> dict:\n"
+            f"    return {{\"tool\": {tool['name']!r}, \"status\": \"todo\", \"input\": input}}\n"
         )
 
     return "\n".join(
@@ -194,30 +205,67 @@ def python_scaffold(server_name: str, tools: List[Dict[str, Any]]) -> str:
     )
 
 
+def zod_expression(schema: Dict[str, Any], required: bool) -> str:
+    """Map a small JSON Schema fragment to a zod expression (works with zod 3 and 4)."""
+    enum = schema.get("enum")
+    kind = schema.get("type")
+    if isinstance(enum, list) and enum and all(isinstance(item, str) for item in enum):
+        expr = "z.enum([" + ", ".join(json.dumps(item) for item in enum) + "])"
+    elif kind == "string":
+        expr = "z.string()"
+    elif kind in ("integer", "number"):
+        expr = "z.number()"
+    elif kind == "boolean":
+        expr = "z.boolean()"
+    elif kind == "array":
+        expr = "z.array(z.any())"
+    elif kind == "object":
+        expr = "z.record(z.string(), z.any())"
+    else:
+        expr = "z.any()"
+    description = schema.get("description")
+    if isinstance(description, str) and description:
+        expr += f".describe({json.dumps(description)})"
+    if not required:
+        expr += ".optional()"
+    return expr
+
+
 def typescript_scaffold(server_name: str, tools: List[Dict[str, Any]]) -> str:
+    # Targets the `fastmcp` npm package (punkpeye/fastmcp): addTool() + start().
+    # json.dumps() output is a valid JavaScript string literal, so apostrophes,
+    # quotes and backslashes in OpenAPI text cannot break the generated file.
     registrations = []
     for tool in tools:
-        const_name = sanitize_tool_name(tool["name"])
+        input_schema = tool.get("inputSchema", {})
+        properties = input_schema.get("properties", {}) if isinstance(input_schema, dict) else {}
+        required = set(input_schema.get("required", [])) if isinstance(input_schema, dict) else set()
+        fields = [
+            f"    {json.dumps(key)}: {zod_expression(val if isinstance(val, dict) else {}, key in required)},"
+            for key, val in properties.items()
+        ]
+        parameters = "z.object({\n" + "\n".join(fields) + "\n  })" if fields else "z.object({})"
         registrations.append(
-            "server.tool(\n"
-            f"  '{tool['name']}',\n"
-            f"  '{tool['description']}',\n"
-            "  async (input) => ({\n"
-            f"    content: [{{ type: 'text', text: JSON.stringify({{ tool: '{const_name}', status: 'todo', input }}) }}],\n"
-            "  })\n"
-            ");"
+            "server.addTool({\n"
+            f"  name: {json.dumps(tool['name'])},\n"
+            f"  description: {json.dumps(tool['description'])},\n"
+            f"  parameters: {parameters},\n"
+            "  execute: async (args) =>\n"
+            f"    JSON.stringify({{ tool: {json.dumps(tool['name'])}, status: \"todo\", input: args }}),\n"
+            "});"
         )
 
     return "\n".join(
         [
-            "// Generated MCP server scaffold",
-            "import { FastMCP } from 'fastmcp';",
+            "// Generated MCP server scaffold (npm package: fastmcp, plus zod)",
+            'import { FastMCP } from "fastmcp";',
+            'import { z } from "zod";',
             "",
-            f"const server = new FastMCP({{ name: '{server_name}' }});",
+            f"const server = new FastMCP({{ name: {json.dumps(server_name)}, version: \"1.0.0\" }});",
             "",
             *registrations,
             "",
-            "server.run();",
+            'server.start({ transportType: "stdio" });',
             "",
         ]
     )

@@ -6,6 +6,7 @@ description: >-
   when exposing an existing API as an MCP server, building tool integrations for Claude or Codex or
   Cursor, or scaffolding an MCP project from scratch.
 license: MIT
+version: "1.0.1"
 source: "https://github.com/alirezarezvani/claude-skills"
 attribution: "alirezarezvani/claude-skills by Alireza Rezvani"
 ---
@@ -65,6 +66,16 @@ Supports stdin as well:
 cat openapi.json | python3 scripts/openapi_to_mcp.py --server-name billing-mcp --language typescript
 ```
 
+Check the generated scaffold before building on it (operation summaries are copied verbatim, so apostrophes, quotes and backslashes are normal input and are escaped by the generator):
+
+```bash
+python3 -m py_compile out/server.py          # python scaffold
+npm install fastmcp zod typescript           # typescript scaffold: the `fastmcp` npm package
+npx tsc --module nodenext --moduleResolution nodenext --target es2022 --strict --outDir dist out/server.ts
+```
+
+The Python scaffold exposes each tool with a single `input: dict` argument (pass `--input-json '{"input": {...}}'` to `fastmcp call`); the TypeScript scaffold turns OpenAPI parameters into a typed `zod` schema. Both only echo the input until you add runtime logic. If the project already depends on the official MCP SDK, use `mcp/mcp-server-build-and-evaluation` instead of mixing the two APIs.
+
 ### 2. Validate MCP Tool Definitions
 
 Run validator before integration tests:
@@ -104,6 +115,8 @@ Checks include duplicate names, invalid schema shape, missing descriptions, empt
 - `python3 scripts/mcp_validator.py --help`
   - Validates manifests and optional runtime config
   - Returns non-zero exit in strict mode when errors exist
+- `python3 -m unittest discover -s tests` (from this skill folder)
+  - Offline regression tests for the generator: hostile descriptions, TypeScript API shape, fail-closed behaviour
 
 ## Common Pitfalls
 
