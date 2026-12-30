@@ -61,6 +61,21 @@ Call a tool with a full JSON input payload:
 fastmcp call server.py create_item '{"name": "Widget", "tags": ["sale"]}' --json
 ```
 
+### Environment variables for stdio servers
+
+`fastmcp list server.py` and `fastmcp call server.py ...` launch the server as a stdio child process without the caller's shell environment (verified on FastMCP 4.2.12; `--command` behaves the same). Variables such as `API_BASE_URL`, `API_TOKEN` or `SQLITE_PATH` exported before the command are not seen by the server. Deliver them explicitly:
+
+```bash
+# MCPConfig with an env block (mode 0600, outside the repo, sandbox/synthetic values, delete after use)
+fastmcp call ./api-mcp.json get_resource resource_id=abc --json
+
+# or run over HTTP from a shell that has the variables exported
+API_BASE_URL=http://127.0.0.1:9000 fastmcp run server.py:mcp --transport http --port 8000
+fastmcp call http://127.0.0.1:8000/mcp get_resource resource_id=abc --json
+```
+
+`fastmcp inspect server.py:mcp` imports the module in-process and therefore sees the caller's environment.
+
 ## Discover Named MCP Servers
 
 Find named servers already configured in local MCP-aware tools:
@@ -78,10 +93,10 @@ Register a server with common clients:
 ```bash
 fastmcp install claude-code server.py
 fastmcp install claude-desktop server.py
-fastmcp install cursor server.py -e .
+fastmcp install cursor server.py --with-editable .
 ```
 
-FastMCP notes that client installs run in isolated environments, so declare dependencies explicitly when needed with flags such as `--with`, `--env-file`, or editable installs.
+FastMCP notes that client installs run in isolated environments, so declare dependencies explicitly with `--with`, `--with-editable`, and pass configuration with `--env KEY=VALUE` or `--env-file`. FastMCP 4.x rejects the short `-e` flag. `fastmcp install mcp-json server.py` only prints the client JSON and is a safe way to review the generated command (it uses `uv run --with fastmcp ...`, so `uv` must be present on the client machine).
 
 ## Deployment Checks
 

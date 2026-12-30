@@ -1,7 +1,7 @@
 ---
 name: fastmcp
 description: Build, test, inspect, install, and deploy MCP servers with FastMCP in Python. Use when creating a new MCP server, wrapping an API or database as MCP tools, exposing resources or prompts, or preparing a FastMCP server for Claude Code, Cursor, or HTTP deployment.
-version: 1.0.0
+version: 1.0.1
 author: Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -9,7 +9,6 @@ metadata:
   hermes:
     tags: [MCP, FastMCP, Python, Tools, Resources, Prompts, Deployment]
     homepage: https://gofastmcp.com
-    related_skills: [native-mcp, mcporter]
 prerequisites:
   commands: [python3]
 source: "https://github.com/NousResearch/hermes-agent"
@@ -160,6 +159,23 @@ fastmcp call http://127.0.0.1:8000/mcp search_resources query=router --json
 
 Always run at least one real `fastmcp call` against each new tool before claiming the server works.
 
+**Environment variables do not reach the server.** `fastmcp list server.py` and `fastmcp call server.py ...` start the server as a stdio child that does not inherit your shell environment (checked on FastMCP 4.2.12: an exported `SQLITE_PATH` was ignored and the server used its default). An API wrapper tested this way silently uses its defaults (for example `https://api.example.com`) and fails or tests the wrong thing. `fastmcp inspect` imports the file in-process, so it does see your environment. For servers that read configuration from the environment, test with one of these:
+
+- Explicit `env` in an MCPConfig file (write it outside the repository with mode `0600`, use sandbox or synthetic values only, delete it afterwards, never commit it):
+
+  ```json
+  {"mcpServers": {"api": {"command": "python", "args": ["/abs/path/acme_server.py"],
+                          "env": {"API_BASE_URL": "http://127.0.0.1:9000", "API_TOKEN": "sandbox-token"}}}}
+  ```
+
+  ```bash
+  fastmcp call ./api-mcp.json search_resources query=router limit=5 --json
+  ```
+
+- HTTP transport: start the server from a shell that has the variables exported (`fastmcp run acme_server.py:mcp --transport http ...`), then point `fastmcp list`/`fastmcp call` at the URL.
+
+An env-dependent tool that returns a result built from the template defaults has not been tested.
+
 ### 6. Install into a Client When Local Validation Passes
 
 FastMCP can register the server with supported MCP clients:
@@ -167,8 +183,10 @@ FastMCP can register the server with supported MCP clients:
 ```bash
 fastmcp install claude-code acme_server.py
 fastmcp install claude-desktop acme_server.py
-fastmcp install cursor acme_server.py -e .
+fastmcp install cursor acme_server.py --with-editable .
 ```
+
+Clients run the server in an isolated environment: declare dependencies with `--with <package>` or `--with-editable <dir>`, and pass configuration with `--env KEY=VALUE` or `--env-file <file>` (the short `-e` is rejected by FastMCP 4.x). To review the client entry without touching any client config, run `fastmcp install mcp-json acme_server.py` first; it only prints JSON.
 
 Use `fastmcp discover` to inspect named MCP servers already configured on the machine.
 
@@ -260,6 +278,7 @@ Before handing off a FastMCP server, verify all of the following:
 - `fastmcp inspect <file.py:mcp>` succeeds
 - `fastmcp list <server spec> --json` succeeds
 - every new tool has at least one real `fastmcp call`
+- tools that read environment variables were called with those variables actually delivered (MCPConfig `env` or HTTP transport), not template defaults
 - environment variables are documented
 - the tool surface is small enough to understand without guesswork
 
