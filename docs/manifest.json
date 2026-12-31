@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "generated_at": "2026-12-30T14:11:35.883Z",
+  "generated_at": "2026-12-31T11:20:13.175Z",
   "repo": "mouadja02/skills",
   "default_branch": "main",
-  "count": 826,
+  "count": 827,
   "categories": [
     "agent-design",
     "agent-eval",
@@ -44,7 +44,7 @@
   ],
   "counts_by_category": {
     "agent-design": 57,
-    "agent-eval": 39,
+    "agent-eval": 40,
     "api-backend": 12,
     "business-strategy": 39,
     "cloud-aws": 83,
@@ -967,6 +967,15 @@
       "description": "Use when designing evaluation suites for agentic systems, choosing agent benchmarks, measuring multi-agent performance, or critiquing single-score evaluation of agents. Based on arXiv:2605.26112v1. Trigger phrases: \"evaluate my agent\", \"benchmark agent\", \"measure agent reliability\", \"pass^k evaluation\", \"agent metrics beyond success rate\", \"trajectory quality\", \"memory hygiene metric\", \"longitudinal agent eval\", \"why my agent scores well on benchmarks but fails in production\".",
       "source": "https://arxiv.org/abs/2605.26112v1",
       "attribution": "Shangding Gu, UC Berkeley — 'From Model Scaling to System Scaling: Scaling the Harness in Agentic AI' (arXiv:2605.26112v1, May 2026)"
+    },
+    {
+      "name": "interrupted-tool-call-account-audit",
+      "category": "agent-eval",
+      "install_path": "agent-eval/interrupted-tool-call-account-audit",
+      "path": "skills/agent-eval/interrupted-tool-call-account-audit",
+      "depth": 2,
+      "description": "Use when an agent runner, coding harness or scheduled agent can be stopped, crash, time out or be resumed in the middle of a tool call, and you must check what the resumed model is told about that call and whether it repeats or skips side effects. Cuts a harmless tool call at defined points with a scripted model, compares the text in the resumed history with what the runner knew, labels it, and proves the fix with a re-run. Also for \"the agent did it twice after I pressed Ctrl-C\". Not for designing idempotency keys, for errors of completed calls, or for scoring model quality.",
+      "license": "MIT"
     },
     {
       "name": "local-ai-stack",

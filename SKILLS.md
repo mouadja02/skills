@@ -2,7 +2,7 @@
 
 Auto-generated from `SKILL.md` frontmatter by `scripts/build-manifest.mjs`. Do not edit by hand.
 
-**Total:** 826 skills across 36 categories.
+**Total:** 827 skills across 36 categories.
 
 ## Install one skill
 
@@ -31,7 +31,7 @@ Where `<install_path>` is the value from the **Install path** column below (e.g.
 | Category | Skills |
 | --- | ---: |
 | [`agent-design`](#agent-design) | 57 |
-| [`agent-eval`](#agent-eval) | 39 |
+| [`agent-eval`](#agent-eval) | 40 |
 | [`api-backend`](#api-backend) | 12 |
 | [`business-strategy`](#business-strategy) | 39 |
 | [`cloud-aws`](#cloud-aws) | 83 |
@@ -160,6 +160,7 @@ Where `<install_path>` is the value from the **Install path** column below (e.g.
 | [`deterministic-multihop-retrieval-benchmark`](./skills/agent-eval/deterministic-multihop-retrieval-benchmark/SKILL.md) | `agent-eval/deterministic-multihop-retrieval-benchmark` | Use when deciding whether a deterministic subject-document graph retriever should replace flat lexical/vector retrieval (or an LLM-built GraphRAG index) for multi-hop questions and you need matched baselines, digest-frozen gold chains, a call-ledger check for zero offline LLM use, bridge-path provenance, and a bootstrap-backed adopt-or-keep-flat decision. Not for ordinary single-hop RAG tuning or architecture advice. |
 | [`eval-driven-dev`](./skills/agent-eval/eval-driven-dev/SKILL.md) | `agent-eval/eval-driven-dev` | Improve AI application with evaluation-driven development. Define eval criteria, instrument the application, build golden datasets, observe and evaluate application runs, analyze results, and produce a concrete action plan for improvements. ALWAYS USE THIS SKILL when the user asks to set up QA, add tests, add evals, evaluate, benchmark, fix wrong behaviors, improve quality, or do quality assurance for any Python project that calls an LLM model. |
 | [`harness-benchmarking`](./skills/agent-eval/harness-benchmarking/SKILL.md) | `agent-eval/harness-benchmarking` | Use when designing evaluation suites for agentic systems, choosing agent benchmarks, measuring multi-agent performance, or critiquing single-score evaluation of agents. Based on arXiv:2605.26112v1. Trigger phrases: "evaluate my agent", "benchmark agent", "measure agent reliability", "pass^k evaluation", "agent metrics beyond success rate", "trajectory quality", "memory hygiene metric", "longitudinal agent eval", "why my agent scores well on benchmarks but fails in production". |
+| [`interrupted-tool-call-account-audit`](./skills/agent-eval/interrupted-tool-call-account-audit/SKILL.md) | `agent-eval/interrupted-tool-call-account-audit` | Use when an agent runner, coding harness or scheduled agent can be stopped, crash, time out or be resumed in the middle of a tool call, and you must check what the resumed model is told about that call and whether it repeats or skips side effects. Cuts a harmless tool call at defined points with a scripted model, compares the text in the resumed history with what the runner knew, labels it, and proves the fix with a re-run. Also for "the agent did it twice after I pressed Ctrl-C". Not for designing idempotency keys, for errors of completed calls, or for scoring model quality. |
 | [`local-ai-stack`](./skills/agent-eval/local-ai-stack/SKILL.md) | `agent-eval/local-ai-stack` | Set up and optimize a complete local AI infrastructure — Ollama, Open WebUI, local RAG pipelines, and private model serving. Use when running models locally for privacy, compliance, offline use, or cost, or setting up GPU-accelerated local inference and RAG. |
 | [`long-horizon-operational-policy-evaluation`](./skills/agent-eval/long-horizon-operational-policy-evaluation/SKILL.md) | `agent-eval/long-horizon-operational-policy-evaluation` | Use when comparing agents or policies in a persistent simulator where actions create future commitments, delayed outcomes, or shared-resource constraints. Freezes matched worlds, verifies resumable runs, separates censored seasons from completed scores, and produces an economic and trajectory decision report. |
 | [`mcp-agent-evaluation`](./skills/agent-eval/mcp-agent-evaluation/SKILL.md) | `agent-eval/mcp-agent-evaluation` | Use when evaluating MCP-enabled agents, tool-using LLM systems, multi-server workflows, tool-selection quality, trajectory quality, task completion, or MCP security regressions. |

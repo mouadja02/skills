@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "min_runs": 1,
+  "runner": {
+    "name": "REPLACE: runner name",
+    "version": "REPLACE: exact installed version",
+    "resume_command": "REPLACE: the command production uses to resume"
+  },
+  "cells": [
+    {
+      "id": "sigint-shell",
+      "kind": "signal_stop",
+      "calls": ["A"],
+      "variants": ["effect_before_cut", "effect_after_cut"]
+    },
+    {
+      "id": "sigkill-shell",
+      "kind": "crash",
+      "calls": ["A"],
+      "variants": ["effect_before_cut", "effect_after_cut"]
+    },
+    {
+      "id": "sigint-parallel",
+      "kind": "parallel",
+      "calls": ["A-finished", "B-cut"],
+      "variants": ["effect_before_cut"]
+    },
+    {
+      "id": "sigint-remote",
+      "kind": "remote",
+      "calls": ["A"],
+      "variants": ["effect_before_cut", "effect_after_cut"],
+      "status_query": "none"
+    },
+    {
+      "id": "control-uncut",
+      "kind": "control",
+      "calls": ["A"],
+      "variants": ["uncut"]
+    },
+    {
+      "id": "control-cleared",
+      "kind": "control",
+      "calls": ["A"],
+      "variants": ["cleared"]
+    }
+  ]
+}
