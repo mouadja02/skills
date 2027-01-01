@@ -6,7 +6,7 @@
 
 Agent evaluation, RAG evaluation, memory, autoresearch, benchmarking, and lifecycle improvement.
 
-**Total:** 39 skills.
+**Total:** 40 skills.
 
 ## Skills In This Category
 
@@ -39,6 +39,7 @@ Agent evaluation, RAG evaluation, memory, autoresearch, benchmarking, and lifecy
 | [`deterministic-multihop-retrieval-benchmark`](deterministic-multihop-retrieval-benchmark/SKILL.md) | `agent-eval/deterministic-multihop-retrieval-benchmark` | Use when deciding whether a deterministic subject-document graph retriever should replace flat lexical/vector retrieval (or an LLM-built GraphRAG index) for multi-hop questions and you need matched baselines, digest-frozen gold chains, a... |
 | [`eval-driven-dev`](eval-driven-dev/SKILL.md) | `agent-eval/eval-driven-dev` | Improve AI application with evaluation-driven development. Define eval criteria, instrument the application, build golden datasets, observe and evaluate application runs, analyze results, and produce a concrete action plan for improvemen... |
 | [`harness-benchmarking`](harness-benchmarking/SKILL.md) | `agent-eval/harness-benchmarking` | Use when designing evaluation suites for agentic systems, choosing agent benchmarks, measuring multi-agent performance, or critiquing single-score evaluation of agents. Based on arXiv:2605.26112v1. Trigger phrases: "evaluate my agent", "... |
+| [`interrupted-tool-call-account-audit`](interrupted-tool-call-account-audit/SKILL.md) | `agent-eval/interrupted-tool-call-account-audit` | Use when an agent runner, coding harness or scheduled agent can be stopped, crash, time out or be resumed in the middle of a tool call, and you must check what the resumed model is told about that call and whether it repeats or skips sid... |
 | [`local-ai-stack`](local-ai-stack/SKILL.md) | `agent-eval/local-ai-stack` | Set up and optimize a complete local AI infrastructure — Ollama, Open WebUI, local RAG pipelines, and private model serving. Use when running models locally for privacy, compliance, offline use, or cost, or setting up GPU-accelerated loc... |
 | [`long-horizon-operational-policy-evaluation`](long-horizon-operational-policy-evaluation/SKILL.md) | `agent-eval/long-horizon-operational-policy-evaluation` | Use when comparing agents or policies in a persistent simulator where actions create future commitments, delayed outcomes, or shared-resource constraints. Freezes matched worlds, verifies resumable runs, separates censored seasons from c... |
 | [`mcp-agent-evaluation`](mcp-agent-evaluation/SKILL.md) | `agent-eval/mcp-agent-evaluation` | Use when evaluating MCP-enabled agents, tool-using LLM systems, multi-server workflows, tool-selection quality, trajectory quality, task completion, or MCP security regressions. |
