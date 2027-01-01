@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "generated_at": "2026-12-31T11:20:13.175Z",
+  "generated_at": "2027-01-01T11:17:40.219Z",
   "repo": "mouadja02/skills",
   "default_branch": "main",
-  "count": 827,
+  "count": 828,
   "categories": [
     "agent-design",
     "agent-eval",
@@ -65,7 +65,7 @@
     "finance": 7,
     "go-to-market": 11,
     "java-kotlin": 11,
-    "llm-tooling": 43,
+    "llm-tooling": 44,
     "marketing-and-growth": 27,
     "mcp": 16,
     "messaging": 1,
@@ -6905,6 +6905,15 @@
       "path": "skills/llm-tooling/structured-output-schema-portability",
       "depth": 2,
       "description": "Use when an LLM JSON Schema works with one structured-output provider but is rejected, weakened, or ignored by another — inventory constraints, preflight provider subsets, preserve semantics, and verify with fixtures before live calls.",
+      "license": "MIT"
+    },
+    {
+      "name": "vector-compression-flip-audit",
+      "category": "llm-tooling",
+      "install_path": "llm-tooling/vector-compression-flip-audit",
+      "path": "skills/llm-tooling/vector-compression-flip-audit",
+      "depth": 2,
+      "description": "Use when a vector index is about to move to halfvec, int8, binary or truncated (Matryoshka) embeddings, or after a new embedding model or index format, and similar texts must not be confused: \"not\", amounts, doses, dates, exceptions. Counts the single retrieval decisions that reverse on minimal pairs next to a coarse control, because recall and accuracy can stay flat while many answers change, and returns keep, rescore or reject with the queries at risk. Not for HNSW recall tuning, choosing an embedding model, or LLM weight quantization.",
       "license": "MIT"
     },
     {

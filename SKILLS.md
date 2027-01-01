@@ -2,7 +2,7 @@
 
 Auto-generated from `SKILL.md` frontmatter by `scripts/build-manifest.mjs`. Do not edit by hand.
 
-**Total:** 827 skills across 36 categories.
+**Total:** 828 skills across 36 categories.
 
 ## Install one skill
 
@@ -52,7 +52,7 @@ Where `<install_path>` is the value from the **Install path** column below (e.g.
 | [`finance`](#finance) | 7 |
 | [`go-to-market`](#go-to-market) | 11 |
 | [`java-kotlin`](#java-kotlin) | 11 |
-| [`llm-tooling`](#llm-tooling) | 43 |
+| [`llm-tooling`](#llm-tooling) | 44 |
 | [`marketing-and-growth`](#marketing-and-growth) | 27 |
 | [`mcp`](#mcp) | 16 |
 | [`messaging`](#messaging) | 1 |
@@ -814,6 +814,7 @@ Where `<install_path>` is the value from the **Install path** column below (e.g.
 | [`search-strategies`](./skills/llm-tooling/qdrant-search-quality/search-strategies/SKILL.md) | `llm-tooling/qdrant-search-quality/search-strategies` | Use when selecting Qdrant retrieval strategies such as hybrid search, reranking, relevance feedback, MMR, recommendation, or score boosting. |
 | [`qdrant-version-upgrade`](./skills/llm-tooling/qdrant-version-upgrade/SKILL.md) | `llm-tooling/qdrant-version-upgrade` | Covers upgrading Qdrant server and SDKs without interrupting availability or losing data integrity. Use when someone asks 'how do I upgrade Qdrant', 'can I jump from 1.15 to 1.18', 'rolling upgrade without downtime', 'do I upgrade the client or the server first', 'which SDK version matches my server', 'what should I check before upgrading', or 'something changed after we upgraded'. |
 | [`structured-output-schema-portability`](./skills/llm-tooling/structured-output-schema-portability/SKILL.md) | `llm-tooling/structured-output-schema-portability` | Use when an LLM JSON Schema works with one structured-output provider but is rejected, weakened, or ignored by another — inventory constraints, preflight provider subsets, preserve semantics, and verify with fixtures before live calls. |
+| [`vector-compression-flip-audit`](./skills/llm-tooling/vector-compression-flip-audit/SKILL.md) | `llm-tooling/vector-compression-flip-audit` | Use when a vector index is about to move to halfvec, int8, binary or truncated (Matryoshka) embeddings, or after a new embedding model or index format, and similar texts must not be confused: "not", amounts, doses, dates, exceptions. Counts the single retrieval decisions that reverse on minimal pairs next to a coarse control, because recall and accuracy can stay flat while many answers change, and returns keep, rescore or reject with the queries at risk. Not for HNSW recall tuning, choosing an embedding model, or LLM weight quantization. |
 | [`vllm-serving-planner`](./skills/llm-tooling/vllm-serving-planner/SKILL.md) | `llm-tooling/vllm-serving-planner` | Use when planning, reviewing, or tuning vLLM or OpenAI-compatible LLM serving for throughput, latency, KV-cache pressure, batching, quantization, prefix caching, or multimodal serving. |
 
 ## marketing-and-growth

@@ -6,7 +6,7 @@
 
 LLM observability, evaluation, serving, vector search, Phoenix, Arize, Qdrant, and vLLM.
 
-**Total:** 43 skills.
+**Total:** 44 skills.
 
 ## Skills In This Category
 
@@ -54,6 +54,7 @@ LLM observability, evaluation, serving, vector search, Phoenix, Arize, Qdrant, a
 | [`search-strategies`](qdrant-search-quality/search-strategies/SKILL.md) | `llm-tooling/qdrant-search-quality/search-strategies` | Use when selecting Qdrant retrieval strategies such as hybrid search, reranking, relevance feedback, MMR, recommendation, or score boosting. |
 | [`qdrant-version-upgrade`](qdrant-version-upgrade/SKILL.md) | `llm-tooling/qdrant-version-upgrade` | Covers upgrading Qdrant server and SDKs without interrupting availability or losing data integrity. Use when someone asks 'how do I upgrade Qdrant', 'can I jump from 1.15 to 1.18', 'rolling upgrade without downtime', 'do I upgrade the cl... |
 | [`structured-output-schema-portability`](structured-output-schema-portability/SKILL.md) | `llm-tooling/structured-output-schema-portability` | Use when an LLM JSON Schema works with one structured-output provider but is rejected, weakened, or ignored by another — inventory constraints, preflight provider subsets, preserve semantics, and verify with fixtures before live calls. |
+| [`vector-compression-flip-audit`](vector-compression-flip-audit/SKILL.md) | `llm-tooling/vector-compression-flip-audit` | Use when a vector index is about to move to halfvec, int8, binary or truncated (Matryoshka) embeddings, or after a new embedding model or index format, and similar texts must not be confused: "not", amounts, doses, dates, exceptions. Cou... |
 | [`vllm-serving-planner`](vllm-serving-planner/SKILL.md) | `llm-tooling/vllm-serving-planner` | Use when planning, reviewing, or tuning vLLM or OpenAI-compatible LLM serving for throughput, latency, KV-cache pressure, batching, quantization, prefix caching, or multimodal serving. |
 
 [Back to the category index](../README.md)
