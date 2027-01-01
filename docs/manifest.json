@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2027-01-01T11:17:40.219Z",
+  "generated_at": "2027-01-01T19:14:30.070Z",
   "repo": "mouadja02/skills",
   "default_branch": "main",
   "count": 828,
@@ -7347,7 +7347,7 @@
       "install_path": "mcp/python-mcp-server-generator",
       "path": "skills/mcp/python-mcp-server-generator",
       "depth": 2,
-      "description": "Generates a complete Model Context Protocol server project in Python with tools, resources, prompts, and configuration. Use when creating a new MCP server in Python or exposing Python functions or an API to AI assistants over MCP.",
+      "description": "Use when creating a new Model Context Protocol (MCP) server in Python, or exposing Python functions, an API, or a database to AI clients as MCP tools. Makes a uv project on the MCP Python SDK v2 (MCPServer) with typed tools, in-memory tests, a launch check, and client configuration. Also use when a generated server fails with \"No module named 'mcp.server.fastmcp'\".",
       "license": "MIT",
       "source": "https://github.com/github/awesome-copilot",
       "attribution": "github/awesome-copilot by GitHub Community"
@@ -7391,7 +7391,7 @@
       "install_path": "mcp/typescript-mcp-server-generator",
       "path": "skills/mcp/typescript-mcp-server-generator",
       "depth": 2,
-      "description": "Generates a complete Model Context Protocol server project in TypeScript with tools, resources, and configuration. Use when creating a new MCP server in TypeScript or Node.js.",
+      "description": "Use when creating a new Model Context Protocol (MCP) server in TypeScript or Node.js, or exposing TypeScript code, an API, or a database to AI clients as MCP tools. Makes an npm project on the MCP TypeScript SDK 2.x (@modelcontextprotocol/server, zod 4) with Vitest tests over the real transport and client configuration.",
       "license": "MIT",
       "source": "https://github.com/github/awesome-copilot",
       "attribution": "github/awesome-copilot by GitHub Community"
