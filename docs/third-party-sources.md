@@ -117,6 +117,8 @@ Source repository: https://github.com/github/awesome-copilot
 | Local install path | Upstream path |
 | --- | --- |
 | `dev-workflow/github-release` | `skills/github-release` |
+| `mcp/python-mcp-server-generator` | `skills/python-mcp-server-generator` (commit `a76e5d42`, 2026-10-09 revision) |
+| `mcp/typescript-mcp-server-generator` | `skills/typescript-mcp-server-generator` (commit `a76e5d42`, 2026-11-28 revision) |
 
 License: MIT.
 
