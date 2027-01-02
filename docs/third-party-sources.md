@@ -437,10 +437,26 @@ License: MIT.
 
 Copyright (c) 2026 Akii.
 
+## Open Knowledge Format
+
+Source repository: https://github.com/open-knowledge-format/open-knowledge-format
+
+The local `databases/okf-data-asset-documentation` skill is adapted from
+[`skills/okf-generate/`](https://github.com/open-knowledge-format/open-knowledge-format/tree/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/skills/okf-generate)
+at commit `dfef2d1572aba0f9a1b7d305f6cf02836b62cce1`. `SKILL.md` is rewritten for data
+assets. `references/frontmatter.md`, `references/templates.md`,
+`references/attested-computations.md`, and `scripts/validate.py` are modified copies, and each
+states its changes. `scripts/schema_check.py` and the tests are new.
+
+License: Apache-2.0. The package carries the upstream LICENSE. The upstream repository has no
+NOTICE file.
+
+Copyright 2026 Google LLC.
+
 ## Attribution Index
 
 <!-- generated:attribution-index:start -->
-765 of 828 skills declare an upstream `source`, across 70 sources. The remaining 63 declare no upstream source.
+766 of 829 skills declare an upstream `source`, across 71 sources. The remaining 63 declare no upstream source.
 
 ### github/awesome-copilot
 
@@ -1729,6 +1745,16 @@ License: Apache-2.0
 | Install path | License |
 | --- | --- |
 | [`agent-eval/skillevaluator-operations`](../skills/agent-eval/skillevaluator-operations/SKILL.md) | Apache-2.0 |
+
+### open-knowledge-format/open-knowledge-format
+
+Source: https://github.com/open-knowledge-format/open-knowledge-format
+Credit: open-knowledge-format/open-knowledge-format by Google
+License: Apache-2.0
+
+| Install path | License |
+| --- | --- |
+| [`databases/okf-data-asset-documentation`](../skills/databases/okf-data-asset-documentation/SKILL.md) | Apache-2.0 |
 
 ### pbakaus/impeccable
 

@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "generated_at": "2027-01-01T19:14:30.070Z",
+  "generated_at": "2027-01-02T11:17:48.240Z",
   "repo": "mouadja02/skills",
   "default_branch": "main",
-  "count": 828,
+  "count": 829,
   "categories": [
     "agent-design",
     "agent-eval",
@@ -54,7 +54,7 @@
     "communication": 1,
     "context-engineering": 21,
     "creative": 2,
-    "databases": 29,
+    "databases": 30,
     "design-and-ui": 34,
     "dev-workflow": 29,
     "devops": 44,
@@ -3781,6 +3781,17 @@
       "license": "MIT",
       "source": "https://github.com/github/awesome-copilot",
       "attribution": "github/awesome-copilot by GitHub Community"
+    },
+    {
+      "name": "okf-data-asset-documentation",
+      "category": "databases",
+      "install_path": "databases/okf-data-asset-documentation",
+      "path": "skills/databases/okf-data-asset-documentation",
+      "depth": 2,
+      "description": "Use when documenting tables, columns, datasets, or metrics as an Open Knowledge Format (OKF) v0.3 bundle that people and SQL agents read; when updating, repairing, or checking an OKF bundle; or when a bundle passes its format check but may have stale columns, conflicting metric definitions, or missing sources. Not for dbt schema.yml or Snowflake semantic views.",
+      "license": "Apache-2.0",
+      "source": "https://github.com/open-knowledge-format/open-knowledge-format/tree/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/skills/okf-generate",
+      "attribution": "open-knowledge-format/open-knowledge-format by Google"
     },
     {
       "name": "pdftk-server",
